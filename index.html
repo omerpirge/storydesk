@@ -309,6 +309,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
    <section class="pg" data-p="sn"><div class="sh" data-i="sound"></div><div class="box"><div class="row"><span data-i="sound"></span><button class="ios" id="snd" role="switch"><i></i></button></div><div class="row"><span data-i="vol"></span><input type="range" id="vol" min="0" max="100"></div></div></section>
    <section class="pg" data-p="lg"><div class="sh" data-i="lang"></div><div class="box g3" id="lgo"></div></section>
    <section class="pg" data-p="bk"><div class="sh" data-i="t_bk"></div><div class="box g2"><button class="opt" id="exp"><span class="ic">💾</span><b data-i="exp"></b><small data-i="bkh"></small></button><button class="opt" id="imp"><span class="ic">📂</span><b data-i="imp"></b><small data-i="bkh2"></small></button><input type="file" id="impf" accept=".json" hidden></div>
+    <div id="gdb" style="display:none"><div class="sh" data-i="gdr"></div><div class="box"><button class="opt" id="gcn"><span class="ic">☁️</span><b data-i="gcn"></b><small data-i="gcnd"></small></button><div id="gcx" style="display:none"><p class="hint" id="gst" style="margin-bottom:10px"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" id="gsn" data-i="gsn"></button><button class="mini" id="gdc" data-i="gdc"></button></div></div></div></div>
     <div class="sh" data-i="abk"></div><div class="box"><div class="row"><span data-i="abk"></span><button class="ios" id="abk" role="switch"><i></i></button></div><div class="row"><button class="mini" id="abf" data-i="abf"></button><span id="abd" style="font-size:12px"></span></div><div class="row"><button class="mini" id="abn" data-i="abn"></button><span style="font-size:12px"><span data-i="abl"></span>: <b id="abt"></b></span></div><p class="hint" data-i="abu"></p></div>
     <div id="instb" style="display:none"><div class="sh" data-i="insh"></div><div class="box"><button class="opt" id="inst" style="display:none"><span class="ic">📲</span><b data-i="inst"></b><small data-i="insd"></small></button><p class="hint" data-i="insi"></p></div></div></section>
   </div>
@@ -317,7 +318,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='1.5';
+const VER='1.6';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -419,6 +420,26 @@ insd:['Bilgisayarına ya da telefonuna kur, çevrimdışı çalışsın','Instal
 insi:['Chrome/Edge: adres çubuğundaki yükle simgesi. Android: menü > Ana ekrana ekle. iPhone: Safari’de Paylaş > Ana Ekrana Ekle.','Chrome/Edge: install icon in the address bar. Android: menu > Add to Home screen. iPhone: Safari Share > Add to Home Screen.','Chrome/Edge: アドレスバーのインストールアイコン。Android: メニュー > ホーム画面に追加。iPhone: Safariの共有 > ホーム画面に追加。','Chrome/Edge: 주소창의 설치 아이콘. Android: 메뉴 > 홈 화면에 추가. iPhone: Safari 공유 > 홈 화면에 추가.','Chrome/Edge: Installationssymbol in der Adressleiste. Android: Menü > Zum Startbildschirm. iPhone: Safari Teilen > Zum Home-Bildschirm.','Chrome/Edge：地址栏的安装图标。Android：菜单 > 添加到主屏幕。iPhone：Safari 分享 > 添加到主屏幕。'],
 upd:['Yeni sürüm hazır','A new version is ready','新しいバージョンが利用できます','새 버전이 준비되었습니다','Neue Version verfügbar','新版本已就绪'],
 updb:['Yenile','Reload','更新','새로고침','Neu laden','刷新'],
+gdr:['Google Drive ile eşitle','Sync with Google Drive','Googleドライブで同期','Google 드라이브로 동기화','Mit Google Drive synchronisieren','通过 Google 云端硬盘同步'],
+gcn:['Google ile bağlan','Connect with Google','Googleで接続','Google로 연결','Mit Google verbinden','使用 Google 连接'],
+gcnd:['Verilerin kendi Drive’ında gizli bir klasörde saklanır, her cihazdan erişirsin','Your data is kept in a hidden folder in your own Drive, available on every device','データはあなたのドライブの非表示フォルダに保存され、どの端末からも使えます','데이터는 내 드라이브의 숨김 폴더에 저장되어 모든 기기에서 사용할 수 있습니다','Deine Daten liegen in einem versteckten Ordner in deinem Drive, auf jedem Gerät verfügbar','数据保存在你自己云端硬盘的隐藏文件夹中，所有设备都可访问'],
+gon:['Bağlı','Connected','接続済み','연결됨','Verbunden','已连接'],
+gsn:['Şimdi eşitle','Sync now','今すぐ同期','지금 동기화','Jetzt synchronisieren','立即同步'],
+gdc:['Bağlantıyı kes','Disconnect','接続を解除','연결 해제','Trennen','断开连接'],
+gls:['Son eşitleme','Last sync','最終同期','마지막 동기화','Letzte Synchronisierung','上次同步'],
+gneed:['Oturum süresi doldu, tekrar giriş yap','Session expired, sign in again','セッションの期限切れです。再度ログインしてください','세션이 만료되었습니다. 다시 로그인하세요','Sitzung abgelaufen, bitte erneut anmelden','登录已过期，请重新登录'],
+gerr:['Eşitleme başarısız','Sync failed','同期に失敗しました','동기화 실패','Synchronisierung fehlgeschlagen','同步失败'],
+gok:['Drive ile eşitlendi','Synced with Drive','ドライブと同期しました','드라이브와 동기화됨','Mit Drive synchronisiert','已与云端硬盘同步'],
+gc:['Eşitleme çakışması','Sync conflict','同期の競合','동기화 충돌','Synchronisierungskonflikt','同步冲突'],
+gcd:['Hem bu cihazda hem Drive’da farklı veriler var. Ne yapalım?','This device and Drive both have different data. What should we do?','この端末とドライブの両方に異なるデータがあります。どうしますか?','이 기기와 드라이브에 서로 다른 데이터가 있습니다. 어떻게 할까요?','Dieses Gerät und Drive haben unterschiedliche Daten. Was tun?','此设备和云端硬盘上的数据不同。该怎么办?'],
+gcr:['Drive’dakini al','Use the Drive version','ドライブの内容を使う','드라이브 버전 사용','Drive-Version übernehmen','使用云端版本'],
+gcrd:['Bu cihazdaki veriler Drive’dakilerle değişir','This device’s data is replaced by what is in Drive','この端末のデータはドライブの内容に置き換わります','이 기기의 데이터가 드라이브 내용으로 대체됩니다','Die Daten dieses Geräts werden durch die aus Drive ersetzt','此设备的数据将被云端数据替换'],
+gcl:['Bu cihazdakini yükle','Upload this device’s data','この端末のデータをアップロード','이 기기의 데이터 업로드','Daten dieses Geräts hochladen','上传此设备的数据'],
+gcld:['Drive’daki veriler bu cihazdakilerle değişir','What is in Drive is replaced by this device’s data','ドライブの内容はこの端末のデータに置き換わります','드라이브의 내용이 이 기기의 데이터로 대체됩니다','Der Inhalt in Drive wird durch die Daten dieses Geräts ersetzt','云端数据将被此设备的数据替换'],
+gcm:['İkisini birleştir','Merge both','両方を統合','둘 다 병합','Beide zusammenführen','合并两者'],
+gcmd:['Hiçbir şey kaybolmaz, farklı kopyalar “(Drive)” ile eklenir','Nothing is lost; differing copies are added with “(Drive)”','何も失われません。異なるコピーは「(Drive)」付きで追加されます','잃는 것은 없으며, 다른 사본은 “(Drive)”로 추가됩니다','Nichts geht verloren, abweichende Kopien erhalten “(Drive)”','不会丢失任何内容，不同的副本会加上“(Drive)”'],
+gdq:['Google Drive bağlantısı kesilsin mi? Verilerin bu cihazda kalır.','Disconnect Google Drive? Your data stays on this device.','Googleドライブの接続を解除しますか?データはこの端末に残ります。','Google 드라이브 연결을 해제할까요? 데이터는 이 기기에 남습니다.','Google Drive trennen? Deine Daten bleiben auf diesem Gerät.','断开 Google 云端硬盘?数据会保留在此设备上。'],
+gdis:['Bağlantı kesildi','Disconnected','接続を解除しました','연결이 해제되었습니다','Getrennt','已断开'],
 stat:['Durum','Status','ステータス','상태','Status','状态'],
 pub:['Yayınlandı','Published','公開済み','게시됨','Veröffentlicht','已发布'],
 hist:['Sürüm geçmişi','Version history','バージョン履歴','버전 기록','Versionsverlauf','版本历史'],
@@ -477,7 +498,7 @@ const $=s=>document.querySelector(s);
 const t=k=>T[k][L.findIndex(l=>l[0]===S.lang)];
 const cur=()=>S.games.find(g=>g.id===S.sel);
 let tm;
-function save(){idbSet(S).then(()=>{if(S.ab&&dirH){clearTimeout(abTm);abTm=setTimeout(()=>autoBk(false),20000)}else if(S.abd){clearTimeout(abTm);abTm=setTimeout(dlBk,20000)}const s=$('#sv');if(s){s.textContent='✓ '+t('saved');s.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>s.classList.remove('show'),1200)}}).catch(()=>alert('Storage error / Depolama hatası'))}
+function save(){idbSet(S).then(()=>{if(S.ab&&dirH){clearTimeout(abTm);abTm=setTimeout(()=>autoBk(false),20000)}else if(S.abd){clearTimeout(abTm);abTm=setTimeout(dlBk,20000)}if(S.gd){clearTimeout(gTm);gTm=setTimeout(()=>gsync(false),15000)}const s=$('#sv');if(s){s.textContent='✓ '+t('saved');s.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>s.classList.remove('show'),1200)}}).catch(()=>alert('Storage error / Depolama hatası'))}
 
 /* sound */
 let AC;
@@ -635,10 +656,54 @@ function edIdea(){const i=(S.ideas||[]).find(x=>x.id===S.isel),m=$('#main');
  $('#idl').onclick=()=>{S.ideas=S.ideas.filter(x=>x!==i);S.isel=S.ideas[0]?.id||null;save();sOff();ideasList();edIdea();toast(t('idel'),t('undo'),()=>{S.ideas.unshift(i);S.isel=i.id;save();ideasList();edIdea()})};
  $('#icv').onclick=()=>{const g={id:Date.now().toString(36),title:i.title,logo:'',thumb:'',text:[i.note&&'['+i.note.replace(/\s*\n\s*/g,' ')+']',i.link&&'['+i.link+']'].filter(Boolean).join('\n'),voice:false,edit:false};S.games.unshift(g);S.ideas=S.ideas.filter(x=>x!==i);S.sel=g.id;S.view='g';S.flt='all';$('#flt').value='all';save();sAdd();fopts();list(1);ed();toast(t('conv'))}}
 function segUI(){const b=$('#seg').children,i=S.view==='i';b[0].textContent=t('vg')+' '+S.games.length;b[1].textContent=t('vi')+' '+(S.ideas||[]).length;b[0].classList.toggle('on',!i);b[1].classList.toggle('on',i);$('#fl1').style.display=i?'none':'';if(i)$('#fl2').style.display='none';$('#add').textContent='+ '+t(i?'newi':'new')}
-function bkst(){const e=$('#bks');if(!e)return;const d=S.lastBk?Date.now()-S.lastBk:null;let x;
+function rel(ms){const r=new Intl.RelativeTimeFormat(S.lang,{numeric:'auto'}),m=Math.round((Date.now()-ms)/6e4);return m<1?r.format(0,'second'):m<60?r.format(-m,'minute'):m<1440?r.format(-Math.round(m/60),'hour'):r.format(-Math.round(m/1440),'day')}
+function bkst(){const e=$('#bks');if(!e)return;if(S.gd){e.textContent='☁ Drive: '+(S.gneed?t('gneed'):S.gts?rel(S.gts):t('abnone'));e.classList.toggle('warn',!!S.gneed||!S.gts||Date.now()-S.gts>864e5);return}const d=S.lastBk?Date.now()-S.lastBk:null;let x;
  if(d==null)x=t('abnone');else{const r=new Intl.RelativeTimeFormat(S.lang,{numeric:'auto'}),m=Math.round(d/6e4);x=m<1?r.format(0,'second'):m<60?r.format(-m,'minute'):m<1440?r.format(-Math.round(m/60),'hour'):r.format(-Math.round(m/1440),'day')}
  e.textContent='💾 '+t('abl')+': '+x;e.classList.toggle('warn',d==null?S.games.length>0:d>2592e5)}
 setInterval(bkst,6e4);
+/* Google Drive eşitleme (yalnızca web sürümü) */
+const CID='266502112470-pnv2o2ogdb1ingldkoho8qkop286to2e.apps.googleusercontent.com',GSC='https://www.googleapis.com/auth/drive.appdata',DR='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files',GFN='storydesk-data.json';
+let gtk=null,gexp=0,gtc=null,gecb=null,gbusy=0,gTm,gconf=0,gerrT=0;
+const hsh=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const gH=()=>hsh(JSON.stringify({g:S.games,t:S.trash||[],i:S.ideas||[],p:S.pf||{}}));
+const gp=()=>({v:1,t:Date.now(),games:S.games,trash:S.trash||[],ideas:S.ideas||[],pf:S.pf||{}});
+const loadGIS=()=>window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>no('offline');document.head.append(s)});
+function gtoken(inter){if(gtk&&Date.now()<gexp-6e4)return Promise.resolve(gtk);return loadGIS().then(()=>new Promise((ok,no)=>{gtc=gtc||google.accounts.oauth2.initTokenClient({client_id:CID,scope:GSC,callback:()=>{},error_callback:e=>gecb&&gecb(e)});gtc.callback=r=>{if(r.error)return no(r.error);gtk=r.access_token;gexp=Date.now()+(r.expires_in||3600)*1e3;ok(gtk)};gecb=e=>no(e.type||'err');gtc.requestAccessToken({prompt:inter?'':'none'})}))}
+async function gf(u,o={}){const r=await fetch(u,{...o,headers:{...(o.headers||{}),Authorization:'Bearer '+gtk}});if(!r.ok){const e=new Error('http');e.status=r.status;if(r.status===401){gtk=null;e.need=1}throw e}return r}
+const gmeta=async()=>((await(await gf(`${DR}?spaces=appDataFolder&q=${encodeURIComponent("name='"+GFN+"' and trashed=false")}&fields=files(id,version)`)).json()).files||[])[0]||null;
+const gpull=async m=>(await gf(`${DR}/${m.id}?alt=media`)).json();
+async function gpush(m,pl){const body=JSON.stringify(pl);if(m)return(await gf(`${UP}/${m.id}?uploadType=media&fields=id,version`,{method:'PATCH',headers:{'Content-Type':'application/json'},body})).json();
+ const b='sd'+Date.now(),mp=`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({name:GFN,parents:['appDataFolder']})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
+ return(await gf(`${UP}?uploadType=multipart&fields=id,version`,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:mp})).json()}
+function gdone(inter,ver,h){S.gver=String(ver);S.ghash=h;S.gts=Date.now();S.gneed=false;idbSet(S);gUI();if(inter)toast('✓ '+t('gok'))}
+const grefresh=()=>{labels();fopts();list();ed()};
+async function gapply(pl,m,inter){S.games=pl.games||[];S.trash=pl.trash||[];S.ideas=pl.ideas||[];S.pf=pl.pf||{};if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;grefresh();gdone(inter,m.version,gH())}
+function gmerge(rm){const loc=new Map(S.games.map(g=>[g.id,g])),un=(a,b)=>{const ids=new Set(a.map(x=>x.id));return a.concat((b||[]).filter(x=>!ids.has(x.id)))};
+ (rm.games||[]).forEach(g=>{const l=loc.get(g.id);if(!l)S.games.push(g);else if(JSON.stringify(l)!==JSON.stringify(g))S.games.push({...g,id:g.id+'r'+Date.now().toString(36),title:(g.title||t('untitled'))+' (Drive)'})});
+ S.trash=un(S.trash||[],rm.trash);S.ideas=un(S.ideas||[],rm.ideas);if(!S.pf||!Object.keys(S.pf).length)S.pf=rm.pf||{}}
+async function gsync(inter){
+ if(!S.gd||gbusy||gconf||!navigator.onLine)return;gbusy=1;
+ try{await gtoken(inter).catch(()=>{throw{need:1}});
+  const m=await gmeta(),h=gH(),empty=!S.games.length&&!(S.ideas||[]).length&&!(S.trash||[]).length;
+  if(!m){const r=await gpush(null,gp());gdone(inter,r.version,h)}
+  else{const first=S.gver==null,rc=m.version!==S.gver,lc=h!==S.ghash;
+   if(first?!empty:rc&&lc)gconflict(m);
+   else if(rc)await gapply(await gpull(m),m,inter);
+   else if(lc){const r=await gpush(m,gp());gdone(inter,r.version,h)}
+   else gdone(inter,m.version,h)}
+ }catch(e){gerr(e,inter)}finally{gbusy=0}}
+function gerr(e,inter){if(e&&e.need){S.gneed=true;idbSet(S);gUI();if(inter)toast(t('gerr'));return}console.warn(e);gUI();if(!inter&&Date.now()-gerrT<3e5)return;gerrT=Date.now();toast(t('gerr')+(e&&e.status?' ['+e.status+']':''))}
+function gconflict(m){gconf=1;const sh=sheet(t('gc'),`<p class="hint" style="margin-bottom:10px">${t('gcd')}</p><div class="box">${[['r','☁️','gcr','gcrd'],['l','💻','gcl','gcld'],['m','🔀','gcm','gcmd']].map(([k,i,a,b])=>`<button class="opt" data-c="${k}"><span class="ic">${i}</span><b>${t(a)}</b><small>${t(b)}</small></button>`).join('')}</div>`);
+ const ob=new MutationObserver(()=>{if(!document.body.contains(sh)){gconf=0;ob.disconnect()}});ob.observe(document.body,{childList:true});
+ sh.addEventListener('click',async e=>{const o=e.target.closest('[data-c]');if(!o)return;const k=o.dataset.c;sh.close();gbusy=1;
+  try{if(k==='r')await gapply(await gpull(m),m,true);else{if(k==='m')gmerge(await gpull(m));const r=await gpush(m,gp());if(k==='m')grefresh();gdone(true,r.version,gH())}}catch(x){gerr(x,true)}finally{gbusy=0}})}
+function gUI(){const on=!!S.gd,c=$('#gcn');if(!c)return;c.style.display=on?'none':'';$('#gcx').style.display=on?'':'none';$('#gst').textContent=on?(S.gneed?t('gneed'):t('gon')+(S.gts?' · '+t('gls')+': '+new Date(S.gts).toLocaleString(S.lang):'')):'';bkst()}
+function gInit(){
+ $('#gcn').onclick=()=>{S.gd=true;S.gver=null;S.ghash=null;S.gneed=false;idbSet(S);gUI();gsync(true)};
+ $('#gsn').onclick=()=>gsync(true);
+ $('#gdc').onclick=()=>{if(!confirm(t('gdq')))return;try{gtk&&google.accounts.oauth2.revoke(gtk,()=>{})}catch(e){}S.gd=false;S.gver=S.ghash=null;gtk=null;save();gUI();toast(t('gdis'))};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsync(false)});addEventListener('online',()=>gsync(false));
+ setTimeout(()=>gsync(false),1800)}
 /* teleprompter */
 function tele(g){
  const P=S.tp=S.tp||{size:52,speed:40,notes:true},o=document.createElement('div');o.className='tp';
@@ -682,7 +747,7 @@ function labels(){
  $('#pnm').value=S.pf?.name||'';$('#pch').value=S.pf?.ch||'';$('#fs').value=S.fs||17;$('#vol').value=S.vol??50;
  document.documentElement.style.setProperty('--fs',(S.fs||17)+'px');
  $('#flt').innerHTML=[['all','all'],['draft','draft'],['voice','vr'],['ready','rd'],['pub','pub']].map(([v,k])=>`<option value="${v}">${t(k)}</option>`).join('');$('#flt').value=S.flt||'all';
- fopts();abst();$('#srt').title=t('sortd');$('#srt').classList.toggle('on',!!S.srt);
+ fopts();abst();gUI();$('#srt').title=t('sortd');$('#srt').classList.toggle('on',!!S.srt);
  
 }
 const md=$('#md'),cm=()=>md.classList.remove('on');
@@ -703,7 +768,7 @@ $('#pup').onclick=()=>pick(async f=>{(S.pf=S.pf||{}).img=await pic(f,192,'image/
 $('#prm').onclick=()=>{if(S.pf)delete S.pf.img;save();avs();sTick()};
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;save();sSel();fopts();list(1);ed()};
 $('#q').oninput=e=>{Q=e.target.value.trim();list()};
-$('#bks').onclick=()=>$('#exp').click();
+$('#bks').onclick=()=>S.gd?gsync(true):$('#exp').click();
 $('#trb').onclick=()=>{sSel();trashUI()};
 $('#fse').onchange=e=>{e.target.title=e.target.value;S.fse=e.target.value;save();list(1);sSel()};
 $('#ftg').onchange=e=>{e.target.title=e.target.value;S.ftg=e.target.value;save();list(1);sSel()};
@@ -731,7 +796,7 @@ setTimeout(hide,2600);sp.onclick=hide;
 
 /* PWA: kurulum + güncelleme (yalnızca http/https üzerinde) */
 if(location.protocol.startsWith('http')){
- $('#instb').style.display='';let dp;
+ $('#instb').style.display='';$('#gdb').style.display='';gInit();let dp;
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').style.display=''});
  addEventListener('appinstalled',()=>{dp=null;$('#inst').style.display='none'});
  $('#inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('#inst').style.display='none'}};
