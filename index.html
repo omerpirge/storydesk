@@ -318,7 +318,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='1.6';
+const VER='1.7';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -432,11 +432,12 @@ gerr:['Eşitleme başarısız','Sync failed','同期に失敗しました','동�
 gok:['Drive ile eşitlendi','Synced with Drive','ドライブと同期しました','드라이브와 동기화됨','Mit Drive synchronisiert','已与云端硬盘同步'],
 gc:['Eşitleme çakışması','Sync conflict','同期の競合','동기화 충돌','Synchronisierungskonflikt','同步冲突'],
 gcd:['Hem bu cihazda hem Drive’da farklı veriler var. Ne yapalım?','This device and Drive both have different data. What should we do?','この端末とドライブの両方に異なるデータがあります。どうしますか?','이 기기와 드라이브에 서로 다른 데이터가 있습니다. 어떻게 할까요?','Dieses Gerät und Drive haben unterschiedliche Daten. Was tun?','此设备和云端硬盘上的数据不同。该怎么办?'],
-gcr:['Drive’dakini al','Use the Drive version','ドライブの内容を使う','드라이브 버전 사용','Drive-Version übernehmen','使用云端版本'],
-gcrd:['Bu cihazdaki veriler Drive’dakilerle değişir','This device’s data is replaced by what is in Drive','この端末のデータはドライブの内容に置き換わります','이 기기의 데이터가 드라이브 내용으로 대체됩니다','Die Daten dieses Geräts werden durch die aus Drive ersetzt','此设备的数据将被云端数据替换'],
-gcl:['Bu cihazdakini yükle','Upload this device’s data','この端末のデータをアップロード','이 기기의 데이터 업로드','Daten dieses Geräts hochladen','上传此设备的数据'],
-gcld:['Drive’daki veriler bu cihazdakilerle değişir','What is in Drive is replaced by this device’s data','ドライブの内容はこの端末のデータに置き換わります','드라이브의 내용이 이 기기의 데이터로 대체됩니다','Der Inhalt in Drive wird durch die Daten dieses Geräts ersetzt','云端数据将被此设备的数据替换'],
-gcm:['İkisini birleştir','Merge both','両方を統合','둘 다 병합','Beide zusammenführen','合并两者'],
+gsyn:['eşitlendi','synced','同期済み','동기화됨','synchronisiert','已同步'],
+gcr:['Drive’daki veriyi kullan','Use the data in Drive','ドライブのデータを使う','드라이브의 데이터 사용','Daten aus Drive verwenden','使用云端硬盘中的数据'],
+gcrd:['Bu cihazdaki veriler silinir, Drive’dakilerle değiştirilir','This device’s data is replaced with what is in Drive','この端末のデータはドライブのデータに置き換えられます','이 기기의 데이터는 드라이브의 데이터로 대체됩니다','Die Daten dieses Geräts werden durch die aus Drive ersetzt','本设备的数据将被云端硬盘中的数据替换'],
+gcl:['Bu cihazdaki veriyi kullan','Use this device’s data','この端末のデータを使う','이 기기의 데이터 사용','Daten dieses Geräts verwenden','使用本设备的数据'],
+gcld:['Drive’daki veriler silinir, bu cihazdakilerle değiştirilir','The data in Drive is replaced with this device’s data','ドライブのデータはこの端末のデータに置き換えられます','드라이브의 데이터는 이 기기의 데이터로 대체됩니다','Die Daten in Drive werden durch die dieses Geräts ersetzt','云端硬盘中的数据将被本设备的数据替换'],
+gcm:['İkisini birleştir (önerilen)','Merge both (recommended)','両方を統合（おすすめ）','둘 다 합치기(권장)','Beides zusammenführen (empfohlen)','合并两者（推荐）'],
 gcmd:['Hiçbir şey kaybolmaz, farklı kopyalar “(Drive)” ile eklenir','Nothing is lost; differing copies are added with “(Drive)”','何も失われません。異なるコピーは「(Drive)」付きで追加されます','잃는 것은 없으며, 다른 사본은 “(Drive)”로 추가됩니다','Nichts geht verloren, abweichende Kopien erhalten “(Drive)”','不会丢失任何内容，不同的副本会加上“(Drive)”'],
 gdq:['Google Drive bağlantısı kesilsin mi? Verilerin bu cihazda kalır.','Disconnect Google Drive? Your data stays on this device.','Googleドライブの接続を解除しますか?データはこの端末に残ります。','Google 드라이브 연결을 해제할까요? 데이터는 이 기기에 남습니다.','Google Drive trennen? Deine Daten bleiben auf diesem Gerät.','断开 Google 云端硬盘?数据会保留在此设备上。'],
 gdis:['Bağlantı kesildi','Disconnected','接続を解除しました','연결이 해제되었습니다','Getrennt','已断开'],
@@ -657,7 +658,7 @@ function edIdea(){const i=(S.ideas||[]).find(x=>x.id===S.isel),m=$('#main');
  $('#icv').onclick=()=>{const g={id:Date.now().toString(36),title:i.title,logo:'',thumb:'',text:[i.note&&'['+i.note.replace(/\s*\n\s*/g,' ')+']',i.link&&'['+i.link+']'].filter(Boolean).join('\n'),voice:false,edit:false};S.games.unshift(g);S.ideas=S.ideas.filter(x=>x!==i);S.sel=g.id;S.view='g';S.flt='all';$('#flt').value='all';save();sAdd();fopts();list(1);ed();toast(t('conv'))}}
 function segUI(){const b=$('#seg').children,i=S.view==='i';b[0].textContent=t('vg')+' '+S.games.length;b[1].textContent=t('vi')+' '+(S.ideas||[]).length;b[0].classList.toggle('on',!i);b[1].classList.toggle('on',i);$('#fl1').style.display=i?'none':'';if(i)$('#fl2').style.display='none';$('#add').textContent='+ '+t(i?'newi':'new')}
 function rel(ms){const r=new Intl.RelativeTimeFormat(S.lang,{numeric:'auto'}),m=Math.round((Date.now()-ms)/6e4);return m<1?r.format(0,'second'):m<60?r.format(-m,'minute'):m<1440?r.format(-Math.round(m/60),'hour'):r.format(-Math.round(m/1440),'day')}
-function bkst(){const e=$('#bks');if(!e)return;if(S.gd){e.textContent='☁ Drive: '+(S.gneed?t('gneed'):S.gts?rel(S.gts):t('abnone'));e.classList.toggle('warn',!!S.gneed||!S.gts||Date.now()-S.gts>864e5);return}const d=S.lastBk?Date.now()-S.lastBk:null;let x;
+function bkst(){const e=$('#bks');if(!e)return;if(S.gd){e.textContent='☁ Drive: '+(S.gneed?t('gneed'):S.gts?t('gsyn')+' · '+rel(S.gts):t('abnone'));e.classList.toggle('warn',!!S.gneed||!S.gts||Date.now()-S.gts>864e5);return}const d=S.lastBk?Date.now()-S.lastBk:null;let x;
  if(d==null)x=t('abnone');else{const r=new Intl.RelativeTimeFormat(S.lang,{numeric:'auto'}),m=Math.round(d/6e4);x=m<1?r.format(0,'second'):m<60?r.format(-m,'minute'):m<1440?r.format(-Math.round(m/60),'hour'):r.format(-Math.round(m/1440),'day')}
  e.textContent='💾 '+t('abl')+': '+x;e.classList.toggle('warn',d==null?S.games.length>0:d>2592e5)}
 setInterval(bkst,6e4);
@@ -702,8 +703,9 @@ function gInit(){
  $('#gcn').onclick=()=>{S.gd=true;S.gver=null;S.ghash=null;S.gneed=false;idbSet(S);gUI();gsync(true)};
  $('#gsn').onclick=()=>gsync(true);
  $('#gdc').onclick=()=>{if(!confirm(t('gdq')))return;try{gtk&&google.accounts.oauth2.revoke(gtk,()=>{})}catch(e){}S.gd=false;S.gver=S.ghash=null;gtk=null;save();gUI();toast(t('gdis'))};
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsync(false)});addEventListener('online',()=>gsync(false));
- setTimeout(()=>gsync(false),1800)}
+ const gok=()=>gtk&&Date.now()<gexp-6e4;
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gok())gsync(false)});addEventListener('online',()=>{if(gok())gsync(false)});
+ let gat=0;document.addEventListener('pointerdown',e=>{if(!S.gd||gbusy||gconf||gok()||Date.now()-gat<6e5||(e.target.closest&&e.target.closest('#bks,#gcn,#gsn,#gdc')))return;gat=Date.now();gsync(false)},true)}
 /* teleprompter */
 function tele(g){
  const P=S.tp=S.tp||{size:52,speed:40,notes:true},o=document.createElement('div');o.className='tp';
