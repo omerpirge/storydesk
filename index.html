@@ -277,6 +277,41 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .cl ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:1.65}
 .nw{margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
 #abi:disabled{cursor:not-allowed}
+/* notlar: ara sahne = tema rengi, görüntü = ayrı renk, diğer = gri */
+:root{--vn:#22d3ee}[data-mode=light]{--vn:#0891b2}
+[data-acc=blue],[data-acc=green]{--vn:#f59e0b}
+[data-mode=light][data-acc=blue],[data-mode=light][data-acc=green]{--vn:#d97706}
+.hl mark{border-radius:4px}
+.hl mark.na{background:color-mix(in srgb,var(--acc) 32%,transparent)}
+.hl mark.ng{background:color-mix(in srgb,var(--vn) 30%,transparent)}
+.hl mark.no{background:color-mix(in srgb,var(--txt) 14%,transparent)}
+.nt{opacity:1}.nt.na{color:var(--acc);font-weight:700}.nt.ng{color:var(--vn)}.nt.no{color:var(--mut)}
+/* ince kaydırma çubukları */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--txt) 26%,transparent) transparent}
+/* üç bölmeli editör: yalnızca metin kayar */
+.tx{padding:0 6px 60px 0}
+.txc{display:flex;flex-direction:column;height:72vh;min-height:0}
+.txc .wrap{flex:1;min-height:0}
+.txc textarea.tx{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:auto;resize:none}
+.txc .hl{overflow:hidden}
+.txc textarea.tx:focus,.txc textarea.tx:focus-visible{outline:0}
+.lc,.rc{display:flex;flex-direction:column;gap:20px}
+@media(min-width:1181px){
+ main:has(.ed.fit){padding:22px 24px;overflow:hidden}
+ .app{grid-template-rows:minmax(0,1fr)}
+ .ed.fit{height:100%;width:100%;max-width:1580px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
+ .ed.fit .head{flex:none;margin-bottom:16px}
+ .ed.fit .grid{flex:1;min-height:0;grid-template-columns:320px minmax(0,1fr) 340px;align-items:stretch;gap:18px}
+ .ed.fit .lc,.ed.fit .rc{gap:16px;min-height:0;overflow-y:auto}
+ .ed.fit .txc{height:auto}
+}
+@media(min-width:861px) and (max-width:1180px){
+ .ed.fit .grid{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+ .lc,.rc{display:contents}
+ .txc{grid-column:1;grid-row:1 / span 3;height:calc(100vh - 150px);position:sticky;top:0}
+ .stc{grid-column:2;grid-row:1}.thc{grid-column:2;grid-row:2}.ckc{grid-column:2;grid-row:3}
+}
+@media(max-width:860px){.lc,.rc{display:contents}.txc{order:1;height:70vh}.stc{order:0}.ckc{order:3}}
 </style>
 </head>
 <body>
@@ -324,7 +359,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='1.9';
+const VER='2.0';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -502,6 +537,7 @@ sortd:['Yayın tarihine göre sırala','Sort by publish date','公開日順','�
 const TH={midnight:'#7c8cff',light:'#0071e3',aurora:'#2ee6a6',sunset:'#ff7a59',sakura:'#e8467c'};
 let S={games:[],sel:null,lang:'tr',theme:'midnight',snd:true};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ntype=m=>{const k=m.slice(1).trim().toLocaleLowerCase('tr');return /^(ara\s*sahne|cutscene|interlude|zwischensequenz|間奏|幕间|컷신)/.test(k)?'a':/^(görüntü|goruntu|footage|visual|b-roll|aufnahme|映像|画面|영상)/.test(k)?'g':'o'};
 const qa=s=>esc(s).replace(/"/g,'&quot;');
 const DB=new Promise(r=>{try{const q=indexedDB.open('storydesk',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 const idbGet=async()=>{const d=await DB;return d?new Promise(r=>{const q=d.transaction('k').objectStore('k').get('S');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}):null};
@@ -545,30 +581,30 @@ function ed(){if(S.view==='i'){edIdea();return}
  const g=cur(),m=$('#main');
  if(!g){m.innerHTML=`<div class="empty"><div class="orb"></div><h2>${t('empty')}</h2></div>`;return}
  const chk='<span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
- m.innerHTML=`<div class="ed">
+ m.innerHTML=`<div class="ed fit">
  <div class="head"><div class="logo" id="lg" role="button" tabindex="0"></div><input class="ttl" id="ttl" maxlength="80"><button class="del" id="dl">${t('del')}</button></div>
  <div class="grid">
-  <section class="card txc"><div class="chk"><button class="tg" id="hs">🕘 ${t('hist')}</button><button class="tg" id="ex">📤 ${t('ex')}</button></div>
-  <div class="wrap"><div class="tx hl" id="hl"></div><textarea class="tx" id="txt" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea></div>
-  <div class="meta"><span id="cnt"></span><span id="sv"></span></div></section>
-  <div class="rc"><aside class="card stc"><h3>${t('stat')}</h3><div class="stl">
+  <div class="lc"><aside class="card stc"><h3>${t('stat')}</h3><div class="stl">
    <div class="row"><span>🎙 ${t('voice')}</span><button class="ios" id="tv" role="switch" aria-label="${t('voice')}"><i></i></button></div>
    <div class="row"><span>✂ ${t('edit')}</span><button class="ios" id="te" role="switch" aria-label="${t('edit')}"><i></i></button></div>
    <div class="row"><span>📺 ${t('pub')}</span><button class="ios" id="tb" role="switch" aria-label="${t('pub')}"><i></i></button></div></div></aside>
-  <aside class="card"><h3>${t('thumb')}</h3><div class="th" id="th" role="button" tabindex="0"></div>
+  <aside class="card ckc"><h3 id="ckh"></h3><div class="ckl" id="ckl"></div></aside></div>
+  <section class="card txc"><div class="chk"><button class="tg" id="hs">🕘 ${t('hist')}</button><button class="tg" id="ex">📤 ${t('ex')}</button></div>
+  <div class="wrap"><div class="tx hl" id="hl"></div><textarea class="tx" id="txt" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea></div>
+  <div class="meta"><span id="cnt"></span><span id="sv"></span></div></section>
+  <div class="rc"><aside class="card thc"><h3>${t('thumb')}</h3><div class="th" id="th" role="button" tabindex="0"></div>
   <div class="pvh"><span>YouTube</span><button class="mini" id="pm"></button></div>
   <div class="yc" id="yc"><div class="yt"><img id="yi" alt=""><b class="dur"></b></div><div class="ym"><i id="yav"></i><div><p id="yp"></p><small id="yn">YouTube</small></div></div></div>
   <label class="lb">${t('vt')}</label><input class="in" id="vt" maxlength="100"><div class="cn" id="vc"></div>
   <label class="lb">${t('dt')}</label><input class="in" id="dd" type="date">
   <label class="lb">${t('ds')}</label><textarea class="in" id="ds" rows="6" spellcheck="false"></textarea>
   <label class="lb">${t('ser')}</label><input class="in" id="sr" list="srl" maxlength="40"><datalist id="srl"></datalist>
-  <label class="lb">${t('tag')}</label><div class="tags" id="tgs"></div></aside>
-  <aside class="card"><h3 id="ckh"></h3><div class="ckl" id="ckl"></div></aside></div>
+  <label class="lb">${t('tag')}</label><div class="tags" id="tgs"></div></aside></div>
  </div><button class="fab" id="tp" aria-label="${t('tele')}"><span class="rec"></span><b>${t('tele')}</b></button></div>`;
  $('#ttl').value=g.title;$('#ttl').placeholder=t('title');
  $('#txt').value=g.text;$('#txt').placeholder=t('ph');
  const dur=()=>{const d=mmss(secs($('#txt').value));document.querySelectorAll('.dur').forEach(e=>e.textContent=d)};
- const counts=()=>{const v=$('#txt').value,x=v.trim(),a=$('#txt');$('#cnt').textContent=(x?x.split(/\s+/).length:0)+' '+t('words')+' · '+x.length+' '+t('chars')+' · ⏱ '+mmss(secs(v));$('#hl').innerHTML=esc(v).replace(/\[[^\]\n]*\]/g,m=>'<mark>'+m+'</mark>');a.style.height='auto';a.style.height=Math.max(a.scrollHeight,innerHeight*.62)+'px';dur()};
+ const counts=()=>{const v=$('#txt').value,x=v.trim(),a=$('#txt');$('#cnt').textContent=(x?x.split(/\s+/).length:0)+' '+t('words')+' · '+x.length+' '+t('chars')+' · ⏱ '+mmss(secs(v));const h=$('#hl');h.innerHTML=esc(v).replace(/\[[^\]\n]*\]/g,m=>'<mark class="n'+ntype(m)+'">'+m+'</mark>')+'\u200b';h.style.paddingRight=(a.offsetWidth-a.clientWidth+6)+'px';h.scrollTop=a.scrollTop;dur()};
  const media=()=>{
   $('#lg').innerHTML=g.logo?`<img src="${g.logo}" alt=""><span class="x" id="xl">×</span>`:t('logo');
   $('#th').innerHTML=g.thumb?`<img src="${g.thumb}" alt=""><span class="x" id="dt" title="${t('dlth')}" style="right:36px">⬇</span><span class="x" id="xt">×</span><b class="dur"></b>`:t('upth');
@@ -593,6 +629,7 @@ function ed(){if(S.view==='i'){edIdea();return}
  $('#dd').value=g.date||'';$('#dd').onchange=e=>{g.date=e.target.value;save();list()};
  $('#ds').value=g.desc||'';$('#ds').oninput=e=>{g.desc=e.target.value;save()};
  $('#tp').onclick=()=>{sSel();tele(g)};
+ $('#txt').onscroll=()=>{$('#hl').scrollTop=$('#txt').scrollTop};
  $('#tb').onclick=()=>{g.pub=!g.pub;g.pub?sOn():sOff();save();tgl();list()};
  $('#hs').onclick=()=>{sSel();snap(g,true);histUI(g)};
  $('#ex').onclick=()=>{sSel();exportUI(g)};
@@ -643,6 +680,7 @@ function dlBk(){if(Date.now()-(S.lastBk||0)>864e5)$('#exp').click()}
 function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none';const q=$('#abi');q.innerHTML=[5,10,20,30].map(n=>`<option value="${n}">${n} ${t('abm')}</option>`).join('');q.value=String(S.abi||10);q.disabled=!S.ab;$('#abir').style.opacity=S.ab?'':'.45';$('#abdh').style.display=S.abd&&!S.ab?'':'none'}
 /* release notes */
 const CL=[
+{v:'2.0',tr:['Yeni üç sütunlu düzen: solda Durum ve Yayın öncesi kontrol, ortada metin, sağda küçük resim ve YouTube bilgileri','Sayfa kaymıyor, yalnızca metin kayıyor (ince kaydırma çubuğu)','[ARA SAHNE] notları tema renginde, [GÖRÜNTÜ] notları ayrı bir renkte; hem editörde hem seslendirme modunda. Diğer notlar gri'],en:['New three-column layout: Status and Pre-publish checklist on the left, text in the middle, thumbnail and YouTube details on the right','The page no longer scrolls; only the text does (thin scrollbar)','[ARA SAHNE] notes use the theme color and [GÖRÜNTÜ] notes get their own color, in both the editor and teleprompter mode. Other notes are gray']},
 {v:'1.9',tr:['Otomatik yedek sıklığı: 5, 10, 20 veya 30 dakikada bir seçilebiliyor (öneri: 10)','Güncelleme notları ekranı (sürüm yazısına tıkla)','Küçük resim indirme düğmesi; yeni yüklenen kapaklar daha yüksek kalitede (1280 px) saklanıyor'],en:['Auto-backup frequency: choose every 5, 10, 20 or 30 minutes (suggested: 10)','Release notes screen (tap the version label)','Thumbnail download button; new uploads are stored at higher quality (1280 px)']},
 {v:'1.8',tr:['Google Drive hatalarında kod ve neden gösteriliyor (403 gibi)','Google girişinde Drive izni verilmezse açık bir uyarı çıkıyor'],en:['Drive errors now show a code and reason (such as 403)','A clear warning appears if Drive access isn’t granted on the Google screen']},
 {v:'1.7',tr:['Giriş süresi dolunca ekrana ilk dokunuşta Google’a otomatik yeniden bağlanma denemesi','Çakışma penceresinde daha açık seçenekler: Drive’daki veriyi kullan, Bu cihazdaki veriyi kullan, İkisini birleştir','Sol altta “☁ Drive: eşitlendi · x dk önce” durumu'],en:['Automatic Google re-sign-in attempt on the first tap after the session expires','Clearer conflict options: use Drive’s data, use this device’s data, or merge both','“☁ Drive: synced · x min ago” status at the bottom left']},
@@ -740,7 +778,7 @@ function tele(g){
  o.innerHTML=`<div class="tpc"><b></b><label>${t('size')}<input type="range" id="ps" min="24" max="110"></label><label>${t('speed')}<input type="range" id="pv" min="0" max="160"></label><button class="tg" id="pn">🏷 ${t('notes')}</button><button class="add" id="pp" style="margin:0;padding:9px 18px"></button><button class="mini" id="pc">${t('close')} ✕</button></div><div id="tpb"><div></div></div>`;
  document.body.appendChild(o);
  const q=s=>o.querySelector(s),b=q('#tpb'),d=b.firstChild;
- const draw=()=>{d.style.fontSize=P.size+'px';d.innerHTML=g.text.split('\n').map(l=>{if(!l.trim())return'';let h=esc(l);if(P.notes)h=h.replace(/\[[^\]]*\]/g,m=>'<span class="nt">'+m+'</span>');else{h=h.replace(/\[[^\]]*\]/g,'').trim();if(!h)return''}return'<p>'+h+'</p>'}).join('')};
+ const draw=()=>{d.style.fontSize=P.size+'px';d.innerHTML=g.text.split('\n').map(l=>{if(!l.trim())return'';let h=esc(l);if(P.notes)h=h.replace(/\[[^\]]*\]/g,m=>'<span class="nt n'+ntype(m)+'">'+m+'</span>');else{h=h.replace(/\[[^\]]*\]/g,'').trim();if(!h)return''}return'<p>'+h+'</p>'}).join('')};
  q('b').textContent=g.title||t('untitled');q('#ps').value=P.size;q('#pv').value=P.speed;q('#pn').classList.toggle('on',P.notes);
  let play=false,pos=0,last=0,pt=0,raf;
  const lab=()=>q('#pp').textContent=(play?'⏸ '+t('pause'):'▶ '+t('play'));
@@ -786,7 +824,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')cm()});
 $('#tabs').onclick=e=>{const b=e.target.closest('.tb');if(b){showTab(b.dataset.k);$('.pr').scrollTop=0;sTick()}};
 $('#pnm').oninput=e=>{(S.pf=S.pf||{}).name=e.target.value;prof();save()};
 $('#pch').oninput=e=>{(S.pf=S.pf||{}).ch=e.target.value;const y=$('#yn');if(y)y.textContent=S.pf.ch||'YouTube';save()};
-$('#fs').oninput=e=>{S.fs=+e.target.value;document.documentElement.style.setProperty('--fs',S.fs+'px');const a=$('#txt');if(a){a.style.height='auto';a.style.height=Math.max(a.scrollHeight,innerHeight*.62)+'px'}save()};
+$('#fs').oninput=e=>{S.fs=+e.target.value;document.documentElement.style.setProperty('--fs',S.fs+'px');const a=$('#txt');if(a){$('#hl').scrollTop=a.scrollTop;$('#hl').style.paddingRight=(a.offsetWidth-a.clientWidth+6)+'px'}save()};
 $('#vol').oninput=e=>{S.vol=+e.target.value;save()};$('#vol').onchange=sSel;
 $('#itg').onclick=()=>{S.intro=S.intro===false;save();const o=S.intro!==false;$('#itg').classList.toggle('on',o);$('#itg').setAttribute('aria-checked',o);sTick()};
 $('#md').addEventListener('click',e=>{const o=e.target.closest('.opt'),d=o&&o.dataset;if(!d)return;
