@@ -318,7 +318,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='1.7';
+const VER='1.8';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -432,6 +432,8 @@ gerr:['Eşitleme başarısız','Sync failed','同期に失敗しました','동�
 gok:['Drive ile eşitlendi','Synced with Drive','ドライブと同期しました','드라이브와 동기화됨','Mit Drive synchronisiert','已与云端硬盘同步'],
 gc:['Eşitleme çakışması','Sync conflict','同期の競合','동기화 충돌','Synchronisierungskonflikt','同步冲突'],
 gcd:['Hem bu cihazda hem Drive’da farklı veriler var. Ne yapalım?','This device and Drive both have different data. What should we do?','この端末とドライブの両方に異なるデータがあります。どうしますか?','이 기기와 드라이브에 서로 다른 데이터가 있습니다. 어떻게 할까요?','Dieses Gerät und Drive haben unterschiedliche Daten. Was tun?','此设备和云端硬盘上的数据不同。该怎么办?'],
+gscope:['Drive izni verilmedi. Google ekranında Drive kutusunu işaretleyip tekrar dene.','Drive access wasn’t granted. Tick the Drive box on the Google screen and try again.','ドライブへのアクセスが許可されていません。Googleの画面でドライブにチェックを入れて再試行してください。','드라이브 권한이 허용되지 않았습니다. 구글 화면에서 드라이브 항목을 선택하고 다시 시도하세요.','Drive-Zugriff wurde nicht erteilt. Aktiviere das Drive-Kästchen auf dem Google-Bildschirm und versuche es erneut.','未授予云端硬盘权限。请在 Google 页面勾选云端硬盘后重试。'],
+gapi:['Drive API bu Google Cloud projesinde kapalı olabilir.','The Drive API may be disabled in this Google Cloud project.','このGoogle CloudプロジェクトでDrive APIが無効の可能性があります。','이 Google Cloud 프로젝트에서 Drive API가 꺼져 있을 수 있습니다.','Die Drive-API ist in diesem Google-Cloud-Projekt möglicherweise deaktiviert.','此 Google Cloud 项目中可能未启用 Drive API。'],
 gsyn:['eşitlendi','synced','同期済み','동기화됨','synchronisiert','已同步'],
 gcr:['Drive’daki veriyi kullan','Use the data in Drive','ドライブのデータを使う','드라이브의 데이터 사용','Daten aus Drive verwenden','使用云端硬盘中的数据'],
 gcrd:['Bu cihazdaki veriler silinir, Drive’dakilerle değiştirilir','This device’s data is replaced with what is in Drive','この端末のデータはドライブのデータに置き換えられます','이 기기의 데이터는 드라이브의 데이터로 대체됩니다','Die Daten dieses Geräts werden durch die aus Drive ersetzt','本设备的数据将被云端硬盘中的数据替换'],
@@ -669,8 +671,8 @@ const hsh=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.ch
 const gH=()=>hsh(JSON.stringify({g:S.games,t:S.trash||[],i:S.ideas||[],p:S.pf||{}}));
 const gp=()=>({v:1,t:Date.now(),games:S.games,trash:S.trash||[],ideas:S.ideas||[],pf:S.pf||{}});
 const loadGIS=()=>window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>no('offline');document.head.append(s)});
-function gtoken(inter){if(gtk&&Date.now()<gexp-6e4)return Promise.resolve(gtk);return loadGIS().then(()=>new Promise((ok,no)=>{gtc=gtc||google.accounts.oauth2.initTokenClient({client_id:CID,scope:GSC,callback:()=>{},error_callback:e=>gecb&&gecb(e)});gtc.callback=r=>{if(r.error)return no(r.error);gtk=r.access_token;gexp=Date.now()+(r.expires_in||3600)*1e3;ok(gtk)};gecb=e=>no(e.type||'err');gtc.requestAccessToken({prompt:inter?'':'none'})}))}
-async function gf(u,o={}){const r=await fetch(u,{...o,headers:{...(o.headers||{}),Authorization:'Bearer '+gtk}});if(!r.ok){const e=new Error('http');e.status=r.status;if(r.status===401){gtk=null;e.need=1}throw e}return r}
+function gtoken(inter){if(gtk&&Date.now()<gexp-6e4)return Promise.resolve(gtk);return loadGIS().then(()=>new Promise((ok,no)=>{gtc=gtc||google.accounts.oauth2.initTokenClient({client_id:CID,scope:GSC,callback:()=>{},error_callback:e=>gecb&&gecb(e)});gtc.callback=r=>{if(r.error)return no(r.error);if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,GSC))return no({scope:1});gtk=r.access_token;gexp=Date.now()+(r.expires_in||3600)*1e3;ok(gtk)};gecb=e=>no(e.type||'err');gtc.requestAccessToken({prompt:inter?'':'none'})}))}
+async function gf(u,o={}){const r=await fetch(u,{...o,headers:{...(o.headers||{}),Authorization:'Bearer '+gtk}});if(!r.ok){const e=new Error('http');e.status=r.status;try{const j=await r.clone().json();e.reason=(j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason)||'';e.msg=(j.error&&j.error.message)||''}catch(x){}if(r.status===401){gtk=null;e.need=1}throw e}return r}
 const gmeta=async()=>((await(await gf(`${DR}?spaces=appDataFolder&q=${encodeURIComponent("name='"+GFN+"' and trashed=false")}&fields=files(id,version)`)).json()).files||[])[0]||null;
 const gpull=async m=>(await gf(`${DR}/${m.id}?alt=media`)).json();
 async function gpush(m,pl){const body=JSON.stringify(pl);if(m)return(await gf(`${UP}/${m.id}?uploadType=media&fields=id,version`,{method:'PATCH',headers:{'Content-Type':'application/json'},body})).json();
@@ -684,7 +686,7 @@ function gmerge(rm){const loc=new Map(S.games.map(g=>[g.id,g])),un=(a,b)=>{const
  S.trash=un(S.trash||[],rm.trash);S.ideas=un(S.ideas||[],rm.ideas);if(!S.pf||!Object.keys(S.pf).length)S.pf=rm.pf||{}}
 async function gsync(inter){
  if(!S.gd||gbusy||gconf||!navigator.onLine)return;gbusy=1;
- try{await gtoken(inter).catch(()=>{throw{need:1}});
+ try{await gtoken(inter).catch(x=>{throw{need:1,scope:x&&x.scope}});
   const m=await gmeta(),h=gH(),empty=!S.games.length&&!(S.ideas||[]).length&&!(S.trash||[]).length;
   if(!m){const r=await gpush(null,gp());gdone(inter,r.version,h)}
   else{const first=S.gver==null,rc=m.version!==S.gver,lc=h!==S.ghash;
@@ -693,7 +695,7 @@ async function gsync(inter){
    else if(lc){const r=await gpush(m,gp());gdone(inter,r.version,h)}
    else gdone(inter,m.version,h)}
  }catch(e){gerr(e,inter)}finally{gbusy=0}}
-function gerr(e,inter){if(e&&e.need){S.gneed=true;idbSet(S);gUI();if(inter)toast(t('gerr'));return}console.warn(e);gUI();if(!inter&&Date.now()-gerrT<3e5)return;gerrT=Date.now();toast(t('gerr')+(e&&e.status?' ['+e.status+']':''))}
+function gerr(e,inter){if(e&&e.need){S.gneed=true;idbSet(S);gUI();if(e.scope)toast(t('gscope'));else if(inter)toast(t('gerr'));return}console.warn(e);gUI();if(!inter&&Date.now()-gerrT<3e5)return;gerrT=Date.now();toast(t('gerr')+(e&&e.status?' ['+e.status+(e.reason?' '+e.reason:'')+']':'')+(e&&e.reason==='accessNotConfigured'?' '+t('gapi'):e&&e.reason==='insufficientPermissions'?' '+t('gscope'):''))}
 function gconflict(m){gconf=1;const sh=sheet(t('gc'),`<p class="hint" style="margin-bottom:10px">${t('gcd')}</p><div class="box">${[['r','☁️','gcr','gcrd'],['l','💻','gcl','gcld'],['m','🔀','gcm','gcmd']].map(([k,i,a,b])=>`<button class="opt" data-c="${k}"><span class="ic">${i}</span><b>${t(a)}</b><small>${t(b)}</small></button>`).join('')}</div>`);
  const ob=new MutationObserver(()=>{if(!document.body.contains(sh)){gconf=0;ob.disconnect()}});ob.observe(document.body,{childList:true});
  sh.addEventListener('click',async e=>{const o=e.target.closest('[data-c]');if(!o)return;const k=o.dataset.c;sh.close();gbusy=1;
