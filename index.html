@@ -272,6 +272,11 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 #list{overflow-x:hidden}.bd{min-width:0;max-width:100%}
 .bd span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip{max-width:100%;min-width:0}.chip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfoot{cursor:pointer;border-radius:12px;transition:.25s}.pfoot:hover small{color:var(--acc)}
+.cl h3{margin:16px 0 6px;font-size:15px}.cl:first-child h3{margin-top:0}
+.cl ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:1.65}
+.nw{margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+#abi:disabled{cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -310,7 +315,8 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
    <section class="pg" data-p="lg"><div class="sh" data-i="lang"></div><div class="box g3" id="lgo"></div></section>
    <section class="pg" data-p="bk"><div class="sh" data-i="t_bk"></div><div class="box g2"><button class="opt" id="exp"><span class="ic">💾</span><b data-i="exp"></b><small data-i="bkh"></small></button><button class="opt" id="imp"><span class="ic">📂</span><b data-i="imp"></b><small data-i="bkh2"></small></button><input type="file" id="impf" accept=".json" hidden></div>
     <div id="gdb" style="display:none"><div class="sh" data-i="gdr"></div><div class="box"><button class="opt" id="gcn"><span class="ic">☁️</span><b data-i="gcn"></b><small data-i="gcnd"></small></button><div id="gcx" style="display:none"><p class="hint" id="gst" style="margin-bottom:10px"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" id="gsn" data-i="gsn"></button><button class="mini" id="gdc" data-i="gdc"></button></div></div></div></div>
-    <div class="sh" data-i="abk"></div><div class="box"><div class="row"><span data-i="abk"></span><button class="ios" id="abk" role="switch"><i></i></button></div><div class="row"><button class="mini" id="abf" data-i="abf"></button><span id="abd" style="font-size:12px"></span></div><div class="row"><button class="mini" id="abn" data-i="abn"></button><span style="font-size:12px"><span data-i="abl"></span>: <b id="abt"></b></span></div><p class="hint" data-i="abu"></p></div>
+    <div class="sh" data-i="abk"></div><div class="box"><div class="row"><span data-i="abk"></span><button class="ios" id="abk" role="switch"><i></i></button></div><div class="row"><button class="mini" id="abf" data-i="abf"></button><span id="abd" style="font-size:12px"></span></div><div class="row"><button class="mini" id="abn" data-i="abn"></button><span style="font-size:12px"><span data-i="abl"></span>: <b id="abt"></b></span></div>
+    <div class="row" id="abir"><span data-i="abi"></span><select class="in" id="abi" style="width:auto;margin:0"></select></div><p class="hint" id="abdh" style="display:none" data-i="abdh"></p><p class="hint" data-i="abu"></p></div>
     <div id="instb" style="display:none"><div class="sh" data-i="insh"></div><div class="box"><button class="opt" id="inst" style="display:none"><span class="ic">📲</span><b data-i="inst"></b><small data-i="insd"></small></button><p class="hint" data-i="insi"></p></div></div></section>
   </div>
  </div></div>
@@ -318,7 +324,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='1.8';
+const VER='1.9';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -432,6 +438,12 @@ gerr:['Eşitleme başarısız','Sync failed','同期に失敗しました','동�
 gok:['Drive ile eşitlendi','Synced with Drive','ドライブと同期しました','드라이브와 동기화됨','Mit Drive synchronisiert','已与云端硬盘同步'],
 gc:['Eşitleme çakışması','Sync conflict','同期の競合','동기화 충돌','Synchronisierungskonflikt','同步冲突'],
 gcd:['Hem bu cihazda hem Drive’da farklı veriler var. Ne yapalım?','This device and Drive both have different data. What should we do?','この端末とドライブの両方に異なるデータがあります。どうしますか?','이 기기와 드라이브에 서로 다른 데이터가 있습니다. 어떻게 할까요?','Dieses Gerät und Drive haben unterschiedliche Daten. Was tun?','此设备和云端硬盘上的数据不同。该怎么办?'],
+abi:['Otomatik yedek sıklığı','Auto-backup frequency','自動バックアップの頻度','자동 백업 주기','Häufigkeit des Auto-Backups','自动备份频率'],
+abm:['dakikada bir','minutes','分ごと','분마다','Minuten','分钟一次'],
+abdh:['İndirme yedeği günde bir kez alınır, sıklık ayarı klasör yedeğinde çalışır.','The download backup runs once a day; the frequency setting applies to folder backup.','ダウンロードバックアップは1日1回です。頻度設定はフォルダへのバックアップで有効です。','다운로드 백업은 하루에 한 번 실행됩니다. 주기 설정은 폴더 백업에 적용됩니다.','Das Download-Backup läuft einmal täglich; die Häufigkeit gilt für das Ordner-Backup.','下载备份每天一次；频率设置仅适用于文件夹备份。'],
+cl:['Güncelleme notları','Release notes','アップデート情報','업데이트 노트','Versionshinweise','更新说明'],
+clnew:['Yeni','New','新着','새로움','Neu','最新'],
+dlth:['Küçük resmi indir','Download thumbnail','サムネイルをダウンロード','썸네일 다운로드','Vorschaubild herunterladen','下载缩略图'],
 gscope:['Drive izni verilmedi. Google ekranında Drive kutusunu işaretleyip tekrar dene.','Drive access wasn’t granted. Tick the Drive box on the Google screen and try again.','ドライブへのアクセスが許可されていません。Googleの画面でドライブにチェックを入れて再試行してください。','드라이브 권한이 허용되지 않았습니다. 구글 화면에서 드라이브 항목을 선택하고 다시 시도하세요.','Drive-Zugriff wurde nicht erteilt. Aktiviere das Drive-Kästchen auf dem Google-Bildschirm und versuche es erneut.','未授予云端硬盘权限。请在 Google 页面勾选云端硬盘后重试。'],
 gapi:['Drive API bu Google Cloud projesinde kapalı olabilir.','The Drive API may be disabled in this Google Cloud project.','このGoogle CloudプロジェクトでDrive APIが無効の可能性があります。','이 Google Cloud 프로젝트에서 Drive API가 꺼져 있을 수 있습니다.','Die Drive-API ist in diesem Google-Cloud-Projekt möglicherweise deaktiviert.','此 Google Cloud 项目中可能未启用 Drive API。'],
 gsyn:['eşitlendi','synced','同期済み','동기화됨','synchronisiert','已同步'],
@@ -501,7 +513,7 @@ const $=s=>document.querySelector(s);
 const t=k=>T[k][L.findIndex(l=>l[0]===S.lang)];
 const cur=()=>S.games.find(g=>g.id===S.sel);
 let tm;
-function save(){idbSet(S).then(()=>{if(S.ab&&dirH){clearTimeout(abTm);abTm=setTimeout(()=>autoBk(false),20000)}else if(S.abd){clearTimeout(abTm);abTm=setTimeout(dlBk,20000)}if(S.gd){clearTimeout(gTm);gTm=setTimeout(()=>gsync(false),15000)}const s=$('#sv');if(s){s.textContent='✓ '+t('saved');s.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>s.classList.remove('show'),1200)}}).catch(()=>alert('Storage error / Depolama hatası'))}
+function save(){idbSet(S).then(()=>{if(S.ab&&dirH){if(!abPend){abPend=1;abTm=setTimeout(()=>{abPend=0;autoBk(false)},Math.max(15e3,(S.lastBk||0)+(S.abi||10)*6e4-Date.now()))}}else if(S.abd){clearTimeout(abTm);abTm=setTimeout(dlBk,20000)}if(S.gd){clearTimeout(gTm);gTm=setTimeout(()=>gsync(false),15000)}const s=$('#sv');if(s){s.textContent='✓ '+t('saved');s.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>s.classList.remove('show'),1200)}}).catch(()=>alert('Storage error / Depolama hatası'))}
 
 /* sound */
 let AC;
@@ -509,7 +521,7 @@ function beep(f=660,d=.09,f2,v=.05,type='sine'){if(!S.snd)return;try{AC=AC||new(
 const sTick=()=>beep(1000,.035,null,.015),sSel=()=>beep(520,.14,820),sOn=()=>{beep(660,.1,null,.05);setTimeout(()=>beep(990,.16),70)},sOff=()=>beep(520,.12,330),sAdd=()=>{beep(440,.1);setTimeout(()=>beep(660,.1),80);setTimeout(()=>beep(880,.18),160)};
 
 /* images */
-function pic(file,max,type){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL(type,.85))};i.src=fr.result};fr.readAsDataURL(file)})}
+function pic(file,max,type,q){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL(type,q||.85))};i.src=fr.result};fr.readAsDataURL(file)})}
 const pick=(cb)=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>f.files[0]&&cb(f.files[0]);f.click()};
 
 /* list */
@@ -559,15 +571,16 @@ function ed(){if(S.view==='i'){edIdea();return}
  const counts=()=>{const v=$('#txt').value,x=v.trim(),a=$('#txt');$('#cnt').textContent=(x?x.split(/\s+/).length:0)+' '+t('words')+' · '+x.length+' '+t('chars')+' · ⏱ '+mmss(secs(v));$('#hl').innerHTML=esc(v).replace(/\[[^\]\n]*\]/g,m=>'<mark>'+m+'</mark>');a.style.height='auto';a.style.height=Math.max(a.scrollHeight,innerHeight*.62)+'px';dur()};
  const media=()=>{
   $('#lg').innerHTML=g.logo?`<img src="${g.logo}" alt=""><span class="x" id="xl">×</span>`:t('logo');
-  $('#th').innerHTML=g.thumb?`<img src="${g.thumb}" alt=""><span class="x" id="xt">×</span><b class="dur"></b>`:t('upth');
+  $('#th').innerHTML=g.thumb?`<img src="${g.thumb}" alt=""><span class="x" id="dt" title="${t('dlth')}" style="right:36px">⬇</span><span class="x" id="xt">×</span><b class="dur"></b>`:t('upth');
   if(g.thumb)$('#yi').src=g.thumb;else $('#yi').removeAttribute('src');$('#yi').style.display=g.thumb?'':'none';dur();
   $('#xl')&&($('#xl').onclick=e=>{e.stopPropagation();g.logo='';save();media();list()});
   $('#xt')&&($('#xt').onclick=e=>{e.stopPropagation();g.thumb='';save();media()});
+  $('#dt')&&($('#dt').onclick=e=>{e.stopPropagation();const a=document.createElement('a');a.href=g.thumb;a.download=((g.title||'thumbnail').replace(/[\\/:*?"<>|]+/g,'').trim()||'thumbnail')+'.jpg';a.click();sTick()});
  };
  const tgl=()=>{$('#tv').classList.toggle('on',g.voice);$('#te').classList.toggle('on',g.edit);$('#tb').classList.toggle('on',!!g.pub)};
  counts();media();tgl();
  $('#lg').onclick=()=>pick(async f=>{g.logo=await pic(f,192,'image/png');save();media();list();sAdd()});
- $('#th').onclick=()=>pick(async f=>{g.thumb=await pic(f,960,'image/jpeg');save();media();sAdd()});
+ $('#th').onclick=()=>pick(async f=>{g.thumb=await pic(f,1280,'image/jpeg',.92);save();media();sAdd()});
  $('#ttl').oninput=e=>{g.title=e.target.value;save();list();yp()};
  let dt;$('#txt').oninput=e=>{g.text=e.target.value;counts();clearTimeout(dt);dt=setTimeout(()=>{snap(g);save()},350)};
  $('#tv').onclick=()=>{g.voice=!g.voice;g.voice?sOn():sOff();save();tgl();list()};
@@ -621,13 +634,26 @@ function toast(m,a,fn){const e=document.createElement('div');e.className='toast'
 /* auto backup */
 const kget=async k=>{const d=await DB;return d?new Promise(r=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}):null};
 const kset=async(k,v)=>{const d=await DB;if(!d)return;return new Promise(r=>{const x=d.transaction('k','readwrite');x.objectStore('k').put(v,k);x.oncomplete=r;x.onerror=r})};
-let dirH=null,abTm;
+let dirH=null,abTm,abPend=0;
 async function abPerm(ask){if(!dirH)return false;try{const o={mode:'readwrite'};if(await dirH.queryPermission(o)==='granted')return true;return !!ask&&await dirH.requestPermission(o)==='granted'}catch(e){return false}}
 async function autoBk(ask,force){if(!dirH||(!S.ab&&!force))return false;if(!await abPerm(ask))return false;try{const fh=await dirH.getFileHandle('StoryDesk-yedek-'+new Date().getDay()+'.json',{create:true}),w=await fh.createWritable();await w.write(JSON.stringify(S));await w.close();S.lastBk=Date.now();idbSet(S);abst();return true}catch(e){perr=e.name;return false}}
 let perr='';
 async function pickDir(){perr='';try{dirH=await showDirectoryPicker({mode:'readwrite'});try{await kset('dir',dirH)}catch(e){}return true}catch(e){perr=e.name||'err';return false}}
 function dlBk(){if(Date.now()-(S.lastBk||0)>864e5)$('#exp').click()}
-function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none'}
+function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none';const q=$('#abi');q.innerHTML=[5,10,20,30].map(n=>`<option value="${n}">${n} ${t('abm')}</option>`).join('');q.value=String(S.abi||10);q.disabled=!S.ab;$('#abir').style.opacity=S.ab?'':'.45';$('#abdh').style.display=S.abd&&!S.ab?'':'none'}
+/* release notes */
+const CL=[
+{v:'1.9',tr:['Otomatik yedek sıklığı: 5, 10, 20 veya 30 dakikada bir seçilebiliyor (öneri: 10)','Güncelleme notları ekranı (sürüm yazısına tıkla)','Küçük resim indirme düğmesi; yeni yüklenen kapaklar daha yüksek kalitede (1280 px) saklanıyor'],en:['Auto-backup frequency: choose every 5, 10, 20 or 30 minutes (suggested: 10)','Release notes screen (tap the version label)','Thumbnail download button; new uploads are stored at higher quality (1280 px)']},
+{v:'1.8',tr:['Google Drive hatalarında kod ve neden gösteriliyor (403 gibi)','Google girişinde Drive izni verilmezse açık bir uyarı çıkıyor'],en:['Drive errors now show a code and reason (such as 403)','A clear warning appears if Drive access isn’t granted on the Google screen']},
+{v:'1.7',tr:['Giriş süresi dolunca ekrana ilk dokunuşta Google’a otomatik yeniden bağlanma denemesi','Çakışma penceresinde daha açık seçenekler: Drive’daki veriyi kullan, Bu cihazdaki veriyi kullan, İkisini birleştir','Sol altta “☁ Drive: eşitlendi · x dk önce” durumu'],en:['Automatic Google re-sign-in attempt on the first tap after the session expires','Clearer conflict options: use Drive’s data, use this device’s data, or merge both','“☁ Drive: synced · x min ago” status at the bottom left']},
+{v:'1.6',tr:['Google Drive eşitleme: telefon, bilgisayar ve diğer cihazlarda aynı veri','Değişiklikler birkaç saniye sonra otomatik gönderilir, açılışta ve geri dönünce kontrol edilir','Çakışma çözümü ve veri birleştirme'],en:['Google Drive sync: the same data on phone, computer and other devices','Changes are sent automatically after a few seconds and checked on open and return','Conflict resolution and data merging']},
+{v:'1.5',tr:['PWA: bilgisayara ve telefona uygulama olarak kurulabilir, çevrimdışı çalışır','Yeni sürüm hazır olunca “Yenile” bildirimi','Ayarlar’da “Uygulamayı yükle” düğmesi'],en:['PWA: installable on computer and phone, works offline','“Reload” notice when a new version is ready','“Install app” button in settings']},
+{v:'1.4',tr:['Uzun seri ve etiket adları “…” ile kısalıyor, üzerine gelince tam ad görünüyor','Oyun listesindeki seri rozetleri ve etiket kutucukları da kısalıyor'],en:['Long series and tag names are cut with “…” and show in full on hover','Series badges in the list and tag chips are shortened too']},
+{v:'1.3',tr:['Ses kaydı, kurgu ve yayınlandı anahtarları sağ paneldeki “Durum” kartına taşındı','Metnin üstünde yalnızca Sürüm geçmişi ve Dışa aktar kaldı','Seslendirme modu sağ altta kayıt simgeli yüzen düğme oldu','Telefonda Durum kartı metnin üstünde'],en:['Voice, edit and published switches moved to the “Status” card on the right','Only Version history and Export remain above the text','Teleprompter mode is now a floating record-style button at the bottom right','On phones the Status card sits above the text']},
+{v:'1.2',tr:['Çöp kutusu: silinen oyunlar 30 gün saklanır, geri getirilebilir','Dışa aktar: temiz metni kopyala, notlarla kopyala, .txt ve Word (.doc)','Tüm oyunlarda arama: başlık, metin, açıklama, seri, etiket','Sol altta yedek durumu','Fikirler listesi, öncelik yıldızı ve “Oyuna dönüştür”'],en:['Trash: deleted games are kept for 30 days and can be restored','Export: copy clean text, copy with notes, .txt and Word (.doc)','Search across all games: title, text, description, series, tags','Backup status at the bottom left','Ideas list with priority star and “Turn into a game”']},
+{v:'1.1',tr:['Opera GX ve diğer tarayıcılar için otomatik yedekte hata mesajları ve günlük indirme yedeği','Profil fotoğrafı: ayarlarda ve YouTube önizleme kartında kanal resmi olarak görünür','Küçük resmi kaldıran düğmede normal fare imleci'],en:['Clear errors and a daily download backup for Opera GX and other browsers','Profile photo shown in settings and as the channel picture in the YouTube preview','Normal mouse cursor on the thumbnail remove button']},
+{v:'1.0',tr:['İlk sürüm: oyun hikayesi yazma ortamı, her oyun için ayrı kayıt, logo ve küçük resim, yazım altı çizgisi yok','Ses kaydı ve kurgu işaretleri, YouTube kartı önizlemesi ve süre rozeti, başlık, açıklama, yayın tarihi','6 dil, açık ve koyu mod, 6 vurgu rengi, Mat ve Saydam (Liquid Glass) materyali','Açılış animasyonu, iOS tarzı animasyonlar ve ses efektleri','Seslendirme modu, sürüm geçmişi, seri ve etiketler, yayın öncesi kontrol listesi, klasöre otomatik yedek','Telefon ve tablet düzeni'],en:['First release: game-story writing space, separate saving per game, logo and thumbnail, no spellcheck underlines','Voice and edit marks, YouTube card preview with duration badge, title, description, publish date','6 languages, light and dark mode, 6 accent colors, Matte and Clear (Liquid Glass) materials','Intro animation, iOS-style motion and sound effects','Teleprompter mode, version history, series and tags, pre-publish checklist, auto backup to a folder','Phone and tablet layout']}];
+function clUI(){const L=S.lang==='tr'?'tr':'en';sheet(t('cl'),CL.map((c,i)=>`<div class="cl"><h3>Edition ${c.v}${i?'':' <span class="nw">'+t('clnew')+'</span>'}</h3><ul>${c[L].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''))}
 /* sheet / trash / export / ideas / status */
 function sheet(title,html){const m=document.createElement('div');m.className='md';m.innerHTML=`<div class="pn one"><div class="pr"><div class="ph"><h2></h2><button class="done">${t('close')}</button></div><div>${html}</div></div></div>`;document.body.appendChild(m);m.querySelector('h2').textContent=title;requestAnimationFrame(()=>m.classList.add('on'));
  const close=()=>{m.classList.remove('on');document.removeEventListener('keydown',kd);setTimeout(()=>m.remove(),450)},kd=e=>{if(e.key==='Escape')close()};m.querySelector('.done').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});document.addEventListener('keydown',kd);m.close=close;return m}
@@ -774,6 +800,8 @@ $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.view=b.d
 $('#q').oninput=e=>{Q=e.target.value.trim();list()};
 $('#bks').onclick=()=>S.gd?gsync(true):$('#exp').click();
 $('#trb').onclick=()=>{sSel();trashUI()};
+$('#abi').onchange=e=>{S.abi=+e.target.value;save();sTick()};
+$('.pfoot').onclick=()=>{sSel();clUI()};
 $('#fse').onchange=e=>{e.target.title=e.target.value;S.fse=e.target.value;save();list(1);sSel()};
 $('#ftg').onchange=e=>{e.target.title=e.target.value;S.ftg=e.target.value;save();list(1);sSel()};
 $('#mn').onclick=()=>{$('aside.sb').classList.add('open');$('#dr').classList.add('on');sTick()};$('#dr').onclick=closeDr;
