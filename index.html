@@ -296,22 +296,46 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .txc .hl{overflow:hidden}
 .txc textarea.tx:focus,.txc textarea.tx:focus-visible{outline:0}
 .lc,.rc{display:flex;flex-direction:column;gap:20px}
-@media(min-width:1181px){
+.cols{display:contents}
+@media(max-width:1199px){.grid{grid-template-columns:1fr}.cols,.lc,.rc{display:contents}.txc{order:1;height:70vh}.stc{order:0}.thc{order:2}.ckc{order:3}}
+@media(min-width:1200px){
  main:has(.ed.fit){padding:22px 24px;overflow:hidden}
  .app{grid-template-rows:minmax(0,1fr)}
  .ed.fit{height:100%;width:100%;max-width:1580px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
  .ed.fit .head{flex:none;margin-bottom:16px}
- .ed.fit .grid{flex:1;min-height:0;grid-template-columns:320px minmax(0,1fr) 340px;align-items:stretch;gap:18px}
- .ed.fit .lc,.ed.fit .rc{gap:16px;min-height:0;overflow-y:auto}
- .ed.fit .txc{height:auto}
+ .ed.fit .grid{flex:1;min-height:0;align-items:stretch;gap:18px;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:minmax(0,1fr)}
+ .ed.fit .txc,.ed.fit .cols,.ed.fit .lc,.ed.fit .rc{grid-row:1}
+ .ed.fit .txc{height:auto;grid-column:1}
+ .ed.fit .cols{display:flex;flex-direction:column;gap:16px;grid-column:2;min-height:0;overflow-y:auto}
+ .ed.fit .lc,.ed.fit .rc{display:contents}
+ .ed.fit .stc{order:1}.ed.fit .thc{order:2}.ed.fit .ckc{order:3}
 }
-@media(min-width:861px) and (max-width:1180px){
- .ed.fit .grid{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
- .lc,.rc{display:contents}
- .txc{grid-column:1;grid-row:1 / span 3;height:calc(100vh - 150px);position:sticky;top:0}
- .stc{grid-column:2;grid-row:1}.thc{grid-column:2;grid-row:2}.ckc{grid-column:2;grid-row:3}
+@media(min-width:1600px){
+ .ed.fit .grid{grid-template-columns:300px minmax(0,1fr) 320px}
+ .ed.fit .cols{display:contents}
+ .ed.fit .lc,.ed.fit .rc{display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto}
+ .ed.fit .lc{grid-column:1}.ed.fit .txc{grid-column:2}.ed.fit .rc{grid-column:3}
+ .ed.fit .stc,.ed.fit .thc,.ed.fit .ckc{order:0}
 }
-@media(max-width:860px){.lc,.rc{display:contents}.txc{order:1;height:70vh}.stc{order:0}.ckc{order:3}}
+.tpv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+.tpv.mir,.cams video.mir{transform:scaleX(-1)}
+.tpsc{position:absolute;inset:0;background:#000;opacity:var(--dim,.45);display:none;pointer-events:none}
+.tp.cam .tpv,.tp.cam .tpsc{display:block}
+.tp:not(.cam) .camonly{display:none}
+.tpc,#tpb{position:relative;z-index:1}
+.tp.cam{background:#000}
+.tp.cam #tpb{padding-top:10vh}
+.tp.cam .tpc{background:#0009;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:#fff2;color:#ddd}
+.tp.cam .tpc b{color:#fff}.tp.cam #tpb div{color:#fff;text-shadow:0 2px 10px #000b}
+.cams{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#000a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--txt)}
+.camb{width:min(440px,92vw);background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;box-shadow:0 30px 80px #0008;animation:in .4s var(--ios)}
+.camb h3{font-size:17px;margin-bottom:10px}
+.camv{position:relative;width:min(100%,46vh);aspect-ratio:3/4;margin:0 auto 12px;border-radius:16px;overflow:hidden;background:#000}
+.camv video{width:100%;height:100%;object-fit:cover}
+.camm{position:absolute;left:12px;right:12px;bottom:12px;color:#fff;font-size:13px;text-shadow:0 1px 4px #000}
+.camact{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.tpcd{position:absolute;inset:0;z-index:6;display:grid;place-items:center;font-size:min(40vw,240px);font-weight:800;color:#fff;text-shadow:0 8px 40px #000;pointer-events:none;animation:cdp 1s ease-out}
+@keyframes cdp{from{transform:scale(1.4);opacity:0}30%{opacity:1}to{transform:scale(.9);opacity:.2}}
 </style>
 </head>
 <body>
@@ -349,7 +373,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
    <section class="pg" data-p="sn"><div class="sh" data-i="sound"></div><div class="box"><div class="row"><span data-i="sound"></span><button class="ios" id="snd" role="switch"><i></i></button></div><div class="row"><span data-i="vol"></span><input type="range" id="vol" min="0" max="100"></div></div></section>
    <section class="pg" data-p="lg"><div class="sh" data-i="lang"></div><div class="box g3" id="lgo"></div></section>
    <section class="pg" data-p="bk"><div class="sh" data-i="t_bk"></div><div class="box g2"><button class="opt" id="exp"><span class="ic">💾</span><b data-i="exp"></b><small data-i="bkh"></small></button><button class="opt" id="imp"><span class="ic">📂</span><b data-i="imp"></b><small data-i="bkh2"></small></button><input type="file" id="impf" accept=".json" hidden></div>
-    <div id="gdb" style="display:none"><div class="sh" data-i="gdr"></div><div class="box"><button class="opt" id="gcn"><span class="ic">☁️</span><b data-i="gcn"></b><small data-i="gcnd"></small></button><div id="gcx" style="display:none"><p class="hint" id="gst" style="margin-bottom:10px"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" id="gsn" data-i="gsn"></button><button class="mini" id="gdc" data-i="gdc"></button></div></div></div></div>
+    <div id="gdb" style="display:none"><div class="sh" data-i="gdr"></div><div class="box"><button class="opt" id="gcn"><span class="ic">☁️</span><b data-i="gcn"></b><small data-i="gcnd"></small></button><div id="gcx" style="display:none"><p class="hint" id="gst" style="margin-bottom:10px"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" id="gsn" data-i="gsn"></button><button class="mini" id="gdc" data-i="gdc"></button></div></div></div><p class="hint" data-i="gpoph" style="margin:8px 4px 0"></p></div>
     <div class="sh" data-i="abk"></div><div class="box"><div class="row"><span data-i="abk"></span><button class="ios" id="abk" role="switch"><i></i></button></div><div class="row"><button class="mini" id="abf" data-i="abf"></button><span id="abd" style="font-size:12px"></span></div><div class="row"><button class="mini" id="abn" data-i="abn"></button><span style="font-size:12px"><span data-i="abl"></span>: <b id="abt"></b></span></div>
     <div class="row" id="abir"><span data-i="abi"></span><select class="in" id="abi" style="width:auto;margin:0"></select></div><p class="hint" id="abdh" style="display:none" data-i="abdh"></p><p class="hint" data-i="abu"></p></div>
     <div id="instb" style="display:none"><div class="sh" data-i="insh"></div><div class="box"><button class="opt" id="inst" style="display:none"><span class="ic">📲</span><b data-i="inst"></b><small data-i="insd"></small></button><p class="hint" data-i="insi"></p></div></div></section>
@@ -359,7 +383,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='2.0';
+const VER='2.2';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -479,6 +503,21 @@ abdh:['İndirme yedeği günde bir kez alınır, sıklık ayarı klasör yedeği
 cl:['Güncelleme notları','Release notes','アップデート情報','업데이트 노트','Versionshinweise','更新说明'],
 clnew:['Yeni','New','新着','새로움','Neu','最新'],
 dlth:['Küçük resmi indir','Download thumbnail','サムネイルをダウンロード','썸네일 다운로드','Vorschaubild herunterladen','下载缩略图'],
+cam:['Kamera','Camera','カメラ','카메라','Kamera','摄像头'],
+camst:['Kamera ile başlat','Start with camera','カメラで開始','카메라로 시작','Mit Kamera starten','用摄像头开始'],
+camt:['Kamera ayarı','Camera setup','カメラ設定','카메라 설정','Kameraeinstellung','摄像头设置'],
+camf:['Ön kamera','Front camera','前面カメラ','전면 카메라','Frontkamera','前置摄像头'],
+camb:['Arka kamera','Back camera','背面カメラ','후면 카메라','Rückkamera','后置摄像头'],
+camok:['Tamam','OK','OK','확인','OK','确定'],
+camcan:['İptal','Cancel','キャンセル','취소','Abbrechen','取消'],
+camperm:['Kamera izni verilmedi. Tarayıcının adres çubuğundan kamera iznini açıp tekrar dene.','Camera permission was not granted. Allow the camera in the browser’s address bar and try again.','カメラの許可がありません。ブラウザのアドレスバーでカメラを許可して再試行してください。','카메라 권한이 허용되지 않았습니다. 브라우저 주소창에서 카메라를 허용한 뒤 다시 시도하세요.','Kamerazugriff wurde nicht erlaubt. Erlaube die Kamera in der Adressleiste des Browsers und versuche es erneut.','未授予摄像头权限。请在浏览器地址栏允许使用摄像头后重试。'],
+camno:['Bu tarayıcı kamera erişimini desteklemiyor.','This browser does not support camera access.','このブラウザはカメラへのアクセスに対応していません。','이 브라우저는 카메라 접근을 지원하지 않습니다.','Dieser Browser unterstützt keinen Kamerazugriff.','此浏览器不支持摄像头访问。'],
+camerr:['Kamera açılamadı','The camera could not be opened','カメラを開けませんでした','카메라를 열 수 없습니다','Die Kamera konnte nicht geöffnet werden','无法打开摄像头'],
+camdim:['Karartma','Dimming','暗さ','어둡게','Abdunkeln','变暗'],
+camsw:['Kamerayı değiştir','Change camera','カメラを切り替え','카메라 전환','Kamera wechseln','切换摄像头'],
+camhint:['Kamera yalnızca önizleme içindir. Görüntü kaydedilmez, saklanmaz ve hiçbir yere gönderilmez.','The camera is for preview only. Nothing is recorded, stored or sent anywhere.','カメラはプレビュー専用です。映像は録画・保存・送信されません。','카메라는 미리보기 전용입니다. 영상은 녹화·저장·전송되지 않습니다.','Die Kamera dient nur der Vorschau. Es wird nichts aufgezeichnet, gespeichert oder gesendet.','摄像头仅用于预览。不会录制、保存或发送任何画面。'],
+gpop:['Otomatik giriş yenileme için tarayıcı bu siteye açılır pencere (pop-up) izni vermeli.','For automatic re-sign-in, allow pop-ups for this site in your browser.','自動で再ログインするには、このサイトのポップアップを許可してください。','자동 재로그인을 위해 브라우저에서 이 사이트의 팝업을 허용하세요.','Für die automatische Neuanmeldung erlaube Pop-ups für diese Seite im Browser.','要自动重新登录，请在浏览器中允许此网站弹出窗口。'],
+gpoph:['Google girişi yaklaşık saatte bir dolar. Otomatik yenilenmesi için tarayıcı ayarlarından bu siteye “açılır pencereler” (pop-up) izni ver.','Google sign-in lasts about an hour. For it to renew automatically, allow “pop-ups” for this site in your browser settings.','Googleのログインは約1時間で切れます。自動更新するには、ブラウザ設定でこのサイトの「ポップアップ」を許可してください。','구글 로그인은 약 1시간마다 만료됩니다. 자동 갱신을 위해 브라우저 설정에서 이 사이트의 "팝업"을 허용하세요.','Die Google-Anmeldung gilt etwa eine Stunde. Damit sie sich automatisch erneuert, erlaube „Pop-ups“ für diese Seite in den Browsereinstellungen.','Google 登录约一小时后失效。为自动续期，请在浏览器设置中允许此网站的“弹出窗口”。'],
 gscope:['Drive izni verilmedi. Google ekranında Drive kutusunu işaretleyip tekrar dene.','Drive access wasn’t granted. Tick the Drive box on the Google screen and try again.','ドライブへのアクセスが許可されていません。Googleの画面でドライブにチェックを入れて再試行してください。','드라이브 권한이 허용되지 않았습니다. 구글 화면에서 드라이브 항목을 선택하고 다시 시도하세요.','Drive-Zugriff wurde nicht erteilt. Aktiviere das Drive-Kästchen auf dem Google-Bildschirm und versuche es erneut.','未授予云端硬盘权限。请在 Google 页面勾选云端硬盘后重试。'],
 gapi:['Drive API bu Google Cloud projesinde kapalı olabilir.','The Drive API may be disabled in this Google Cloud project.','このGoogle CloudプロジェクトでDrive APIが無効の可能性があります。','이 Google Cloud 프로젝트에서 Drive API가 꺼져 있을 수 있습니다.','Die Drive-API ist in diesem Google-Cloud-Projekt möglicherweise deaktiviert.','此 Google Cloud 项目中可能未启用 Drive API。'],
 gsyn:['eşitlendi','synced','同期済み','동기화됨','synchronisiert','已同步'],
@@ -537,6 +576,16 @@ sortd:['Yayın tarihine göre sırala','Sort by publish date','公開日順','�
 const TH={midnight:'#7c8cff',light:'#0071e3',aurora:'#2ee6a6',sunset:'#ff7a59',sakura:'#e8467c'};
 let S={games:[],sel:null,lang:'tr',theme:'midnight',snd:true};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const IMGRX=/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/,IDRX=/^[A-Za-z0-9_.-]{1,40}$/;
+const sImg=u=>typeof u==='string'&&IMGRX.test(u)?u:'';
+function clean(d){const o={},S1=(v,n)=>typeof v==='string'?v.slice(0,n):'',A=a=>Array.isArray(a)?a:[];d=d&&typeof d==='object'?d:{};
+ const G=g=>{if(!g||typeof g!=='object'||typeof g.id!=='string'||!IDRX.test(g.id))return null;const r={...g};['title','vtitle','series','date'].forEach(k=>r[k]=S1(g[k],200));r.desc=S1(g.desc,5000);r.text=S1(g.text,2e6);r.logo=sImg(g.logo);r.thumb=sImg(g.thumb);r.tags=A(g.tags).filter(x=>typeof x==='string').map(x=>x.slice(0,80));['voice','edit','pub'].forEach(k=>r[k]=!!g[k]);r.ck=g.ck&&typeof g.ck==='object'&&!Array.isArray(g.ck)?g.ck:{};r.hist=A(g.hist).filter(h=>h&&typeof h.x==='string').slice(0,40);if(g.del!==undefined)r.del=+g.del||Date.now();return r};
+ o.games=A(d.games).map(G).filter(Boolean);o.trash=A(d.trash).map(G).filter(Boolean);
+ o.ideas=A(d.ideas).filter(i=>i&&typeof i.id==='string'&&IDRX.test(i.id)).map(i=>({...i,title:S1(i.title,200),note:S1(i.note,20000),link:S1(i.link,500),star:!!i.star}));
+ const p=d.pf&&typeof d.pf==='object'?d.pf:{};o.pf={name:S1(p.name,40),ch:S1(p.ch,60)};if(sImg(p.img))o.pf.img=p.img;
+ if(L.some(l=>l[0]===d.lang))o.lang=d.lang;if(['dark','light'].includes(d.mode))o.mode=d.mode;if(ACC.some(a=>a[0]===d.acc))o.acc=d.acc;if(['mat','clear'].includes(d.glass))o.glass=d.glass;
+ if(typeof d.fs==='number')o.fs=Math.min(26,Math.max(14,d.fs));if(typeof d.vol==='number')o.vol=Math.min(100,Math.max(0,d.vol));if([5,10,20,30].includes(d.abi))o.abi=d.abi;['snd','intro'].forEach(k=>{if(typeof d[k]==='boolean')o[k]=d[k]});
+ return o}
 const ntype=m=>{const k=m.slice(1).trim().toLocaleLowerCase('tr');return /^(ara\s*sahne|cutscene|interlude|zwischensequenz|間奏|幕间|컷신)/.test(k)?'a':/^(görüntü|goruntu|footage|visual|b-roll|aufnahme|映像|画面|영상)/.test(k)?'g':'o'};
 const qa=s=>esc(s).replace(/"/g,'&quot;');
 const DB=new Promise(r=>{try{const q=indexedDB.open('storydesk',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
@@ -584,22 +633,21 @@ function ed(){if(S.view==='i'){edIdea();return}
  m.innerHTML=`<div class="ed fit">
  <div class="head"><div class="logo" id="lg" role="button" tabindex="0"></div><input class="ttl" id="ttl" maxlength="80"><button class="del" id="dl">${t('del')}</button></div>
  <div class="grid">
-  <div class="lc"><aside class="card stc"><h3>${t('stat')}</h3><div class="stl">
-   <div class="row"><span>🎙 ${t('voice')}</span><button class="ios" id="tv" role="switch" aria-label="${t('voice')}"><i></i></button></div>
-   <div class="row"><span>✂ ${t('edit')}</span><button class="ios" id="te" role="switch" aria-label="${t('edit')}"><i></i></button></div>
-   <div class="row"><span>📺 ${t('pub')}</span><button class="ios" id="tb" role="switch" aria-label="${t('pub')}"><i></i></button></div></div></aside>
-  <aside class="card ckc"><h3 id="ckh"></h3><div class="ckl" id="ckl"></div></aside></div>
   <section class="card txc"><div class="chk"><button class="tg" id="hs">🕘 ${t('hist')}</button><button class="tg" id="ex">📤 ${t('ex')}</button></div>
   <div class="wrap"><div class="tx hl" id="hl"></div><textarea class="tx" id="txt" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea></div>
   <div class="meta"><span id="cnt"></span><span id="sv"></span></div></section>
-  <div class="rc"><aside class="card thc"><h3>${t('thumb')}</h3><div class="th" id="th" role="button" tabindex="0"></div>
+  <div class="cols"><div class="lc"><aside class="card stc"><h3>${t('stat')}</h3><div class="stl">
+   <div class="row"><span>🎙 ${t('voice')}</span><button class="ios" id="tv" role="switch" aria-label="${t('voice')}"><i></i></button></div>
+   <div class="row"><span>✂ ${t('edit')}</span><button class="ios" id="te" role="switch" aria-label="${t('edit')}"><i></i></button></div>
+   <div class="row"><span>📺 ${t('pub')}</span><button class="ios" id="tb" role="switch" aria-label="${t('pub')}"><i></i></button></div></div></aside>
+  <aside class="card ckc"><h3 id="ckh"></h3><div class="ckl" id="ckl"></div></aside></div><div class="rc"><aside class="card thc"><h3>${t('thumb')}</h3><div class="th" id="th" role="button" tabindex="0"></div>
   <div class="pvh"><span>YouTube</span><button class="mini" id="pm"></button></div>
   <div class="yc" id="yc"><div class="yt"><img id="yi" alt=""><b class="dur"></b></div><div class="ym"><i id="yav"></i><div><p id="yp"></p><small id="yn">YouTube</small></div></div></div>
   <label class="lb">${t('vt')}</label><input class="in" id="vt" maxlength="100"><div class="cn" id="vc"></div>
   <label class="lb">${t('dt')}</label><input class="in" id="dd" type="date">
   <label class="lb">${t('ds')}</label><textarea class="in" id="ds" rows="6" spellcheck="false"></textarea>
   <label class="lb">${t('ser')}</label><input class="in" id="sr" list="srl" maxlength="40"><datalist id="srl"></datalist>
-  <label class="lb">${t('tag')}</label><div class="tags" id="tgs"></div></aside></div>
+  <label class="lb">${t('tag')}</label><div class="tags" id="tgs"></div></aside></div></div>
  </div><button class="fab" id="tp" aria-label="${t('tele')}"><span class="rec"></span><b>${t('tele')}</b></button></div>`;
  $('#ttl').value=g.title;$('#ttl').placeholder=t('title');
  $('#txt').value=g.text;$('#txt').placeholder=t('ph');
@@ -680,6 +728,8 @@ function dlBk(){if(Date.now()-(S.lastBk||0)>864e5)$('#exp').click()}
 function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none';const q=$('#abi');q.innerHTML=[5,10,20,30].map(n=>`<option value="${n}">${n} ${t('abm')}</option>`).join('');q.value=String(S.abi||10);q.disabled=!S.ab;$('#abir').style.opacity=S.ab?'':'.45';$('#abdh').style.display=S.abd&&!S.ab?'':'none'}
 /* release notes */
 const CL=[
+{v:'2.2',tr:['Kameralı seslendirme: seslendirme modunda kamera önizlemesi (ön/arka kamera seçimi), “Kamera ile başlat” (3-2-1 geri sayım) ve arka plan karartma ayarı. Görüntü kaydedilmez','Google Drive girişi: süre dolmadan otomatik yenileme, dokunuşta erken yenileme, e-posta ipucuyla sessiz giriş ve pop-up engeli uyarısı'],en:['Camera teleprompter: camera preview in teleprompter mode (front/back camera), “Start with camera” (3-2-1 countdown) and background dimming. Nothing is recorded','Google Drive sign-in: automatic renewal before expiry, early renewal on tap, silent sign-in with an email hint and a pop-up blocked notice']},
+{v:'2.1',tr:['Genel kontrol: yedek dosyasından ve Drive’dan gelen veriler artık doğrulanıp temizleniyor (güvenlik)','Hatalı ya da bozuk yedek dosyası uygulamayı bozmuyor','Düzen ekran genişliğine uyum sağlıyor: geniş ekranda 3 sütun, orta ekranda 2 sütun, dar ekranda tek sütun; metin sütunu çok daralmıyor'],en:['General check: data coming from backup files and Drive is now validated and cleaned (security)','A faulty or corrupted backup file can no longer break the app','The layout adapts to screen width: 3 columns on wide screens, 2 on medium, 1 on narrow; the text column no longer gets too narrow']},
 {v:'2.0',tr:['Yeni üç sütunlu düzen: solda Durum ve Yayın öncesi kontrol, ortada metin, sağda küçük resim ve YouTube bilgileri','Sayfa kaymıyor, yalnızca metin kayıyor (ince kaydırma çubuğu)','[ARA SAHNE] notları tema renginde, [GÖRÜNTÜ] notları ayrı bir renkte; hem editörde hem seslendirme modunda. Diğer notlar gri'],en:['New three-column layout: Status and Pre-publish checklist on the left, text in the middle, thumbnail and YouTube details on the right','The page no longer scrolls; only the text does (thin scrollbar)','[ARA SAHNE] notes use the theme color and [GÖRÜNTÜ] notes get their own color, in both the editor and teleprompter mode. Other notes are gray']},
 {v:'1.9',tr:['Otomatik yedek sıklığı: 5, 10, 20 veya 30 dakikada bir seçilebiliyor (öneri: 10)','Güncelleme notları ekranı (sürüm yazısına tıkla)','Küçük resim indirme düğmesi; yeni yüklenen kapaklar daha yüksek kalitede (1280 px) saklanıyor'],en:['Auto-backup frequency: choose every 5, 10, 20 or 30 minutes (suggested: 10)','Release notes screen (tap the version label)','Thumbnail download button; new uploads are stored at higher quality (1280 px)']},
 {v:'1.8',tr:['Google Drive hatalarında kod ve neden gösteriliyor (403 gibi)','Google girişinde Drive izni verilmezse açık bir uyarı çıkıyor'],en:['Drive errors now show a code and reason (such as 403)','A clear warning appears if Drive access isn’t granted on the Google screen']},
@@ -735,7 +785,11 @@ const hsh=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.ch
 const gH=()=>hsh(JSON.stringify({g:S.games,t:S.trash||[],i:S.ideas||[],p:S.pf||{}}));
 const gp=()=>({v:1,t:Date.now(),games:S.games,trash:S.trash||[],ideas:S.ideas||[],pf:S.pf||{}});
 const loadGIS=()=>window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>no('offline');document.head.append(s)});
-function gtoken(inter){if(gtk&&Date.now()<gexp-6e4)return Promise.resolve(gtk);return loadGIS().then(()=>new Promise((ok,no)=>{gtc=gtc||google.accounts.oauth2.initTokenClient({client_id:CID,scope:GSC,callback:()=>{},error_callback:e=>gecb&&gecb(e)});gtc.callback=r=>{if(r.error)return no(r.error);if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,GSC))return no({scope:1});gtk=r.access_token;gexp=Date.now()+(r.expires_in||3600)*1e3;ok(gtk)};gecb=e=>no(e.type||'err');gtc.requestAccessToken({prompt:inter?'':'none'})}))}
+function gtoken(inter,force){if(!force&&gtk&&Date.now()<gexp-6e4)return Promise.resolve(gtk);return loadGIS().then(()=>new Promise((ok,no)=>{gtc=gtc||google.accounts.oauth2.initTokenClient({client_id:CID,scope:GSC,callback:()=>{},error_callback:e=>gecb&&gecb(e)});gtc.callback=r=>{if(r.error)return no(r.error);if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,GSC))return no({scope:1});gtk=r.access_token;gexp=Date.now()+(r.expires_in||3600)*1e3;gplan();if(!S.gem)gmail();ok(gtk)};gecb=e=>no(e.type||'err');gtc.requestAccessToken({prompt:inter?'':'none',...(S.gem?{hint:S.gem}:{})})}))}
+let gRT=0,gpopT=0;
+function gplan(){clearTimeout(gRT);gRT=setTimeout(()=>{if(S.gd&&!document.hidden)gsync(false,true)},Math.max(15e3,gexp-Date.now()-24e4))}
+function gmail(){fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+gtk}}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.user&&j.user.emailAddress){S.gem=j.user.emailAddress;idbSet(S)}}).catch(()=>{})}
+function gpopHint(x){if(x==='popup_failed_to_open'&&!gpopT){gpopT=1;toast(t('gpop'))}}
 async function gf(u,o={}){const r=await fetch(u,{...o,headers:{...(o.headers||{}),Authorization:'Bearer '+gtk}});if(!r.ok){const e=new Error('http');e.status=r.status;try{const j=await r.clone().json();e.reason=(j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason)||'';e.msg=(j.error&&j.error.message)||''}catch(x){}if(r.status===401){gtk=null;e.need=1}throw e}return r}
 const gmeta=async()=>((await(await gf(`${DR}?spaces=appDataFolder&q=${encodeURIComponent("name='"+GFN+"' and trashed=false")}&fields=files(id,version)`)).json()).files||[])[0]||null;
 const gpull=async m=>(await gf(`${DR}/${m.id}?alt=media`)).json();
@@ -744,13 +798,13 @@ async function gpush(m,pl){const body=JSON.stringify(pl);if(m)return(await gf(`$
  return(await gf(`${UP}?uploadType=multipart&fields=id,version`,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:mp})).json()}
 function gdone(inter,ver,h){S.gver=String(ver);S.ghash=h;S.gts=Date.now();S.gneed=false;idbSet(S);gUI();if(inter)toast('✓ '+t('gok'))}
 const grefresh=()=>{labels();fopts();list();ed()};
-async function gapply(pl,m,inter){S.games=pl.games||[];S.trash=pl.trash||[];S.ideas=pl.ideas||[];S.pf=pl.pf||{};if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;grefresh();gdone(inter,m.version,gH())}
-function gmerge(rm){const loc=new Map(S.games.map(g=>[g.id,g])),un=(a,b)=>{const ids=new Set(a.map(x=>x.id));return a.concat((b||[]).filter(x=>!ids.has(x.id)))};
+async function gapply(pl,m,inter){pl=clean(pl);S.games=pl.games||[];S.trash=pl.trash||[];S.ideas=pl.ideas||[];S.pf=pl.pf||{};if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;grefresh();gdone(inter,m.version,gH())}
+function gmerge(rm){rm=clean(rm);const loc=new Map(S.games.map(g=>[g.id,g])),un=(a,b)=>{const ids=new Set(a.map(x=>x.id));return a.concat((b||[]).filter(x=>!ids.has(x.id)))};
  (rm.games||[]).forEach(g=>{const l=loc.get(g.id);if(!l)S.games.push(g);else if(JSON.stringify(l)!==JSON.stringify(g))S.games.push({...g,id:g.id+'r'+Date.now().toString(36),title:(g.title||t('untitled'))+' (Drive)'})});
  S.trash=un(S.trash||[],rm.trash);S.ideas=un(S.ideas||[],rm.ideas);if(!S.pf||!Object.keys(S.pf).length)S.pf=rm.pf||{}}
-async function gsync(inter){
+async function gsync(inter,force){
  if(!S.gd||gbusy||gconf||!navigator.onLine)return;gbusy=1;
- try{await gtoken(inter).catch(x=>{throw{need:1,scope:x&&x.scope}});
+ try{await gtoken(inter,force).catch(x=>{gpopHint(x);if(force&&gtk&&Date.now()<gexp-3e4)return gtk;throw{need:1,scope:x&&x.scope,type:typeof x==='string'?x:''}});
   const m=await gmeta(),h=gH(),empty=!S.games.length&&!(S.ideas||[]).length&&!(S.trash||[]).length;
   if(!m){const r=await gpush(null,gp());gdone(inter,r.version,h)}
   else{const first=S.gver==null,rc=m.version!==S.gver,lc=h!==S.ghash;
@@ -769,27 +823,60 @@ function gInit(){
  $('#gcn').onclick=()=>{S.gd=true;S.gver=null;S.ghash=null;S.gneed=false;idbSet(S);gUI();gsync(true)};
  $('#gsn').onclick=()=>gsync(true);
  $('#gdc').onclick=()=>{if(!confirm(t('gdq')))return;try{gtk&&google.accounts.oauth2.revoke(gtk,()=>{})}catch(e){}S.gd=false;S.gver=S.ghash=null;gtk=null;save();gUI();toast(t('gdis'))};
- const gok=()=>gtk&&Date.now()<gexp-6e4;
+ const gok=()=>gtk&&Date.now()<gexp-6e4,gsoon=()=>!(gtk&&Date.now()<gexp-6e5);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gok())gsync(false)});addEventListener('online',()=>{if(gok())gsync(false)});
- let gat=0;document.addEventListener('pointerdown',e=>{if(!S.gd||gbusy||gconf||gok()||Date.now()-gat<6e5||(e.target.closest&&e.target.closest('#bks,#gcn,#gsn,#gdc')))return;gat=Date.now();gsync(false)},true)}
+ let gat=0;document.addEventListener('pointerdown',e=>{if(!S.gd||gbusy||gconf||!gsoon()||Date.now()-gat<3e5||(e.target.closest&&e.target.closest('#bks,#gcn,#gsn,#gdc')))return;gat=Date.now();gsync(false,true)},true)}
 /* teleprompter */
+const camGet=(f,d)=>navigator.mediaDevices.getUserMedia({audio:false,video:d?{deviceId:{exact:d}}:{facingMode:{ideal:f},width:{ideal:1280},height:{ideal:720}}});
+const camStop=x=>x&&x.getTracks().forEach(k=>k.stop());
 function tele(g){
- const P=S.tp=S.tp||{size:52,speed:40,notes:true},o=document.createElement('div');o.className='tp';
- o.innerHTML=`<div class="tpc"><b></b><label>${t('size')}<input type="range" id="ps" min="24" max="110"></label><label>${t('speed')}<input type="range" id="pv" min="0" max="160"></label><button class="tg" id="pn">🏷 ${t('notes')}</button><button class="add" id="pp" style="margin:0;padding:9px 18px"></button><button class="mini" id="pc">${t('close')} ✕</button></div><div id="tpb"><div></div></div>`;
+ const P=S.tp=S.tp||{size:52,speed:40,notes:true},C=P.cam=P.cam||{face:'user',dev:'',dim:45,ready:false},o=document.createElement('div');o.className='tp';
+ o.innerHTML=`<video id="tpv" class="tpv" playsinline muted autoplay></video><div class="tpsc"></div><div class="tpc"><b></b><label>${t('size')}<input type="range" id="ps" min="24" max="110"></label><label>${t('speed')}<input type="range" id="pv" min="0" max="160"></label><button class="tg" id="pn">🏷 ${t('notes')}</button><button class="tg" id="pcm">📷 ${t('cam')}</button><button class="mini camonly" id="pcw" title="${t('camsw')}">🔄</button><label class="camonly">${t('camdim')}<input type="range" id="pd" min="0" max="85"></label><button class="add" id="pp" style="margin:0;padding:9px 18px"></button><button class="add" id="pcs" style="margin:0;padding:9px 18px">🎥 ${t('camst')}</button><button class="mini" id="pc">${t('close')} ✕</button></div><div id="tpb"><div></div></div>`;
  document.body.appendChild(o);
- const q=s=>o.querySelector(s),b=q('#tpb'),d=b.firstChild;
+ const q=s=>o.querySelector(s),b=q('#tpb'),d=b.firstChild,v=q('#tpv');
  const draw=()=>{d.style.fontSize=P.size+'px';d.innerHTML=g.text.split('\n').map(l=>{if(!l.trim())return'';let h=esc(l);if(P.notes)h=h.replace(/\[[^\]]*\]/g,m=>'<span class="nt n'+ntype(m)+'">'+m+'</span>');else{h=h.replace(/\[[^\]]*\]/g,'').trim();if(!h)return''}return'<p>'+h+'</p>'}).join('')};
- q('b').textContent=g.title||t('untitled');q('#ps').value=P.size;q('#pv').value=P.speed;q('#pn').classList.toggle('on',P.notes);
- let play=false,pos=0,last=0,pt=0,raf;
+ q('b').textContent=g.title||t('untitled');q('#ps').value=P.size;q('#pv').value=P.speed;q('#pn').classList.toggle('on',P.notes);q('#pd').value=C.dim;
+ let play=false,pos=0,last=0,pt=0,raf,stream=null,cdT=0;
  const lab=()=>q('#pp').textContent=(play?'⏸ '+t('pause'):'▶ '+t('play'));
  const tog=()=>{play=!play;if(play)last=pos=b.scrollTop;lab();play?sOn():sOff()};
+ const camUI=()=>{o.classList.toggle('cam',!!stream);q('#pcm').classList.toggle('on',!!stream);o.style.setProperty('--dim',C.dim/100);v.classList.toggle('mir',C.face==='user'||!!C.dev)};
+ const attach=st=>{stream=st;v.srcObject=st;const pl=v.play&&v.play();if(pl&&pl.catch)pl.catch(()=>{});camUI()};
+ const stopCam=()=>{camStop(stream);stream=null;v.srcObject=null;camUI()};
+ const camSetup=()=>new Promise(res=>{
+  const m=document.createElement('div');m.className='cams';
+  m.innerHTML=`<div class="camb"><h3>${t('camt')}</h3><div class="camv"><video playsinline muted autoplay></video><p class="camm"></p></div><div class="seg" style="margin:0 0 10px"><button data-f="user">${t('camf')}</button><button data-f="environment">${t('camb')}</button></div><select class="in" style="display:none;margin:0 0 10px"></select><p class="hint">${t('camhint')}</p><div class="camact"><button class="mini" data-x>${t('camcan')}</button><button class="add" data-ok style="margin:0;padding:9px 22px">${t('camok')}</button></div></div>`;
+  o.appendChild(m);
+  const pv=m.querySelector('video'),msg=m.querySelector('.camm'),sel=m.querySelector('select'),sb=[...m.querySelectorAll('.seg button')];
+  let st=null,face=C.face,dev=C.dev,busy=0;
+  const mark=()=>sb.forEach(x=>x.classList.toggle('on',!dev&&x.dataset.f===face));
+  const start=async()=>{if(busy)return;busy=1;camStop(st);st=null;pv.srcObject=null;msg.textContent='';mark();
+   try{st=await camGet(face,dev);pv.srcObject=st;pv.classList.toggle('mir',face==='user'||!!dev);
+    const ds=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput');
+    if(ds.length>1){sel.style.display='';sel.innerHTML=ds.map((x,i)=>`<option value="${qa(x.deviceId)}">${esc(x.label||'Camera '+(i+1))}</option>`).join('');sel.value=dev||st.getVideoTracks()[0].getSettings().deviceId||''}}
+   catch(e){msg.textContent=t(/NotAllowed|Security/.test(e.name)?'camperm':'camerr')+' ['+e.name+']'}
+   busy=0};
+  sb.forEach(x=>x.onclick=()=>{face=x.dataset.f;dev='';sTick();start()});
+  sel.onchange=()=>{dev=sel.value;mark();start()};
+  m.querySelector('[data-x]').onclick=()=>{camStop(st);m.remove();res(null)};
+  m.querySelector('[data-ok]').onclick=()=>{if(!st){start();return}C.face=face;C.dev=dev;pv.srcObject=null;m.remove();res(st)};
+  start()});
+ const enableCam=async force=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(t('camno'));return false}
+  let st=null;if(!force&&C.ready){try{st=await camGet(C.face,C.dev)}catch(e){st=null}}
+  if(!st)st=await camSetup();if(!st)return false;C.ready=true;attach(st);return true};
+ const countdown=cb=>{clearTimeout(cdT);const e=document.createElement('div');e.className='tpcd';o.appendChild(e);let n=3;const tick=()=>{if(n<=0){e.remove();cb();return}e.textContent=n;e.style.animation='none';void e.offsetWidth;e.style.animation='';sTick();n--;cdT=setTimeout(tick,1000)};tick()};
  const frame=ts=>{const dt=pt?(ts-pt)/1000:0;pt=ts;if(play){if(Math.abs(b.scrollTop-last)>2)pos=b.scrollTop;pos+=P.speed*dt;b.scrollTop=pos;last=b.scrollTop;if(b.scrollTop+b.clientHeight>=b.scrollHeight-2){play=false;lab()}}raf=requestAnimationFrame(frame)};
- const key=e=>{if(e.code==='Space'){e.preventDefault();tog()}else if(e.key==='Escape')close();else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();P.speed=Math.min(160,Math.max(0,P.speed+(e.key==='ArrowUp'?10:-10)));q('#pv').value=P.speed}};
- const close=()=>{cancelAnimationFrame(raf);document.removeEventListener('keydown',key);o.remove();save()};
+ const key=e=>{if(q('.cams')){if(e.key==='Escape')q('.cams [data-x]').click();return}
+  if(e.code==='Space'){e.preventDefault();tog()}else if(e.key==='Escape')close();else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();P.speed=Math.min(160,Math.max(0,P.speed+(e.key==='ArrowUp'?10:-10)));q('#pv').value=P.speed}};
+ const vis=()=>{if(document.hidden&&stream)stopCam()};
+ const close=()=>{clearTimeout(cdT);cancelAnimationFrame(raf);document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis);o.querySelectorAll('.cams video').forEach(x=>camStop(x.srcObject));stopCam();o.remove();save()};
  q('#ps').oninput=e=>{P.size=+e.target.value;draw()};q('#pv').oninput=e=>{P.speed=+e.target.value};
+ q('#pd').oninput=e=>{C.dim=+e.target.value;o.style.setProperty('--dim',C.dim/100)};
  q('#pn').onclick=e=>{P.notes=!P.notes;e.currentTarget.classList.toggle('on',P.notes);draw();sTick()};
+ q('#pcm').onclick=async()=>{sTick();if(stream)stopCam();else await enableCam(false)};
+ q('#pcw').onclick=async()=>{sTick();stopCam();await enableCam(true)};
+ q('#pcs').onclick=async e=>{e.currentTarget.blur();if(!stream&&!await enableCam(!C.ready))return;b.scrollTop=0;pos=last=0;if(play){play=false;lab()}countdown(()=>{if(!play)tog()})};
  q('#pp').onclick=e=>{tog();e.currentTarget.blur()};q('#pc').onclick=close;
- document.addEventListener('keydown',key);draw();lab();raf=requestAnimationFrame(frame);
+ document.addEventListener('keydown',key);document.addEventListener('visibilitychange',vis);draw();lab();camUI();raf=requestAnimationFrame(frame);
 }
 
 /* settings */
@@ -858,7 +945,7 @@ $('#snd').onclick=()=>{S.snd=!S.snd;save();$('#snd').classList.toggle('on',S.snd
 $('#add').onclick=()=>{if(S.view==='i'){const i={id:Date.now().toString(36),title:'',note:'',link:'',star:false};(S.ideas=S.ideas||[]).unshift(i);S.isel=i.id;save();sAdd();list();ed();closeDr();const f=$('#it');f&&f.focus();return}const g={id:Date.now().toString(36),title:'',logo:'',thumb:'',text:'',voice:false,edit:false};S.games.unshift(g);S.sel=g.id;S.flt='all';$('#flt').value='all';save();S.fse='';S.ftg='';fopts();sAdd();list();ed();closeDr();$('#ttl').focus()};
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='storydesk-yedek-'+new Date().toISOString().slice(0,10)+'.json';a.click();S.lastBk=Date.now();save();abst()};
 $('#imp').onclick=()=>$('#impf').click();
-$('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d.games)){S=Object.assign(S,d);save();labels();list();ed()}}catch(x){alert('Invalid file')}};r.readAsText(f)};
+$('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=JSON.parse(r.result);if(!raw||!Array.isArray(raw.games))throw 0;const d=clean(raw);if(raw.games.length&&!d.games.length)throw 0;['games','ideas','trash','pf','lang','mode','acc','glass','fs','vol','abi','snd','intro'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;save();labels();fopts();list();ed()}catch(x){alert('Invalid file')}};r.readAsText(f)};
 
 (async()=>{try{const d=await idbGet();if(d)Object.assign(S,d);else{const o=localStorage.getItem('storydesk');if(o){Object.assign(S,JSON.parse(o));save()}}}catch(e){}try{navigator.storage.persist()}catch(e){}S.t0=S.t0||Date.now();S.trash=(S.trash||[]).filter(x=>Date.now()-x.del<2592e6);try{dirH=await kget('dir')}catch(e){}if(S.theme&&!S.mode){const m={midnight:['dark','indigo'],light:['light','blue'],aurora:['dark','green'],sunset:['dark','coral'],sakura:['light','rose']}[S.theme];if(m){S.mode=m[0];S.acc=m[1]}delete S.theme}labels();list(1);ed();if(S.intro===false)sp.remove();if(S.ab&&dirH&&!await abPerm(false))toast(t('abg'),t('abg'),()=>autoBk(true));else if(S.games.length&&Date.now()-(S.lastBk||S.t0)>6048e5)toast(t('abr'),t('exp'),()=>$('#exp').click())})();
 $('#ver').textContent='Edition '+VER;$('#spi').src=$('#pfi').src=document.querySelector('.brand img').src;const sp=$('#sp');const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),900)};
