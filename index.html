@@ -344,7 +344,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .lvl{width:64px;height:6px;border-radius:4px;background:#fff3;overflow:hidden}.lvl i{display:block;height:100%;width:100%;background:#34c759;transform-origin:left;transform:scaleX(0);will-change:transform}
 .tp:not(.recon) .prb{display:none}.tp.recpause .prb .dot{animation:none;background:#ff9f0a}
 .tpc button:disabled{opacity:.45;pointer-events:none}
-.tpc>b:first-child{margin-right:auto}
+.tph>b:first-child{margin-right:auto}
 .tgrid{position:absolute;inset:0;z-index:0;pointer-events:none;display:none;background:linear-gradient(to right,transparent calc(33.33% - .5px),#fff6 0,#fff6 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff6 0,#fff6 calc(66.66% + .5px),transparent 0),linear-gradient(to bottom,transparent calc(33.33% - .5px),#fff6 0,#fff6 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff6 0,#fff6 calc(66.66% + .5px),transparent 0)}
 .tp.cam.gridon .tgrid{display:block}
 .ccp{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;width:min(320px,calc(100vw - 24px));max-height:58vh;overflow:auto;display:grid;gap:12px;padding:14px;border-radius:18px;background:#000e;border:1px solid #fff2;color:#fff;font-size:13px}
@@ -352,32 +352,29 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .ccp input[type=range]{width:100%}.ccp select{background:#fff2;color:#fff;border-color:#fff3}.ccp select option{color:#000}
 .ccp .mini{background:#fff2;border-color:#fff3;color:#fff}.ccp .mini.on{border-color:var(--acc);color:var(--acc)}
 .tpc .camonly[hidden]{display:none}
-.tpt{display:contents}.tpc #pc{order:9;display:inline-flex;flex-direction:row;gap:6px;align-items:center;white-space:nowrap;line-height:1;padding:10px 14px}.tpc #pc .pcl{line-height:1}
+.tph,.tpx,.tpt{display:contents}.tpc #pq,.tpc #pfo{display:none}
+.tpc #pc{order:9;display:inline-flex;flex-direction:row;gap:6px;align-items:center;white-space:nowrap;line-height:1;padding:10px 14px}.tpc #pc .pcl{line-height:1}.tpc #pc svg{width:13px;height:13px}
 @media(max-width:860px){
-.tpc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px;align-items:center}
-.tpc>b:first-child{grid-column:span 3;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
-.tpc #pc{order:0;justify-self:end;padding:8px 12px}.tpc .pcl{display:none}
-.tpc .prb{grid-column:1/-1}
+.tpc{display:block}
+.tph{display:flex;align-items:center;gap:8px}
+.tph>b:first-child{flex:1;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.tph .prb{flex:none;gap:6px;font-size:12px}.tph .lvl{width:30px}
+.tpc .tph .mini{flex:none;place-items:center;width:44px;height:40px;padding:0;font-size:17px;line-height:1}
+.tpc .tph #pc{display:grid;order:0;padding:0;width:44px;height:40px;gap:0}.tpc .pcl{display:none}
+.tpc .tph #pc svg{width:18px;height:18px}.tp.recon .tpc .tph #pc{display:none}
+.tpc #pfo{display:grid}.tpc #pfo svg{transition:transform .25s}.tp:not(.tpfold) .tpc #pfo svg{transform:rotate(180deg)}
+.tp.tpfold .tpc #pq{display:grid}
+.tpx{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px;align-items:center;margin-top:10px}
+.tp.tpfold .tpx{display:none}
 .tpc .lsz,.tpc .lsp{grid-column:span 2;min-width:0}
 .tpc label input[type=range]{flex:1;min-width:0;width:100%}
 .tpc .tpt{grid-column:1/-1;display:flex;gap:8px}
 .tpc .tpt .tg{flex:1;justify-content:center}
 .tpc .tpt .mini{flex:0 0 46px;padding:8px 0;text-align:center}
-.tpc>label.camonly{grid-column:1/-1}
+.tpc .tpx>label.camonly{grid-column:1/-1}
 .tpc #pp,.tpc #pcs{grid-column:span 2;width:100%;padding:13px 6px!important;font-size:14px;line-height:1.2}
 .tp.recon #pp{display:none}.tp.recon #pcs{grid-column:1/-1}
 }
-.gxc{border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0;background:var(--card)}
-.gxh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}.gxh>b{min-width:0;overflow-wrap:anywhere}
-.gxch{display:flex;gap:6px;flex-wrap:wrap}.gxch .tg{padding:6px 11px;font-size:12px}
-.gxm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px;font-size:12px;color:var(--mut)}
-.gxm>div{border:1px solid var(--bd);border-radius:10px;padding:8px}.gxm b{display:block;color:var(--txt);margin-bottom:2px}.gxm .gxnw{color:var(--acc);font-weight:700}
-.gxc details{margin-top:8px}.gxc summary{cursor:pointer;font-size:12px;color:var(--acc)}
-.gxr{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 12px;font-size:12px;margin:8px 0;align-items:baseline}.gxr span{overflow-wrap:anywhere;color:var(--mut)}
-.gxd{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;border-radius:10px;background:#0003;padding:8px;margin-top:6px}
-.gxd .a{background:#34c75933}.gxd .d{background:#ff3b3033}.gxd .s{opacity:.55;text-align:center;font-style:italic}
-.gxbk{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.gxbk .tg{font-size:12px}
-@media(max-width:520px){.gxm{grid-template-columns:1fr}.gxr{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -447,7 +444,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='2.8';
+const VER='2.9';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -669,6 +666,8 @@ gxf_img:['Görseller','Images','画像','이미지','Bilder','图片'],
 gxf_other:['Diğer alanlar','Other fields','その他の項目','기타 항목','Weitere Felder','其他字段'],
 gxdone:['Çakışmalar çözüldü, seçmediğin sürümler geçmişe eklendi.','Conflicts resolved; the versions you didn’t choose were added to history.','競合を解決しました。選ばなかった版は履歴に追加されました。','충돌을 해결했습니다. 선택하지 않은 버전은 기록에 추가되었습니다.','Konflikte gelöst; nicht gewählte Versionen wurden dem Verlauf hinzugefügt.','冲突已解决；未选择的版本已加入历史记录。'],
 gxt:['Çakışmaları çöz','Resolve conflicts','競合を解決','충돌 해결','Konflikte lösen','解决冲突'],
+tpfd:['Kontrolleri göster / gizle','Show or hide controls','コントロールの表示／非表示','컨트롤 표시/숨기기','Steuerung ein-/ausblenden','显示或隐藏控件'],
+tpq:['Başlat / duraklat','Play / pause','再生／一時停止','재생/일시정지','Start / Pause','开始/暂停'],
 vdel:['Sil','Discard','破棄','삭제','Verwerfen','丢弃'],
 vhint:['Video yalnızca bu cihazda kalır. “Cihaza indir” ile kaydet; Galeri ya da Dosyalar uygulamasındaki İndirilenler klasöründe görünür.','The video stays on this device only. Save it with “Download to device”; it appears in Gallery or in the Downloads folder of Files.','この動画は端末内にのみ保存されます。「端末にダウンロード」で保存すると、ギャラリーまたはファイルのダウンロードフォルダに表示されます。','영상은 이 기기에만 남습니다. “기기에 다운로드”로 저장하면 갤러리 또는 파일 앱의 다운로드 폴더에 나타납니다.','Das Video bleibt nur auf diesem Gerät. Speichere es mit „Auf Gerät herunterladen“; es erscheint in der Galerie oder im Ordner „Downloads“.','视频仅保存在此设备上。点击“下载到设备”保存后，可在相册或文件应用的“下载”文件夹中找到。'],
 vdlok:['İndirildi','Downloaded','ダウンロードしました','다운로드됨','Heruntergeladen','已下载'],
@@ -889,6 +888,7 @@ function dlBk(){if(Date.now()-(S.lastBk||0)>864e5)$('#exp').click()}
 function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none';const q=$('#abi');q.innerHTML=[5,10,20,30].map(n=>`<option value="${n}">${n} ${t('abm')}</option>`).join('');q.value=String(S.abi||10);q.disabled=!S.ab;$('#abir').style.opacity=S.ab?'':'.45';$('#abdh').style.display=S.abd&&!S.ab?'':'none'}
 /* release notes */
 const CL=[
+{v:'2.9',tr:['Seslendirme (telefon): kontrol çubuğu artık açılıp kapanıyor; üstte başlık, ▶/⏸, ✕ ve aç/kapa oku var','Kapalıyken metin ekranın tamamını kaplar; Başlat’a ya da kayda basınca çubuk kendiliğinden kapanır, kayıt bitince açılır','Kayıt sırasında ✕ gizlenir (yanlışlıkla kaydı bitirmemek için), duraklatma için ▶/⏸ kullanılır, durdurma düğmesi aynı yerde'],en:['Teleprompter (phone): the control bar now collapses; the top row has the title, ▶/⏸, ✕ and a show/hide chevron','When collapsed the text fills the screen; the bar collapses by itself when you press Play or start recording, and opens again when recording ends','During recording ✕ is hidden (so you don’t end the recording by accident); use ▶/⏸ to pause, the stop button stays where it was']},
 {v:'2.8',tr:['Google Drive çakışma çözümü: eşitlemede çakışan oyunlar artık tek tek “Bu cihaz / Drive / İkisi de” seçeneğiyle karşılaştırılıyor; son sürüm kaydı, kelime sayısı ve satır satır metin farkı gösteriliyor','Seçmediğin sürüm kaybolmaz, oyunun sürüm geçmişine eklenir; iki cihazın geçmişi birleşir','Yeni oyunlar otomatik eklenir; yalnızca geçmişi farklı olan oyunlar için çakışma sorulmaz','Eski “(Drive)” kopyası yalnızca “İkisi de” seçilirse oluşur'],en:['Google Drive conflict resolution: conflicting games are now compared one by one with “This device / Drive / Keep both”, showing the last saved version, word count and a line-by-line text diff','The version you don’t choose isn’t lost; it is added to the game’s version history, and both devices’ histories are combined','New games are added automatically; games that differ only in history don’t raise a conflict','A “(Drive)” copy is only created if you choose “Keep both”']},
 {v:'2.7',tr:['Kayıt sırasında düşen kare hızı (fps) giderildi: önce telefonun donanım kodlayıcısının desteklediği daha hafif H.264 biçimi seçiliyor (WebM’de VP9 yerine VP8)','Otomatik video bit hızı ölçülü hâle getirildi (720p 4, 1080p 6, 4K 16 Mbps)','Kayıt sırasında ekranı yoran bulanıklık ve gölge efektleri hafifletildi, ses seviyesi göstergesi daha az güncelleniyor'],en:['Fixed the frame-rate drop while recording: the lighter H.264 format that phone hardware encoders support is now chosen first (VP8 instead of VP9 for WebM)','Automatic video bitrate is now more moderate (720p 4, 1080p 6, 4K 16 Mbps)','Blur and shadow effects that strain the screen while recording were reduced, and the audio level meter updates less often']},
 {v:'2.6',tr:['Yazarken takılma giderildi: değişiklikler artık her harfte değil, yazmayı bıraktıktan kısa süre sonra (ve sayfa kapanırken) kaydediliyor','Depolama hatasında her tuşta uyarı çıkmıyor; önce yedek depolama deneniyor, olmazsa tek bir uyarı veriliyor','Google Drive: büyük veriler (çok sayıda kapak resmi) için kesintiye dayanıklı yükleme','Drive birleştirmede aynı oyunun tekrar tekrar kopyalanması ve kimliklerin uzaması düzeltildi','Çevrimdışı önbellek: yalnızca başarılı yanıtlar saklanıyor, eksik bir dosya güncellemeyi artık engellemiyor','Seslendirme: okurken ekranın sönmemesi ve telefonda daha sade kontrol çubuğu'],en:['Typing lag fixed: changes are now saved shortly after you stop typing (and when the page closes) instead of on every keystroke','On a storage error you no longer get an alert on every key; a fallback storage is tried first and only one warning is shown','Google Drive: resumable upload for large data (many cover images)','Drive merge no longer copies the same game again and again, and ids no longer keep growing','Offline cache: only successful responses are stored, and one missing file no longer blocks an update','Teleprompter: the screen stays on while reading, and a simpler control bar on phones']},
@@ -1156,18 +1156,21 @@ const camStop=x=>x&&x.getTracks().forEach(k=>k.stop());
 const recMime=()=>{const f=avCfg().fmt,M=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1.4D401F,mp4a.40.2','video/mp4'],W=['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm'],ok=x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x);return(f==='webm'?[...W,...M]:[...M,...W]).find(ok)||''};
 function tele(g){
  const P=S.tp=S.tp||{size:52,speed:40,notes:true},C=P.cam=P.cam||{face:'user',dev:'',dim:45,ready:false},o=document.createElement('div');o.className='tp';
- o.innerHTML=`<video id="tpv" class="tpv" playsinline muted autoplay></video><div class="tpsc"></div><div class="tgrid"></div><div class="tpc"><b></b><button class="mini" id="pc" title="${t('close')}" aria-label="${t('close')}"><span class="pcl">${t('close')}</span> ✕</button><span class="prb"><i class="dot"></i><b id="ptm">00:00</b><span class="lvl"><i id="plv"></i></span></span><label class="lsz">${t('size')}<input type="range" id="ps" min="24" max="110"></label><label class="lsp">${t('speed')}<input type="range" id="pv" min="0" max="160"></label><div class="tpt"><button class="tg" id="pn">🏷 ${t('notes')}</button><button class="tg" id="pcm">📷 ${t('cam')}</button><button class="mini camonly" id="pcw" title="${t('camsw')}">🔄</button><button class="mini camonly" id="pct" title="${t('avctl')}" style="display:none">🎛</button></div><label class="camonly">${t('camdim')}<input type="range" id="pd" min="0" max="85"></label><button class="add" id="pp" style="margin:0;padding:9px 18px"></button><button class="add" id="pcs" style="margin:0;padding:9px 18px"></button></div><div id="tpb"><div></div></div><button class="pstop" id="pstop" title="${t('camstop')}" aria-label="${t('camstop')}"></button><div class="ccp" id="ccp" style="display:none"></div>`;
+ o.innerHTML=`<video id="tpv" class="tpv" playsinline muted autoplay></video><div class="tpsc"></div><div class="tgrid"></div><div class="tpc"><div class="tph"><b></b><span class="prb"><i class="dot"></i><b id="ptm">00:00</b><span class="lvl"><i id="plv"></i></span></span><button class="mini" id="pq" aria-label="${t('tpq')}"></button><button class="mini" id="pc" title="${t('close')}" aria-label="${t('close')}"><span class="pcl">${t('close')}</span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><button class="mini" id="pfo" aria-label="${t('tpfd')}" aria-expanded="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="tpx"><label class="lsz">${t('size')}<input type="range" id="ps" min="24" max="110"></label><label class="lsp">${t('speed')}<input type="range" id="pv" min="0" max="160"></label><div class="tpt"><button class="tg" id="pn">🏷 ${t('notes')}</button><button class="tg" id="pcm">📷 ${t('cam')}</button><button class="mini camonly" id="pcw" title="${t('camsw')}">🔄</button><button class="mini camonly" id="pct" title="${t('avctl')}" style="display:none">🎛</button></div><label class="camonly">${t('camdim')}<input type="range" id="pd" min="0" max="85"></label><button class="add" id="pp" style="margin:0;padding:9px 18px"></button><button class="add" id="pcs" style="margin:0;padding:9px 18px"></button></div></div><div id="tpb"><div></div></div><button class="pstop" id="pstop" title="${t('camstop')}" aria-label="${t('camstop')}"></button><div class="ccp" id="ccp" style="display:none"></div>`;
  document.body.appendChild(o);
  const q=s=>o.querySelector(s),b=q('#tpb'),d=b.firstChild,v=q('#tpv'),pad=n=>String(n).padStart(2,'0');
  const draw=()=>{d.style.fontSize=P.size+'px';d.innerHTML=g.text.split('\n').map(l=>{if(!l.trim())return'';let h=esc(l);if(P.notes)h=h.replace(/\[[^\]]*\]/g,m=>'<span class="nt n'+ntype(m)+'">'+m+'</span>');else{h=h.replace(/\[[^\]]*\]/g,'').trim();if(!h)return''}return'<p>'+h+'</p>'}).join('')};
  q('b').textContent=g.title||t('untitled');q('#ps').value=P.size;q('#pv').value=P.speed;q('#pn').classList.toggle('on',P.notes);q('#pd').value=C.dim;
- let fc=0,mirv=true,play=false,by=null,pos=0,last=0,pt=0,raf,stream=null,cdT=0,showPv=true,rec=null,rdT=0,rid=null,rmeta=null,rq=Promise.resolve(),rwarn=0,recState='idle',chunks=[],recT0=0,recAcc=0,maxLvl=0,lastS=-1,ac=null,an=null,buf=null,wl=null,mt='';
- const lab=()=>q('#pp').textContent=(play&&by!=='c'?'⏸ '+t('pause'):'▶ '+t('play'));
+ let fc=0,mirv=true,play=false,by=null,pos=0,last=0,pt=0,raf,stream=null,cdT=0,showPv=true,rec=null,rdT=0,rid=null,rmeta=null,rq=Promise.resolve(),rwarn=0,recState='idle',prevRs='idle',chunks=[],recT0=0,recAcc=0,maxLvl=0,lastS=-1,ac=null,an=null,buf=null,wl=null,mt='';
+ const PL='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',PA='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+ const pqUI=()=>{q('#pq').innerHTML=(recState==='rec'||(recState==='idle'&&play&&by!=='c'))?PA:PL};
+ const fold=f=>{o.classList.toggle('tpfold',f);q('#pfo').setAttribute('aria-expanded',String(!f))};
+ const lab=()=>{q('#pp').textContent=(play&&by!=='c'?'⏸ '+t('pause'):'▶ '+t('play'));pqUI()};
  const el=()=>recAcc+(recState==='rec'?Date.now()-recT0:0);
  const rui=()=>{o.classList.toggle('recon',recState!=='idle');o.classList.toggle('recpause',recState==='pause');
   q('#pcs').textContent=recState==='rec'?'⏸ '+t('campause'):recState==='pause'?'▶ '+t('camresume'):'🎥 '+t('camst');
-  [q('#pp'),q('#pcw')].forEach(x=>x.disabled=recState!=='idle');q('#pcm').disabled=false;lab()};
- const tog=()=>{play=!play;by=play?'n':null;if(play)last=pos=b.scrollTop;lab();if(play){wake();sOn()}else{recState==='idle'&&unwake();sOff()}};
+  [q('#pp'),q('#pcw')].forEach(x=>x.disabled=recState!=='idle');q('#pcm').disabled=false;lab();if(recState!==prevRs){if(prevRs==='idle')fold(true);else if(recState==='idle')fold(false);prevRs=recState}};
+ const tog=()=>{play=!play;by=play?'n':null;if(play)last=pos=b.scrollTop;lab();if(play){fold(true);wake();sOn()}else{recState==='idle'&&unwake();sOff()}};
  const camUI=()=>{o.classList.toggle('cam',!!stream&&showPv);q('#pcm').classList.toggle('on',!!stream&&showPv);o.style.setProperty('--dim',C.dim/100);v.classList.toggle('mir',mirv);o.classList.toggle('gridon',!!C.grid);q('#pct').style.display=C.ctl&&stream?'':'none';if(!C.ctl||!stream)q('#ccp').style.display='none'};
   const trk=()=>stream&&stream.getVideoTracks()[0];
   const capSet=async(k,val)=>{const tr=trk();if(!tr)return false;const a={[k]:val};if(k==='colorTemperature')a.whiteBalanceMode='manual';else if(k==='focusDistance')a.focusMode='manual';else if(k==='iso')a.exposureMode='manual';try{await tr.applyConstraints({advanced:[a]});return true}catch(e){return false}};
@@ -1240,7 +1243,7 @@ function tele(g){
  q('#pcm').onclick=async()=>{sTick();if(stream&&recState!=='idle'){showPv=!showPv;camUI()}else if(stream)stopCam();else await enableCam(false)};
  q('#pcw').onclick=async()=>{sTick();stopCam();C.face=C.face==='user'&&!C.dev?'environment':'user';C.dev='';await enableCam(false)};
  q('#pcs').onclick=sessBtn;q('#pstop').onclick=stopRec;q('#pct').onclick=()=>{sTick();const p=q('#ccp');p.style.display=p.style.display==='none'?'':'none'};
- q('#pp').onclick=e=>{tog();e.currentTarget.blur()};q('#pc').onclick=close;
+ q('#pp').onclick=e=>{tog();e.currentTarget.blur()};q('#pc').onclick=close;q('#pfo').onclick=()=>{sTick();fold(!o.classList.contains('tpfold'))};q('#pq').onclick=e=>{sTick();e.currentTarget.blur();if(recState!=='idle')sessBtn();else tog()};pqUI();
  document.addEventListener('keydown',key);document.addEventListener('visibilitychange',vis);draw();rui();camUI();raf=requestAnimationFrame(frame);
 }
 
