@@ -325,8 +325,8 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .tpc,#tpb{position:relative;z-index:1}
 .tp.cam{background:#000}
 .tp.cam #tpb{padding-top:10vh}
-.tp.cam .tpc{background:#0009;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:#fff2;color:#ddd}
-.tp.cam .tpc b{color:#fff}.tp.cam #tpb div{color:#fff;text-shadow:0 2px 10px #000b}
+.tp.cam .tpc{background:#000c;border-bottom-color:#fff2;color:#ddd}
+.tp.cam .tpc b{color:#fff}.tp.cam #tpb div{color:#fff;text-shadow:0 1px 4px #000c}
 .cams{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#000a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--txt)}
 .camb{width:min(440px,92vw);background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;box-shadow:0 30px 80px #0008;animation:in .4s var(--ios)}
 .camb h3{font-size:17px;margin-bottom:10px}
@@ -341,13 +341,13 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .tp:not(.recon) .pstop{display:none}
 .prb{display:flex;align-items:center;gap:8px;font-size:13px;color:#fff}.tpc .prb b{margin:0;color:inherit}
 .prb .dot{width:10px;height:10px;border-radius:50%;background:#ff3b30;animation:recp 1.2s ease-in-out infinite}
-.lvl{width:64px;height:6px;border-radius:4px;background:#fff3;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:#34c759}
+.lvl{width:64px;height:6px;border-radius:4px;background:#fff3;overflow:hidden}.lvl i{display:block;height:100%;width:100%;background:#34c759;transform-origin:left;transform:scaleX(0);will-change:transform}
 .tp:not(.recon) .prb{display:none}.tp.recpause .prb .dot{animation:none;background:#ff9f0a}
 .tpc button:disabled{opacity:.45;pointer-events:none}
 .tpc>b:first-child{margin-right:auto}
 .tgrid{position:absolute;inset:0;z-index:0;pointer-events:none;display:none;background:linear-gradient(to right,transparent calc(33.33% - .5px),#fff6 0,#fff6 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff6 0,#fff6 calc(66.66% + .5px),transparent 0),linear-gradient(to bottom,transparent calc(33.33% - .5px),#fff6 0,#fff6 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff6 0,#fff6 calc(66.66% + .5px),transparent 0)}
 .tp.cam.gridon .tgrid{display:block}
-.ccp{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;width:min(320px,calc(100vw - 24px));max-height:58vh;overflow:auto;display:grid;gap:12px;padding:14px;border-radius:18px;background:#000c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #fff2;color:#fff;font-size:13px}
+.ccp{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;width:min(320px,calc(100vw - 24px));max-height:58vh;overflow:auto;display:grid;gap:12px;padding:14px;border-radius:18px;background:#000e;border:1px solid #fff2;color:#fff;font-size:13px}
 .ccp label{display:grid;gap:5px}.ccp .r{display:flex;justify-content:space-between;gap:8px}.ccp .r i{font-style:normal;opacity:.7}
 .ccp input[type=range]{width:100%}.ccp select{background:#fff2;color:#fff;border-color:#fff3}.ccp select option{color:#000}
 .ccp .mini{background:#fff2;border-color:#fff3;color:#fff}.ccp .mini.on{border-color:var(--acc);color:var(--acc)}
@@ -436,7 +436,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='2.6';
+const VER='2.7';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -852,6 +852,7 @@ function dlBk(){if(Date.now()-(S.lastBk||0)>864e5)$('#exp').click()}
 function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none';const q=$('#abi');q.innerHTML=[5,10,20,30].map(n=>`<option value="${n}">${n} ${t('abm')}</option>`).join('');q.value=String(S.abi||10);q.disabled=!S.ab;$('#abir').style.opacity=S.ab?'':'.45';$('#abdh').style.display=S.abd&&!S.ab?'':'none'}
 /* release notes */
 const CL=[
+{v:'2.7',tr:['Kayıt sırasında düşen kare hızı (fps) giderildi: önce telefonun donanım kodlayıcısının desteklediği daha hafif H.264 biçimi seçiliyor (WebM’de VP9 yerine VP8)','Otomatik video bit hızı ölçülü hâle getirildi (720p 4, 1080p 6, 4K 16 Mbps)','Kayıt sırasında ekranı yoran bulanıklık ve gölge efektleri hafifletildi, ses seviyesi göstergesi daha az güncelleniyor'],en:['Fixed the frame-rate drop while recording: the lighter H.264 format that phone hardware encoders support is now chosen first (VP8 instead of VP9 for WebM)','Automatic video bitrate is now more moderate (720p 4, 1080p 6, 4K 16 Mbps)','Blur and shadow effects that strain the screen while recording were reduced, and the audio level meter updates less often']},
 {v:'2.6',tr:['Yazarken takılma giderildi: değişiklikler artık her harfte değil, yazmayı bıraktıktan kısa süre sonra (ve sayfa kapanırken) kaydediliyor','Depolama hatasında her tuşta uyarı çıkmıyor; önce yedek depolama deneniyor, olmazsa tek bir uyarı veriliyor','Google Drive: büyük veriler (çok sayıda kapak resmi) için kesintiye dayanıklı yükleme','Drive birleştirmede aynı oyunun tekrar tekrar kopyalanması ve kimliklerin uzaması düzeltildi','Çevrimdışı önbellek: yalnızca başarılı yanıtlar saklanıyor, eksik bir dosya güncellemeyi artık engellemiyor','Seslendirme: okurken ekranın sönmemesi ve telefonda daha sade kontrol çubuğu'],en:['Typing lag fixed: changes are now saved shortly after you stop typing (and when the page closes) instead of on every keystroke','On a storage error you no longer get an alert on every key; a fallback storage is tried first and only one warning is shown','Google Drive: resumable upload for large data (many cover images)','Drive merge no longer copies the same game again and again, and ids no longer keep growing','Offline cache: only successful responses are stored, and one missing file no longer blocks an update','Teleprompter: the screen stays on while reading, and a simpler control bar on phones']},
 {v:'2.5',tr:['Ayarlar › Ses ve görüntü’ye üç isteğe bağlı bölüm eklendi (hiçbiri açıkça seçmedikçe devreye girmez)','Kayıt yedeği: açarsan kayıt sırasında video parçaları tarayıcı depolamasına (IndexedDB) da yazılır; uygulama çökerse ya da sayfa kapanırsa “Saklanan kayıtlar”dan kurtarılır','Gelişmiş kalite: video bit hızı, kare hızı (24/30/60), ses bit hızı, video biçimi (MP4/WebM) ve 4K çözünürlük seçeneği','Kamera kontrolleri: seslendirmede 🎛 paneli (zoom, pozlama, odak, beyaz dengesi, fener; cihazın desteklediği kadar) ve ızgara çizgileri','Yarım kalmış video dosyaları da artık düzgün süre bilgisiyle açılabiliyor'],en:['Three optional sections were added to Settings › Sound & video (none of them is active unless you choose it)','Recording backup: when on, video pieces are also written to browser storage (IndexedDB) while recording; after a crash or a closed page you can recover them from “Stored recordings”','Advanced quality: video bitrate, frame rate (24/30/60), audio bitrate, video format (MP4/WebM) and a 4K resolution option','Camera controls: a 🎛 panel in the teleprompter (zoom, exposure, focus, white balance, torch, as far as the device supports) and grid lines','Unfinished video files can now be opened with a proper duration too']},
 {v:'2.4',tr:['Kayıt sonrası video artık düzgün süre bilgisiyle kaydediliyor: galeride ve CapCut’ta gerçek süre görünür (önceden 3 sn görünüyordu)','Ses kalitesi: gürültü bastırma/yankı engelleme varsayılan olarak kapalı, stereo 48 kHz ve 192 kbps; Ayarlar’dan “Doğal / Dengeli / Gürültü bastırma” seçilebilir','Görüntü: 1080p (isteğe bağlı 720p), 30 fps, yüksek bit hızı; destekleyen telefonlarda geniş açı otomatik seçilir','Ayarlar’da “Ses” sekmesi “Ses ve görüntü” oldu; kamera ve mikrofon seçimi burada','Bitmiş video penceresinde yalnızca “Cihaza indir” kaldı (“Galeriye kaydet / paylaş” kaldırıldı)'],en:['Recorded videos now have a proper duration: the real length shows in the gallery and CapCut (it used to show 3 s)','Audio quality: noise suppression/echo cancellation off by default, stereo 48 kHz at 192 kbps; choose Natural / Balanced / Noise suppression in Settings','Video: 1080p (720p optional), 30 fps, higher bitrate; wide angle is picked automatically on phones that support it','The “Sound” tab in Settings is now “Sound & video” and holds camera and microphone selection','The finished-video dialog only has “Download to device” now (“Save to gallery / share” removed)']},
@@ -1068,7 +1069,7 @@ const camGet=async(f,d,aud)=>{const A=avCfg(),R=A.res==='720'?[1280,720]:A.res==
  try{const tr=st.getVideoTracks()[0],cp=tr.getCapabilities&&tr.getCapabilities();if(A.wide!==false&&cp&&cp.zoom&&cp.zoom.min<.999)await tr.applyConstraints({advanced:[{zoom:cp.zoom.min}]})}catch(e){}
  return st};
 const camStop=x=>x&&x.getTracks().forEach(k=>k.stop());
-const recMime=()=>{const f=avCfg().fmt,M=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4'],W=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'],ok=x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x);return(f==='webm'?[...W,...M]:[...M,...W]).find(ok)||''};
+const recMime=()=>{const f=avCfg().fmt,M=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1.4D401F,mp4a.40.2','video/mp4'],W=['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm'],ok=x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x);return(f==='webm'?[...W,...M]:[...M,...W]).find(ok)||''};
 function tele(g){
  const P=S.tp=S.tp||{size:52,speed:40,notes:true},C=P.cam=P.cam||{face:'user',dev:'',dim:45,ready:false},o=document.createElement('div');o.className='tp';
  o.innerHTML=`<video id="tpv" class="tpv" playsinline muted autoplay></video><div class="tpsc"></div><div class="tgrid"></div><div class="tpc"><b></b><button class="mini" id="pc" title="${t('close')}" aria-label="${t('close')}"><span class="pcl">${t('close')}</span> ✕</button><span class="prb"><i class="dot"></i><b id="ptm">00:00</b><span class="lvl"><i id="plv"></i></span></span><label class="lsz">${t('size')}<input type="range" id="ps" min="24" max="110"></label><label class="lsp">${t('speed')}<input type="range" id="pv" min="0" max="160"></label><div class="tpt"><button class="tg" id="pn">🏷 ${t('notes')}</button><button class="tg" id="pcm">📷 ${t('cam')}</button><button class="mini camonly" id="pcw" title="${t('camsw')}">🔄</button><button class="mini camonly" id="pct" title="${t('avctl')}" style="display:none">🎛</button></div><label class="camonly">${t('camdim')}<input type="range" id="pd" min="0" max="85"></label><button class="add" id="pp" style="margin:0;padding:9px 18px"></button><button class="add" id="pcs" style="margin:0;padding:9px 18px"></button></div><div id="tpb"><div></div></div><button class="pstop" id="pstop" title="${t('camstop')}" aria-label="${t('camstop')}"></button><div class="ccp" id="ccp" style="display:none"></div>`;
@@ -1076,7 +1077,7 @@ function tele(g){
  const q=s=>o.querySelector(s),b=q('#tpb'),d=b.firstChild,v=q('#tpv'),pad=n=>String(n).padStart(2,'0');
  const draw=()=>{d.style.fontSize=P.size+'px';d.innerHTML=g.text.split('\n').map(l=>{if(!l.trim())return'';let h=esc(l);if(P.notes)h=h.replace(/\[[^\]]*\]/g,m=>'<span class="nt n'+ntype(m)+'">'+m+'</span>');else{h=h.replace(/\[[^\]]*\]/g,'').trim();if(!h)return''}return'<p>'+h+'</p>'}).join('')};
  q('b').textContent=g.title||t('untitled');q('#ps').value=P.size;q('#pv').value=P.speed;q('#pn').classList.toggle('on',P.notes);q('#pd').value=C.dim;
- let mirv=true,play=false,by=null,pos=0,last=0,pt=0,raf,stream=null,cdT=0,showPv=true,rec=null,rdT=0,rid=null,rmeta=null,rq=Promise.resolve(),rwarn=0,recState='idle',chunks=[],recT0=0,recAcc=0,maxLvl=0,lastS=-1,ac=null,an=null,buf=null,wl=null,mt='';
+ let fc=0,mirv=true,play=false,by=null,pos=0,last=0,pt=0,raf,stream=null,cdT=0,showPv=true,rec=null,rdT=0,rid=null,rmeta=null,rq=Promise.resolve(),rwarn=0,recState='idle',chunks=[],recT0=0,recAcc=0,maxLvl=0,lastS=-1,ac=null,an=null,buf=null,wl=null,mt='';
  const lab=()=>q('#pp').textContent=(play&&by!=='c'?'⏸ '+t('pause'):'▶ '+t('play'));
  const el=()=>recAcc+(recState==='rec'?Date.now()-recT0:0);
  const rui=()=>{o.classList.toggle('recon',recState!=='idle');o.classList.toggle('recpause',recState==='pause');
@@ -1125,7 +1126,7 @@ function tele(g){
    toast(t('vproc'));try{blob=/mp4/.test(type)?await fixMp4(blob):await fixWebm(blob,recAcc)}catch(e){}doneDlg(blob,/mp4/.test(type)?'mp4':'webm',maxLvl<.02,myId)};
  const startRec=()=>{if(!stream||!stream.getAudioTracks().length||stream._noMic){toast(t('micno'));return false}
   if(!window.MediaRecorder){toast(t('camno'));return false}
-  mt=recMime();const vb=C.vbr?+C.vbr*1e6:(C.res==='720'?5e6:C.res==='2160'?2e7:8e6)*(+C.fps>=60?1.5:1);try{rec=new MediaRecorder(stream,{...(mt?{mimeType:mt}:{}),videoBitsPerSecond:Math.round(vb),audioBitsPerSecond:(+C.abr||192)*1000})}catch(e){toast(t('camerr')+' ['+e.name+']');return false}
+  mt=recMime();const vb=C.vbr?+C.vbr*1e6:(C.res==='720'?4e6:C.res==='2160'?16e6:6e6)*(+C.fps>=60?1.5:1);try{rec=new MediaRecorder(stream,{...(mt?{mimeType:mt}:{}),videoBitsPerSecond:Math.round(vb),audioBitsPerSecond:(+C.abr||192)*1000})}catch(e){toast(t('camerr')+' ['+e.name+']');return false}
   chunks=[];maxLvl=0;lastS=-1;rid=null;rmeta=null;rwarn=0;if(C.bk){rid=Date.now().toString(36);rmeta={id:rid,t0:Date.now(),mime:rec.mimeType||mt||'video/webm',title:g.title||'',n:0,size:0,dur:0,done:false}}
   rec.ondataavailable=e=>{if(e.data&&e.data.size){const i=chunks.push(e.data)-1;if(rid){const id=rid,mm=rmeta;mm.n=chunks.length;mm.size+=e.data.size;mm.dur=mm.n*1000;rq=rq.then(()=>recPut(id,i,e.data,{...mm})).catch(()=>{if(!rwarn){rwarn=1;toast(t('rcfail'))}})}}};rec.onstop=finish;rec.start(1000);clearInterval(rdT);if(C.bk)rdT=setInterval(()=>{try{if(rec.state==='recording')rec.requestData()}catch(e){}},2000);recState='rec';recT0=Date.now();recAcc=0;wake();return true};
  const pauseSess=()=>{if(recState!=='rec')return;try{rec.pause()}catch(e){}recAcc+=Date.now()-recT0;recState='pause';play=false;by=null;rui();sOff()};
@@ -1139,7 +1140,7 @@ function tele(g){
   countdown(()=>{if(startRec()){play=true;by='c';pos=last=b.scrollTop;rui()}})};
  const frame=ts=>{const dt=pt?(ts-pt)/1000:0;pt=ts;
   if(play){if(Math.abs(b.scrollTop-last)>2)pos=b.scrollTop;pos+=P.speed*dt;b.scrollTop=pos;last=b.scrollTop;if(b.scrollTop+b.clientHeight>=b.scrollHeight-2){play=false;by=null;lab();recState==='idle'&&unwake()}}
-  if(an&&stream){an.getByteTimeDomainData(buf);let m=0;for(let i=0;i<buf.length;i++){const x=Math.abs(buf[i]-128)/128;if(x>m)m=x}if(recState==='rec'&&m>maxLvl)maxLvl=m;q('#plv').style.width=Math.min(100,m*220)+'%'}
+  if(an&&stream&&(++fc%4===0)){an.getByteTimeDomainData(buf);let m=0;for(let i=0;i<buf.length;i++){const x=Math.abs(buf[i]-128)/128;if(x>m)m=x}if(recState==='rec'&&m>maxLvl)maxLvl=m;q('#plv').style.transform='scaleX('+Math.min(1,m*2.2)+')'}
   if(recState!=='idle'){const sc=Math.floor(el()/1000);if(sc!==lastS){lastS=sc;q('#ptm').textContent=pad(sc/60|0)+':'+pad(sc%60)}}
   raf=requestAnimationFrame(frame)};
  const key=e=>{if(q('.cams')){if(e.key==='Escape'&&!q('.cams[data-vid]'))q('.cams [data-x]').click();return}
