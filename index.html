@@ -345,6 +345,14 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .tp:not(.recon) .prb{display:none}.tp.recpause .prb .dot{animation:none;background:#ff9f0a}
 .tpc button:disabled{opacity:.45;pointer-events:none}
 .tpc>b:first-child{margin-right:auto}
+.tp.mirtx #tpb>div{transform:scaleX(-1)}
+.tgrid{position:absolute;inset:0;z-index:0;pointer-events:none;display:none;background:linear-gradient(to right,transparent calc(33.33% - .5px),#fff6 0,#fff6 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff6 0,#fff6 calc(66.66% + .5px),transparent 0),linear-gradient(to bottom,transparent calc(33.33% - .5px),#fff6 0,#fff6 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff6 0,#fff6 calc(66.66% + .5px),transparent 0)}
+.tp.cam.gridon .tgrid{display:block}
+.ccp{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;width:min(320px,calc(100vw - 24px));max-height:58vh;overflow:auto;display:grid;gap:12px;padding:14px;border-radius:18px;background:#000c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #fff2;color:#fff;font-size:13px}
+.ccp label{display:grid;gap:5px}.ccp .r{display:flex;justify-content:space-between;gap:8px}.ccp .r i{font-style:normal;opacity:.7}
+.ccp input[type=range]{width:100%}.ccp select{background:#fff2;color:#fff;border-color:#fff3}.ccp select option{color:#000}
+.ccp .mini{background:#fff2;border-color:#fff3;color:#fff}.ccp .mini.on{border-color:var(--acc);color:var(--acc)}
+.tpc .camonly[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -382,11 +390,25 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
     <section class="pg" data-p="sn"><div class="sh" data-i="avh"></div><div class="box">
      <div class="row"><span data-i="avcam"></span><select class="in" id="avc" style="width:auto;max-width:62%;margin:0"></select></div>
      <div class="row"><span data-i="avmic"></span><select class="in" id="avm" style="width:auto;max-width:62%;margin:0"></select></div>
-     <div class="row"><span data-i="avres"></span><select class="in" id="avr" style="width:auto;margin:0"><option value="1080">1080p</option><option value="720">720p</option></select></div>
+     <div class="row"><span data-i="avres"></span><select class="in" id="avr" style="width:auto;margin:0"><option value="1080">1080p</option><option value="720">720p</option><option value="2160">4K</option></select></div>
      <div class="row"><span data-i="avproc"></span><select class="in" id="avp" style="width:auto;max-width:62%;margin:0"></select></div>
      <div class="row"><span data-i="avwide"></span><button class="ios" id="avw" role="switch"><i></i></button></div>
      <div class="row"><button class="mini" id="avl" data-i="avld"></button></div>
      <p class="hint" data-i="avhint"></p></div>
+     <div class="sh" data-i="avadv"></div><div class="box">
+     <div class="row"><span data-i="avvbr"></span><select class="in" id="avb" style="width:auto;margin:0"></select></div>
+     <div class="row"><span data-i="avfps"></span><select class="in" id="avf" style="width:auto;margin:0"></select></div>
+     <div class="row"><span data-i="avabr"></span><select class="in" id="avab" style="width:auto;margin:0"></select></div>
+     <div class="row"><span data-i="avfmt"></span><select class="in" id="avfm" style="width:auto;margin:0"></select></div>
+     <p class="hint" data-i="avqh"></p></div>
+     <div class="sh" data-i="avrec"></div><div class="box">
+     <div class="row"><span data-i="avrecs"></span><button class="ios" id="avk" role="switch"><i></i></button></div>
+     <div class="row"><span data-i="rcman"></span><button class="mini" id="avro"></button></div>
+     <p class="hint" data-i="avrecd"></p></div>
+     <div class="sh" data-i="avctl"></div><div class="box">
+     <div class="row"><span data-i="avctls"></span><button class="ios" id="avt" role="switch"><i></i></button></div>
+     <div class="row"><span data-i="avgrid"></span><button class="ios" id="avg" role="switch"><i></i></button></div>
+     <p class="hint" data-i="avctld"></p></div>
      <div class="sh" data-i="sound"></div><div class="box"><div class="row"><span data-i="sound"></span><button class="ios" id="snd" role="switch"><i></i></button></div><div class="row"><span data-i="vol"></span><input type="range" id="vol" min="0" max="100"></div></div></section>
    <section class="pg" data-p="lg"><div class="sh" data-i="lang"></div><div class="box g3" id="lgo"></div></section>
    <section class="pg" data-p="bk"><div class="sh" data-i="t_bk"></div><div class="box g2"><button class="opt" id="exp"><span class="ic">💾</span><b data-i="exp"></b><small data-i="bkh"></small></button><button class="opt" id="imp"><span class="ic">📂</span><b data-i="imp"></b><small data-i="bkh2"></small></button><input type="file" id="impf" accept=".json" hidden></div>
@@ -400,7 +422,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='2.4';
+const VER='2.6';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -554,6 +576,49 @@ avld:['Cihazları listele / izin ver','List devices / allow access','デバイ�
 avhint:['Bu seçimler “Kamera ile başlat” için geçerlidir. Cihaz adları görünmüyorsa “Cihazları listele” düğmesine basıp izin ver. “Doğal” ses telefonun kendi kamerasına en yakın sonucu verir; gürültülü ortamda “Gürültü bastırma” dene. Geniş açı, cihazın desteklediği en geniş görüş açısını seçer. 1080p daha net ama daha büyük dosya demektir.','These choices apply to “Start with camera”. If device names are not shown, tap “List devices” and allow access. “Natural” sound is closest to the phone’s own camera; try “Noise suppression” in noisy places. Wide angle picks the widest field of view the device supports. 1080p is sharper but makes larger files.','この設定は「カメラで開始」に適用されます。デバイス名が表示されない場合は「デバイスを一覧表示」を押して許可してください。「ナチュラル」は標準カメラに最も近い音になります。騒がしい場所では「ノイズ除去」を試してください。広角は端末が対応する最も広い画角を選びます。1080pは高画質ですがファイルが大きくなります。','이 설정은 “카메라로 시작”에 적용됩니다. 기기 이름이 보이지 않으면 “기기 목록”을 눌러 권한을 허용하세요. “자연스럽게”는 휴대폰 기본 카메라와 가장 비슷한 소리입니다. 시끄러운 곳에서는 “소음 제거”를 써 보세요. 광각은 기기가 지원하는 가장 넓은 화각을 선택합니다. 1080p는 더 선명하지만 파일이 커집니다.','Diese Auswahl gilt für „Mit Kamera starten“. Werden keine Gerätenamen angezeigt, tippe auf „Geräte auflisten“ und erlaube den Zugriff. „Natürlich“ klingt der Handy-Kamera am ähnlichsten; an lauten Orten „Rauschunterdrückung“ probieren. Weitwinkel wählt den größten Bildwinkel des Geräts. 1080p ist schärfer, die Datei wird aber größer.','这些选项适用于“用摄像头开始”。如果看不到设备名称，请点“列出设备”并允许访问。“原声”最接近手机自带相机的声音；嘈杂环境可试试“降噪”。广角会选择设备支持的最大视角。1080p 更清晰，但文件更大。'],
 camset:['Kamera ve mikrofon seçimi: Ayarlar › Ses ve görüntü.','Choose camera and microphone in Settings › Sound & video.','カメラとマイクは 設定 › 音声と映像 で選べます。','카메라와 마이크는 설정 › 소리 및 화면에서 선택하세요.','Kamera und Mikrofon wählst du unter Einstellungen › Ton & Bild.','摄像头和麦克风请在 设置 › 声音与画面 中选择。'],
 vproc:['Video hazırlanıyor…','Preparing video…','動画を準備中…','영상 준비 중…','Video wird vorbereitet…','正在处理视频…'],
+avadv:['Gelişmiş kalite','Advanced quality','詳細な画質設定','고급 화질 설정','Erweiterte Qualität','高级画质设置'],
+avvbr:['Video bit hızı','Video bitrate','映像ビットレート','영상 비트레이트','Video-Bitrate','视频码率'],
+avabr:['Ses bit hızı','Audio bitrate','音声ビットレート','오디오 비트레이트','Audio-Bitrate','音频码率'],
+avfps:['Kare hızı','Frame rate','フレームレート','프레임 속도','Bildrate','帧率'],
+avfmt:['Video biçimi','Video format','動画形式','영상 형식','Videoformat','视频格式'],
+avauto:['Otomatik','Automatic','自動','자동','Automatisch','自动'],
+avqh:['Bu ayarlar isteğe bağlıdır; dokunmazsan önerilen değerler kullanılır. Yüksek değerler daha net görüntü ama daha büyük dosya demektir. 4K ve 60 kare/sn her cihazda desteklenmez; desteklenmezse tarayıcı en yakın değeri seçer. Galeri ve CapCut ile en uyumlu biçim MP4’tür.','These settings are optional; if you leave them, recommended values are used. Higher values give a sharper picture but larger files. 4K and 60 fps are not supported on every device; if unsupported the browser picks the closest value. MP4 is the most compatible format with galleries and CapCut.','これらの設定は任意です。変更しなければ推奨値が使われます。高い値ほど鮮明ですがファイルは大きくなります。4Kや60fpsはすべての端末で使えるわけではなく、非対応の場合はブラウザが最も近い値を選びます。ギャラリーやCapCutとの互換性はMP4が最も高いです。','이 설정은 선택 사항이며, 건드리지 않으면 권장값이 사용됩니다. 값이 높을수록 선명하지만 파일이 커집니다. 4K와 60fps는 모든 기기에서 지원되지 않으며, 지원되지 않으면 브라우저가 가장 가까운 값을 선택합니다. 갤러리·CapCut과는 MP4가 가장 호환이 좋습니다.','Diese Einstellungen sind optional; ohne Änderung gelten die empfohlenen Werte. Höhere Werte ergeben ein schärferes Bild, aber größere Dateien. 4K und 60 fps werden nicht von jedem Gerät unterstützt; dann wählt der Browser den nächstliegenden Wert. MP4 ist mit Galerien und CapCut am besten kompatibel.','这些设置为可选项；不改动则使用推荐值。数值越高画面越清晰，文件也越大。并非所有设备都支持 4K 和 60 帧，不支持时浏览器会选择最接近的值。MP4 与相册和 CapCut 的兼容性最好。'],
+avrec:['Kayıt yedeği','Recording backup','録画バックアップ','녹화 백업','Aufnahme-Backup','录制备份'],
+avrecs:['Kaydı tarayıcı depolamasına da yaz','Also write the recording to browser storage','録画をブラウザのストレージにも書き込む','녹화를 브라우저 저장소에도 기록','Aufnahme zusätzlich im Browser-Speicher sichern','同时将录制内容写入浏览器存储'],
+avrecd:['Açıkken kayıt sırasında video parçaları tarayıcının depolamasına (IndexedDB) da yazılır. Uygulama çökerse ya da sayfa kapanırsa kayıt buradan kurtarılabilir. İndirdiğin kayıtlar 2 gün, indirmediklerin 7 gün sonra otomatik silinir. Depolama alanı kullanır.','When on, video pieces are also written to the browser’s storage (IndexedDB) while recording. If the app crashes or the page closes, the recording can be recovered from here. Downloaded recordings are deleted after 2 days, others after 7 days. It uses storage space.','オンにすると、録画中に動画の断片がブラウザのストレージ（IndexedDB）にも書き込まれます。アプリが落ちたりページが閉じても、ここから復元できます。ダウンロード済みは2日後、未ダウンロードは7日後に自動削除されます。ストレージ容量を使用します。','켜면 녹화 중 영상 조각이 브라우저 저장소(IndexedDB)에도 기록됩니다. 앱이 멈추거나 페이지가 닫혀도 여기서 복구할 수 있습니다. 다운로드한 녹화는 2일 후, 다운로드하지 않은 녹화는 7일 후 자동 삭제됩니다. 저장 공간을 사용합니다.','Wenn aktiv, werden Videostücke während der Aufnahme zusätzlich im Browser-Speicher (IndexedDB) abgelegt. Bei Absturz oder geschlossener Seite lässt sich die Aufnahme hier wiederherstellen. Heruntergeladene Aufnahmen werden nach 2 Tagen gelöscht, andere nach 7 Tagen. Belegt Speicherplatz.','开启后，录制时视频片段也会写入浏览器存储（IndexedDB）。应用崩溃或页面关闭时，可以从这里恢复录像。已下载的录像 2 天后自动删除，未下载的 7 天后删除。会占用存储空间。'],
+rcman:['Saklanan kayıtlar','Stored recordings','保存された録画','저장된 녹화','Gespeicherte Aufnahmen','已保存的录像'],
+rcnone:['Yok','None','なし','없음','Keine','无'],
+rcfound:['Tamamlanmamış ya da indirilmemiş {n} video kaydı bulundu.','Found {n} recording(s) that were not finished or downloaded.','未完了またはダウンロードされていない録画が{n}件あります。','완료되지 않았거나 다운로드하지 않은 녹화가 {n}개 있습니다.','{n} nicht abgeschlossene oder nicht heruntergeladene Aufnahme(n) gefunden.','发现 {n} 个未完成或未下载的录像。'],
+rcopen:['Göster','Show','表示','보기','Anzeigen','查看'],
+rcrec:['Aç / Kurtar','Open / Recover','開く／復元','열기 / 복구','Öffnen / Wiederherstellen','打开 / 恢复'],
+rcall:['Hepsini sil','Delete all','すべて削除','모두 삭제','Alle löschen','全部删除'],
+rcdelq:['Bu saklanan kayıt silinsin mi?','Delete this stored recording?','この保存された録画を削除しますか？','이 저장된 녹화를 삭제할까요?','Diese gespeicherte Aufnahme löschen?','要删除这个已保存的录像吗？'],
+rcalld:['Tüm saklanan kayıtlar silinsin mi?','Delete all stored recordings?','保存されたすべての録画を削除しますか？','저장된 녹화를 모두 삭제할까요?','Alle gespeicherten Aufnahmen löschen?','要删除所有已保存的录像吗？'],
+rcinc:['Yarım kalmış','Unfinished','未完了','미완료','Unvollständig','未完成'],
+rcsav:['İndirildi','Downloaded','ダウンロード済み','다운로드됨','Heruntergeladen','已下载'],
+rcfail:['Kayıt yedeği yazılamadı (depolama dolu olabilir). Kayıt devam ediyor ama yedeklenmiyor.','Couldn’t write the recording backup (storage may be full). Recording continues without backup.','録画バックアップを書き込めませんでした（ストレージが満杯の可能性があります）。録画はバックアップなしで続行します。','녹화 백업을 기록하지 못했습니다(저장 공간이 부족할 수 있음). 녹화는 백업 없이 계속됩니다.','Backup konnte nicht geschrieben werden (Speicher evtl. voll). Die Aufnahme läuft ohne Backup weiter.','无法写入录制备份（存储空间可能已满）。录制将继续，但不再备份。'],
+rcbad:['Kayıt okunamadı.','Couldn’t read the recording.','録画を読み込めませんでした。','녹화를 읽을 수 없습니다.','Aufnahme konnte nicht gelesen werden.','无法读取录像。'],
+avctl:['Kamera kontrolleri','Camera controls','カメラコントロール','카메라 컨트롤','Kamerasteuerung','相机控制'],
+avctls:['Seslendirmede kontrol panelini göster','Show control panel in teleprompter','テレプロンプターにコントロールパネルを表示','텔레프롬프터에 컨트롤 패널 표시','Bedienfeld im Teleprompter anzeigen','在提词器中显示控制面板'],
+avgrid:['Izgara çizgileri (üçler kuralı)','Grid lines (rule of thirds)','グリッド線（三分割）','격자선 (3분할)','Rasterlinien (Drittelregel)','网格线（三分法）'],
+avctld:['Açıkken kameralı seslendirmede 🎛 düğmesi çıkar: kameranın desteklediği zoom, pozlama, odak, beyaz dengesi ve fener kontrolleri. Hangi kontrollerin görüneceği telefona ve tarayıcıya bağlıdır; birçok telefonda yalnızca zoom ve fener bulunur.','When on, a 🎛 button appears in camera teleprompter mode with the zoom, exposure, focus, white balance and torch controls your camera supports. Which controls appear depends on the phone and browser; many phones only offer zoom and torch.','オンにすると、カメラ付きテレプロンプターに🎛ボタンが表示され、カメラが対応するズーム・露出・フォーカス・ホワイトバランス・ライトを操作できます。表示される項目は端末とブラウザによって異なり、ズームとライトのみの端末も多くあります。','켜면 카메라 텔레프롬프터에 🎛 버튼이 나타나 카메라가 지원하는 줌, 노출, 초점, 화이트 밸런스, 플래시를 조절할 수 있습니다. 표시되는 항목은 기기와 브라우저에 따라 다르며, 줌과 플래시만 있는 기기도 많습니다.','Wenn aktiv, erscheint im Kamera-Teleprompter eine 🎛-Taste mit den Reglern, die deine Kamera unterstützt: Zoom, Belichtung, Fokus, Weißabgleich und Taschenlampe. Was angezeigt wird, hängt von Handy und Browser ab; viele Handys bieten nur Zoom und Taschenlampe.','开启后，带摄像头的提词器会出现 🎛 按钮，可调节相机支持的变焦、曝光、对焦、白平衡和手电筒。可用项目取决于手机和浏览器，许多手机只有变焦和手电筒。'],
+cz_zoom:['Zoom','Zoom','ズーム','줌','Zoom','变焦'],
+cz_exp:['Pozlama','Exposure','露出','노출','Belichtung','曝光'],
+cz_wb:['Renk sıcaklığı','Color temperature','色温度','색온도','Farbtemperatur','色温'],
+cz_focus:['Odak mesafesi','Focus distance','フォーカス距離','초점 거리','Fokusabstand','对焦距离'],
+cz_focusm:['Odak','Focus','フォーカス','초점','Fokus','对焦'],
+cz_wbm:['Beyaz dengesi','White balance','ホワイトバランス','화이트 밸런스','Weißabgleich','白平衡'],
+cz_torch:['Fener','Torch','ライト','플래시','Taschenlampe','手电筒'],
+cz_bri:['Parlaklık','Brightness','明るさ','밝기','Helligkeit','亮度'],
+cz_con:['Kontrast','Contrast','コントラスト','대비','Kontrast','对比度'],
+cz_sat:['Doygunluk','Saturation','彩度','채도','Sättigung','饱和度'],
+cz_shp:['Keskinlik','Sharpness','シャープネス','선명도','Schärfe','锐度'],
+cz_iso:['ISO','ISO','ISO','ISO','ISO','ISO'],
+cz_man:['Manuel','Manual','手動','수동','Manuell','手动'],
+cz_none:['Bu kamera ek kontrol sunmuyor.','This camera offers no extra controls.','このカメラには追加のコントロールがありません。','이 카메라는 추가 컨트롤을 제공하지 않습니다.','Diese Kamera bietet keine zusätzlichen Regler.','此相机没有额外的控制项。'],
+cz_reset:['Sıfırla','Reset','リセット','초기화','Zurücksetzen','重置'],
+mirror:['Ayna','Mirror','ミラー','거울','Spiegeln','镜像'],
+serr:['Değişiklikler kaydedilemiyor (depolama dolu ya da kapalı olabilir). Yedek dosyası indirmeni öneririm.','Changes can’t be saved (storage may be full or disabled). Download a backup file to be safe.','変更を保存できません（ストレージが満杯か無効の可能性があります）。念のためバックアップファイルをダウンロードしてください。','변경 사항을 저장할 수 없습니다(저장 공간이 가득 찼거나 꺼져 있을 수 있음). 백업 파일을 다운로드해 두세요.','Änderungen können nicht gespeichert werden (Speicher voll oder deaktiviert). Lade zur Sicherheit eine Backup-Datei herunter.','无法保存更改（存储空间可能已满或被禁用）。建议下载一份备份文件。'],
 vdel:['Sil','Discard','破棄','삭제','Verwerfen','丢弃'],
 vhint:['Video yalnızca bu cihazda kalır. “Cihaza indir” ile kaydet; Galeri ya da Dosyalar uygulamasındaki İndirilenler klasöründe görünür.','The video stays on this device only. Save it with “Download to device”; it appears in Gallery or in the Downloads folder of Files.','この動画は端末内にのみ保存されます。「端末にダウンロード」で保存すると、ギャラリーまたはファイルのダウンロードフォルダに表示されます。','영상은 이 기기에만 남습니다. “기기에 다운로드”로 저장하면 갤러리 또는 파일 앱의 다운로드 폴더에 나타납니다.','Das Video bleibt nur auf diesem Gerät. Speichere es mit „Auf Gerät herunterladen“; es erscheint in der Galerie oder im Ordner „Downloads“.','视频仅保存在此设备上。点击“下载到设备”保存后，可在相册或文件应用的“下载”文件夹中找到。'],
 vdlok:['İndirildi','Downloaded','ダウンロードしました','다운로드됨','Heruntergeladen','已下载'],
@@ -641,7 +706,10 @@ const $=s=>document.querySelector(s);
 const t=k=>T[k][L.findIndex(l=>l[0]===S.lang)];
 const cur=()=>S.games.find(g=>g.id===S.sel);
 let tm;
-function save(){idbSet(S).then(()=>{if(S.ab&&dirH){if(!abPend){abPend=1;abTm=setTimeout(()=>{abPend=0;autoBk(false)},Math.max(15e3,(S.lastBk||0)+(S.abi||10)*6e4-Date.now()))}}else if(S.abd){clearTimeout(abTm);abTm=setTimeout(dlBk,20000)}if(S.gd){clearTimeout(gTm);gTm=setTimeout(()=>gsync(false),15000)}const s=$('#sv');if(s){s.textContent='✓ '+t('saved');s.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>s.classList.remove('show'),1200)}}).catch(()=>alert('Storage error / Depolama hatası'))}
+let svT=0,svWarn=0;
+function save(){clearTimeout(svT);svT=setTimeout(saveNow,400)}
+function saveNow(){clearTimeout(svT);svT=0;S.sts=Date.now();idbSet(S).then(()=>{try{localStorage.removeItem('storydesk')}catch(e){}if(S.ab&&dirH){if(!abPend){abPend=1;abTm=setTimeout(()=>{abPend=0;autoBk(false)},Math.max(15e3,(S.lastBk||0)+(S.abi||10)*6e4-Date.now()))}}else if(S.abd){clearTimeout(abTm);abTm=setTimeout(dlBk,20000)}if(S.gd){clearTimeout(gTm);gTm=setTimeout(()=>gsync(false),15000)}const s=$('#sv');if(s){s.textContent='✓ '+t('saved');s.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>s.classList.remove('show'),1200)}}).catch(()=>{let ok=false;try{localStorage.setItem('storydesk',JSON.stringify(S));ok=true}catch(e){}if(!ok&&Date.now()-svWarn>3e5){svWarn=Date.now();toast(t('serr'),t('exp'),()=>$('#exp').click())}})}
+addEventListener('pagehide',()=>{if(svT)saveNow()});addEventListener('beforeunload',()=>{if(svT)saveNow()});
 
 /* sound */
 let AC;
@@ -709,7 +777,7 @@ function ed(){if(S.view==='i'){edIdea();return}
  $('#lg').onclick=()=>pick(async f=>{g.logo=await pic(f,192,'image/png');save();media();list();sAdd()});
  $('#th').onclick=()=>pick(async f=>{g.thumb=await pic(f,1280,'image/jpeg',.92);save();media();sAdd()});
  $('#ttl').oninput=e=>{g.title=e.target.value;save();list();yp()};
- let dt;$('#txt').oninput=e=>{g.text=e.target.value;counts();clearTimeout(dt);dt=setTimeout(()=>{snap(g);save()},350)};
+ let dt;$('#txt').oninput=e=>{g.text=e.target.value;counts();save();clearTimeout(dt);dt=setTimeout(()=>{snap(g);save()},350)};
  $('#tv').onclick=()=>{g.voice=!g.voice;g.voice?sOn():sOff();save();tgl();list()};
  $('#te').onclick=()=>{g.edit=!g.edit;g.edit?sOn():sOff();save();tgl();list()};
  const pv=()=>{$('#yc').className='yc '+(S.pv||'dark');$('#pm').textContent=S.pv==='light'?'☀':'🌙'};pv();
@@ -771,6 +839,8 @@ function dlBk(){if(Date.now()-(S.lastBk||0)>864e5)$('#exp').click()}
 function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none';const q=$('#abi');q.innerHTML=[5,10,20,30].map(n=>`<option value="${n}">${n} ${t('abm')}</option>`).join('');q.value=String(S.abi||10);q.disabled=!S.ab;$('#abir').style.opacity=S.ab?'':'.45';$('#abdh').style.display=S.abd&&!S.ab?'':'none'}
 /* release notes */
 const CL=[
+{v:'2.6',tr:['Yazarken takılma giderildi: değişiklikler artık her harfte değil, yazmayı bıraktıktan kısa süre sonra (ve sayfa kapanırken) kaydediliyor','Depolama hatasında her tuşta uyarı çıkmıyor; önce yedek depolama deneniyor, olmazsa tek bir uyarı veriliyor','Google Drive: büyük veriler (çok sayıda kapak resmi) için kesintiye dayanıklı yükleme','Drive birleştirmede aynı oyunun tekrar tekrar kopyalanması ve kimliklerin uzaması düzeltildi','Çevrimdışı önbellek: yalnızca başarılı yanıtlar saklanıyor, eksik bir dosya güncellemeyi artık engellemiyor','Seslendirme: Ayna düğmesi (metni yatay çevirir) ve okurken ekranın sönmemesi'],en:['Typing lag fixed: changes are now saved shortly after you stop typing (and when the page closes) instead of on every keystroke','On a storage error you no longer get an alert on every key; a fallback storage is tried first and only one warning is shown','Google Drive: resumable upload for large data (many cover images)','Drive merge no longer copies the same game again and again, and ids no longer keep growing','Offline cache: only successful responses are stored, and one missing file no longer blocks an update','Teleprompter: Mirror button (flips the text horizontally) and the screen stays on while reading']},
+{v:'2.5',tr:['Ayarlar › Ses ve görüntü’ye üç isteğe bağlı bölüm eklendi (hiçbiri açıkça seçmedikçe devreye girmez)','Kayıt yedeği: açarsan kayıt sırasında video parçaları tarayıcı depolamasına (IndexedDB) da yazılır; uygulama çökerse ya da sayfa kapanırsa “Saklanan kayıtlar”dan kurtarılır','Gelişmiş kalite: video bit hızı, kare hızı (24/30/60), ses bit hızı, video biçimi (MP4/WebM) ve 4K çözünürlük seçeneği','Kamera kontrolleri: seslendirmede 🎛 paneli (zoom, pozlama, odak, beyaz dengesi, fener; cihazın desteklediği kadar) ve ızgara çizgileri','Yarım kalmış video dosyaları da artık düzgün süre bilgisiyle açılabiliyor'],en:['Three optional sections were added to Settings › Sound & video (none of them is active unless you choose it)','Recording backup: when on, video pieces are also written to browser storage (IndexedDB) while recording; after a crash or a closed page you can recover them from “Stored recordings”','Advanced quality: video bitrate, frame rate (24/30/60), audio bitrate, video format (MP4/WebM) and a 4K resolution option','Camera controls: a 🎛 panel in the teleprompter (zoom, exposure, focus, white balance, torch, as far as the device supports) and grid lines','Unfinished video files can now be opened with a proper duration too']},
 {v:'2.4',tr:['Kayıt sonrası video artık düzgün süre bilgisiyle kaydediliyor: galeride ve CapCut’ta gerçek süre görünür (önceden 3 sn görünüyordu)','Ses kalitesi: gürültü bastırma/yankı engelleme varsayılan olarak kapalı, stereo 48 kHz ve 192 kbps; Ayarlar’dan “Doğal / Dengeli / Gürültü bastırma” seçilebilir','Görüntü: 1080p (isteğe bağlı 720p), 30 fps, yüksek bit hızı; destekleyen telefonlarda geniş açı otomatik seçilir','Ayarlar’da “Ses” sekmesi “Ses ve görüntü” oldu; kamera ve mikrofon seçimi burada','Bitmiş video penceresinde yalnızca “Cihaza indir” kaldı (“Galeriye kaydet / paylaş” kaldırıldı)'],en:['Recorded videos now have a proper duration: the real length shows in the gallery and CapCut (it used to show 3 s)','Audio quality: noise suppression/echo cancellation off by default, stereo 48 kHz at 192 kbps; choose Natural / Balanced / Noise suppression in Settings','Video: 1080p (720p optional), 30 fps, higher bitrate; wide angle is picked automatically on phones that support it','The “Sound” tab in Settings is now “Sound & video” and holds camera and microphone selection','The finished-video dialog only has “Download to device” now (“Save to gallery / share” removed)']},
 {v:'2.3',tr:['Kameralı seslendirmede gerçek video kaydı: “Kamera ile başlat” kamerayı ve mikrofonu açıp 3-2-1 sonra kaydı ve yazı akışını birlikte başlatır, düğme “Kamera ve yazıyı duraklat” olur','Sağ altta videoyu bitirme düğmesi; bitince önizleme, “Galeriye kaydet / paylaş” (telefonda paylaşım menüsü) ve “Cihaza indir”','Ses olmadan kayıt yapılmaz: mikrofon izni yoksa uyarı verilir, kayıt boyunca ses algılanmazsa video hazır ekranında uyarı çıkar','Sürüm geçmişinde “Bu sürüme dön” düğmesi sol sütunda, sürüm listesinin altında'],en:['Real video recording in camera teleprompter: “Start with camera” opens camera and microphone, counts 3-2-1 and then starts recording and scrolling together; the button becomes “Pause camera and text”','Finish-video button at the bottom right; afterwards a preview, “Save to gallery / share” (phone share menu) and “Download to device”','No recording without sound: a warning appears if the microphone is not allowed, and the ready screen warns if no sound was picked up','In version history the “Restore this version” button now sits in the left column under the version list']},
 {v:'2.2',tr:['Kameralı seslendirme: seslendirme modunda kamera önizlemesi (ön/arka kamera seçimi), “Kamera ile başlat” (3-2-1 geri sayım) ve arka plan karartma ayarı. Görüntü kaydedilmez','Google Drive girişi: süre dolmadan otomatik yenileme, dokunuşta erken yenileme, e-posta ipucuyla sessiz giriş ve pop-up engeli uyarısı'],en:['Camera teleprompter: camera preview in teleprompter mode (front/back camera), “Start with camera” (3-2-1 countdown) and background dimming. Nothing is recorded','Google Drive sign-in: automatic renewal before expiry, early renewal on tap, silent sign-in with an email hint and a pop-up blocked notice']},
@@ -838,14 +908,20 @@ function gpopHint(x){if(x==='popup_failed_to_open'&&!gpopT){gpopT=1;toast(t('gpo
 async function gf(u,o={}){const r=await fetch(u,{...o,headers:{...(o.headers||{}),Authorization:'Bearer '+gtk}});if(!r.ok){const e=new Error('http');e.status=r.status;try{const j=await r.clone().json();e.reason=(j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason)||'';e.msg=(j.error&&j.error.message)||''}catch(x){}if(r.status===401){gtk=null;e.need=1}throw e}return r}
 const gmeta=async()=>((await(await gf(`${DR}?spaces=appDataFolder&q=${encodeURIComponent("name='"+GFN+"' and trashed=false")}&fields=files(id,version)`)).json()).files||[])[0]||null;
 const gpull=async m=>(await gf(`${DR}/${m.id}?alt=media`)).json();
-async function gpush(m,pl){const body=JSON.stringify(pl);if(m)return(await gf(`${UP}/${m.id}?uploadType=media&fields=id,version`,{method:'PATCH',headers:{'Content-Type':'application/json'},body})).json();
+async function gpushR(m,body){const r=await gf(m?`${UP}/${m.id}?uploadType=resumable&fields=id,version`:`${UP}?uploadType=resumable&fields=id,version`,{method:m?'PATCH':'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'application/json'},body:JSON.stringify(m?{}:{name:GFN,parents:['appDataFolder']})});
+ const loc=r.headers.get('Location');if(!loc)throw new Error('nolocation');
+ const u=await fetch(loc,{method:'PUT',headers:{'Content-Type':'application/json'},body});if(!u.ok){const e=new Error('http');e.status=u.status;throw e}return u.json()}
+async function gpush(m,pl){const body=JSON.stringify(pl);
+ if(body.length>4e6){try{return await gpushR(m,body)}catch(e){if(e&&(e.need||e.status===401||e.status===403))throw e}}
+ if(m)return(await gf(`${UP}/${m.id}?uploadType=media&fields=id,version`,{method:'PATCH',headers:{'Content-Type':'application/json'},body})).json();
  const b='sd'+Date.now(),mp=`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({name:GFN,parents:['appDataFolder']})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
  return(await gf(`${UP}?uploadType=multipart&fields=id,version`,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:mp})).json()}
 function gdone(inter,ver,h){S.gver=String(ver);S.ghash=h;S.gts=Date.now();S.gneed=false;idbSet(S);gUI();if(inter)toast('✓ '+t('gok'))}
 const grefresh=()=>{labels();fopts();list();ed()};
 async function gapply(pl,m,inter){pl=clean(pl);S.games=pl.games||[];S.trash=pl.trash||[];S.ideas=pl.ideas||[];S.pf=pl.pf||{};if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;grefresh();gdone(inter,m.version,gH())}
 function gmerge(rm){rm=clean(rm);const loc=new Map(S.games.map(g=>[g.id,g])),un=(a,b)=>{const ids=new Set(a.map(x=>x.id));return a.concat((b||[]).filter(x=>!ids.has(x.id)))};
- (rm.games||[]).forEach(g=>{const l=loc.get(g.id);if(!l)S.games.push(g);else if(JSON.stringify(l)!==JSON.stringify(g))S.games.push({...g,id:g.id+'r'+Date.now().toString(36),title:(g.title||t('untitled'))+' (Drive)'})});
+ const sig=g=>[(g.title||'').replace(/ \(Drive\)$/,''),g.text,g.desc,g.vtitle,g.date,g.series].join('\u0001'),sigs=new Set(S.games.map(sig));
+  (rm.games||[]).forEach(g=>{const l=loc.get(g.id);if(!l){S.games.push(g);sigs.add(sig(g))}else if(JSON.stringify(l)!==JSON.stringify(g)&&!sigs.has(sig(g))){S.games.push({...g,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:(g.title||t('untitled'))+' (Drive)'});sigs.add(sig(g))}});
  S.trash=un(S.trash||[],rm.trash);S.ideas=un(S.ideas||[],rm.ideas);if(!S.pf||!Object.keys(S.pf).length)S.pf=rm.pf||{}}
 async function gsync(inter,force){
  if(!S.gd||gbusy||gconf||!navigator.onLine)return;gbusy=1;
@@ -903,7 +979,7 @@ async function fixMp4(blob){
     for(let i=0;i<n;i++){let d=dd,z=ds,sf=dfl,co=0;if(fl&0x100){d=fd.getUint32(p);p+=4}if(fl&0x200){z=fd.getUint32(p);p+=4}if(fl&0x400){sf=fd.getUint32(p);p+=4;T.hasFl=true}else if(i===0&&ffl!==null){sf=ffl;T.hasFl=true}if(fl&0x800){co=ver?fd.getInt32(p):fd.getUint32(p);p+=4}
      if(i===0&&ffl!==null&&!(fl&0x400))sf=ffl;
      T.smp.push({d,z,co,sy:!(sf&0x10000)});tot+=z}
-    nxt=start+tot;chunks.push({id,s:start,l:tot,n})}}}
+    nxt=start+tot;if(start+tot>blob.size){T.smp.length-=n;continue}chunks.push({id,s:start,l:tot,n})}}}
  if(!chunks.length)return blob;
  const mts=mv.getUint32(mvhd.s+8+(moov[mvhd.s+8]===1?20:12));
  const patchDur=(b,at,v1,val)=>{const u=b.slice(),dv=new DataView(u.buffer);if(v1)dv.setBigUint64(at,BigInt(val));else dv.setUint32(at,val);return u};
@@ -944,11 +1020,33 @@ async function fixWebm(blob,ms){
    return new Blob([head,ens,u.slice(ps,pe),f,blob.slice(pe)],{type:blob.type})}
   q+=l+sl+sz}
  return blob}
+/* kayıt yedeği (IndexedDB) */
+const RK='rec:',rkR=id=>IDBKeyRange.bound(RK+id+':',RK+id+':\uffff');
+const rtx=async fn=>{const d=await DB;if(!d)throw new Error('nodb');return new Promise((ok,no)=>{const x=d.transaction('k','readwrite'),st=x.objectStore('k');try{fn(st)}catch(e){no(e);return}x.oncomplete=()=>ok();x.onerror=x.onabort=()=>no(x.error||new Error('tx'))})};
+const recPut=(id,i,blob,meta)=>rtx(st=>{st.put(blob,RK+id+':c:'+String(i).padStart(6,'0'));st.put(meta,RK+id+':m')});
+const recMeta=(id,meta)=>rtx(st=>{st.put(meta,RK+id+':m')});
+const recDel=id=>rtx(st=>{st.delete(rkR(id))});
+const recKeys=async()=>{const d=await DB;if(!d)return[];return new Promise(r=>{const q=d.transaction('k').objectStore('k').getAllKeys(IDBKeyRange.bound(RK,RK+'\uffff'));q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])})};
+const recAll=async()=>{const r=[];for(const k of(await recKeys()).filter(k=>typeof k==='string'&&k.endsWith(':m'))){const m=await kget(k);if(m&&m.id)r.push(m)}return r.sort((a,b)=>b.t0-a.t0)};
+const recBlob=async(id,mime)=>{const d=await DB;if(!d)return null;const a=await new Promise(r=>{const q=d.transaction('k').objectStore('k').getAll(IDBKeyRange.bound(RK+id+':c:',RK+id+':c:\uffff'));q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])});return a.length?new Blob(a,{type:mime||''}):null};
+async function recStat(){const e=$('#avro');if(!e)return;try{const L=await recAll(),sz=L.reduce((a,r)=>a+(r.size||0),0);e.textContent=L.length?L.length+' · '+(sz/1048576).toFixed(1)+' MB':t('rcnone')}catch(x){e.textContent=t('rcnone')}}
+function videoDlg(host,title,blob,ext,silent,rid){const url=URL.createObjectURL(blob),name=((title||'video').replace(/[\\/:*?"<>|]+/g,'').trim()||'video')+'-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.'+ext;
+ const m=document.createElement('div');m.className='cams';m.dataset.vid='1';if(host===document.body){m.style.position='fixed';m.style.zIndex=130}
+ m.innerHTML=`<div class="camb"><h3>${t('vdone')} · ${(blob.size/1048576).toFixed(1)} MB</h3><div class="camv"><video controls playsinline src="${url}"></video></div>${silent?'<p class="hint" style="color:#ff9f0a">'+t('micsil')+'</p>':''}<p class="hint">${t('vhint')}</p><div class="camact" style="flex-wrap:wrap"><button class="mini" data-d>${t('vdel')}</button>${rid?'<button class="mini" data-c>'+t('close')+'</button>':''}<button class="add" data-dl style="margin:0;padding:9px 18px">⬇ ${t('vdl')}</button></div></div>`;
+ host.appendChild(m);const gone=()=>{URL.revokeObjectURL(url);m.remove()};
+ m.querySelector('[data-dl]').onclick=()=>{const a=document.createElement('a');a.href=url;a.download=name;a.click();m.dataset.saved='1';toast('✓ '+t('vdlok'));if(rid)kget(RK+rid+':m').then(mt=>mt&&recMeta(rid,{...mt,saved:Date.now()})).catch(()=>{})};
+ m.querySelector('[data-d]').onclick=()=>{if(m.dataset.saved||confirm(t('vconf'))){gone();if(rid)recDel(rid).then(recStat).catch(()=>{})}};
+ const c=m.querySelector('[data-c]');if(c)c.onclick=()=>{gone();recStat()};return m}
+async function recOpen(id){try{const mt=await kget(RK+id+':m');if(!mt)throw 0;let b=await recBlob(id,mt.mime);if(!b||b.size<5000)throw 0;const mp=/mp4/.test(mt.mime||'');toast(t('vproc'));try{b=mp?await fixMp4(b):await fixWebm(b,mt.dur||(mt.n||1)*1000)}catch(e){}videoDlg(document.body,mt.title,b,mp?'mp4':'webm',false,id)}catch(e){toast(t('rcbad'))}}
+async function recUI(){const m=sheet(t('rcman'),'<div class="rl"></div>');
+ const draw=async()=>{const L=await recAll(),bx=m.querySelector('.rl');bx.innerHTML=L.length?L.map(r=>`<div class="tw"><div class="nm"><b>${esc(r.title||t('untitled'))}</b><small>${new Date(r.t0).toLocaleString(S.lang)} · ${((r.size||0)/1048576).toFixed(1)} MB${r.saved?' · '+t('rcsav'):r.done?'':' · '+t('rcinc')}</small></div><button class="mini" data-o="${qa(r.id)}">${t('rcrec')}</button><button class="mini" data-x="${qa(r.id)}">✕</button></div>`).join('')+`<button class="mini" id="rca" style="margin-top:12px">${t('rcall')}</button>`:`<p class="hint">${t('rcnone')}</p>`;recStat()};draw();
+ m.addEventListener('click',async e=>{const o=e.target.closest('[data-o]'),x=e.target.closest('[data-x]'),a=e.target.closest('#rca');if(o){m.close();recOpen(o.dataset.o)}else if(x&&confirm(t('rcdelq'))){await recDel(x.dataset.x).catch(()=>{});draw()}else if(a&&confirm(t('rcalld'))){for(const r of await recAll())await recDel(r.id).catch(()=>{});draw()}})}
+async function recBoot(){try{const now=Date.now(),L=await recAll();let n=0;for(const r of L){if((r.saved&&now-r.saved>1728e5)||now-r.t0>6048e5||(r.done&&(r.size||0)<5000))await recDel(r.id);else if(!r.saved)n++}if(n)toast(t('rcfound').replace('{n}',n),t('rcopen'),()=>recUI())}catch(e){}}
 /* teleprompter */
 const avCfg=()=>{const P=S.tp=S.tp||{size:52,speed:40,notes:true};return P.cam=P.cam||{face:'user',dev:'',dim:45,ready:false}};
 const mirOf=st=>{try{const f=st.getVideoTracks()[0].getSettings().facingMode;return f?f==='user':true}catch(e){return true}};
-const camGet=async(f,d,aud)=>{const A=avCfg(),hi=A.res!=='720',gum=c=>navigator.mediaDevices.getUserMedia(c);
- const v={...(d?{deviceId:{ideal:d}}:{facingMode:{ideal:f}}),width:{ideal:hi?1920:1280},height:{ideal:hi?1080:720},frameRate:{ideal:30}};
+const camGet=async(f,d,aud)=>{const A=avCfg(),R=A.res==='720'?[1280,720]:A.res==='2160'?[3840,2160]:[1920,1080],gum=c=>navigator.mediaDevices.getUserMedia(c);
+ const v={...(d?{deviceId:{ideal:d}}:{facingMode:{ideal:f}}),width:{ideal:R[0]},height:{ideal:R[1]},frameRate:{ideal:+A.fps||30}};
  const pr=A.proc==='clean'?{echoCancellation:true,noiseSuppression:true,autoGainControl:true}:A.proc==='raw'?{echoCancellation:false,noiseSuppression:false,autoGainControl:false}:{echoCancellation:false,noiseSuppression:false,autoGainControl:true};
  const au={...pr,channelCount:{ideal:2},sampleRate:{ideal:48000},sampleSize:{ideal:16}};if(A.mic)au.deviceId={ideal:A.mic};
  let st;
@@ -957,26 +1055,40 @@ const camGet=async(f,d,aud)=>{const A=avCfg(),hi=A.res!=='720',gum=c=>navigator.
  try{const tr=st.getVideoTracks()[0],cp=tr.getCapabilities&&tr.getCapabilities();if(A.wide!==false&&cp&&cp.zoom&&cp.zoom.min<.999)await tr.applyConstraints({advanced:[{zoom:cp.zoom.min}]})}catch(e){}
  return st};
 const camStop=x=>x&&x.getTracks().forEach(k=>k.stop());
-const recMime=()=>['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||'';
+const recMime=()=>{const f=avCfg().fmt,M=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4'],W=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'],ok=x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x);return(f==='webm'?[...W,...M]:[...M,...W]).find(ok)||''};
 function tele(g){
  const P=S.tp=S.tp||{size:52,speed:40,notes:true},C=P.cam=P.cam||{face:'user',dev:'',dim:45,ready:false},o=document.createElement('div');o.className='tp';
- o.innerHTML=`<video id="tpv" class="tpv" playsinline muted autoplay></video><div class="tpsc"></div><div class="tpc"><b></b><span class="prb"><i class="dot"></i><b id="ptm">00:00</b><span class="lvl"><i id="plv"></i></span></span><label>${t('size')}<input type="range" id="ps" min="24" max="110"></label><label>${t('speed')}<input type="range" id="pv" min="0" max="160"></label><button class="tg" id="pn">🏷 ${t('notes')}</button><button class="tg" id="pcm">📷 ${t('cam')}</button><button class="mini camonly" id="pcw" title="${t('camsw')}">🔄</button><label class="camonly">${t('camdim')}<input type="range" id="pd" min="0" max="85"></label><button class="add" id="pp" style="margin:0;padding:9px 18px"></button><button class="add" id="pcs" style="margin:0;padding:9px 18px"></button><button class="mini" id="pc">${t('close')} ✕</button></div><div id="tpb"><div></div></div><button class="pstop" id="pstop" title="${t('camstop')}" aria-label="${t('camstop')}"></button>`;
+ o.innerHTML=`<video id="tpv" class="tpv" playsinline muted autoplay></video><div class="tpsc"></div><div class="tgrid"></div><div class="tpc"><b></b><span class="prb"><i class="dot"></i><b id="ptm">00:00</b><span class="lvl"><i id="plv"></i></span></span><label>${t('size')}<input type="range" id="ps" min="24" max="110"></label><label>${t('speed')}<input type="range" id="pv" min="0" max="160"></label><button class="tg" id="pn">🏷 ${t('notes')}</button><button class="tg" id="pmr">🪞 ${t('mirror')}</button><button class="tg" id="pcm">📷 ${t('cam')}</button><button class="mini camonly" id="pcw" title="${t('camsw')}">🔄</button><button class="mini camonly" id="pct" title="${t('avctl')}" style="display:none">🎛</button><label class="camonly">${t('camdim')}<input type="range" id="pd" min="0" max="85"></label><button class="add" id="pp" style="margin:0;padding:9px 18px"></button><button class="add" id="pcs" style="margin:0;padding:9px 18px"></button><button class="mini" id="pc">${t('close')} ✕</button></div><div id="tpb"><div></div></div><button class="pstop" id="pstop" title="${t('camstop')}" aria-label="${t('camstop')}"></button><div class="ccp" id="ccp" style="display:none"></div>`;
  document.body.appendChild(o);
  const q=s=>o.querySelector(s),b=q('#tpb'),d=b.firstChild,v=q('#tpv'),pad=n=>String(n).padStart(2,'0');
  const draw=()=>{d.style.fontSize=P.size+'px';d.innerHTML=g.text.split('\n').map(l=>{if(!l.trim())return'';let h=esc(l);if(P.notes)h=h.replace(/\[[^\]]*\]/g,m=>'<span class="nt n'+ntype(m)+'">'+m+'</span>');else{h=h.replace(/\[[^\]]*\]/g,'').trim();if(!h)return''}return'<p>'+h+'</p>'}).join('')};
- q('b').textContent=g.title||t('untitled');q('#ps').value=P.size;q('#pv').value=P.speed;q('#pn').classList.toggle('on',P.notes);q('#pd').value=C.dim;
- let mirv=true,play=false,by=null,pos=0,last=0,pt=0,raf,stream=null,cdT=0,showPv=true,rec=null,recState='idle',chunks=[],recT0=0,recAcc=0,maxLvl=0,lastS=-1,ac=null,an=null,buf=null,wl=null,mt='';
+ q('b').textContent=g.title||t('untitled');q('#ps').value=P.size;q('#pv').value=P.speed;q('#pn').classList.toggle('on',P.notes);q('#pmr').classList.toggle('on',!!P.mirror);o.classList.toggle('mirtx',!!P.mirror);q('#pd').value=C.dim;
+ let mirv=true,play=false,by=null,pos=0,last=0,pt=0,raf,stream=null,cdT=0,showPv=true,rec=null,rdT=0,rid=null,rmeta=null,rq=Promise.resolve(),rwarn=0,recState='idle',chunks=[],recT0=0,recAcc=0,maxLvl=0,lastS=-1,ac=null,an=null,buf=null,wl=null,mt='';
  const lab=()=>q('#pp').textContent=(play&&by!=='c'?'⏸ '+t('pause'):'▶ '+t('play'));
  const el=()=>recAcc+(recState==='rec'?Date.now()-recT0:0);
  const rui=()=>{o.classList.toggle('recon',recState!=='idle');o.classList.toggle('recpause',recState==='pause');
   q('#pcs').textContent=recState==='rec'?'⏸ '+t('campause'):recState==='pause'?'▶ '+t('camresume'):'🎥 '+t('camst');
   [q('#pp'),q('#pcw')].forEach(x=>x.disabled=recState!=='idle');q('#pcm').disabled=false;lab()};
- const tog=()=>{play=!play;by=play?'n':null;if(play)last=pos=b.scrollTop;lab();play?sOn():sOff()};
- const camUI=()=>{o.classList.toggle('cam',!!stream&&showPv);q('#pcm').classList.toggle('on',!!stream&&showPv);o.style.setProperty('--dim',C.dim/100);v.classList.toggle('mir',mirv)};
+ const tog=()=>{play=!play;by=play?'n':null;if(play)last=pos=b.scrollTop;lab();if(play){wake();sOn()}else{recState==='idle'&&unwake();sOff()}};
+ const camUI=()=>{o.classList.toggle('cam',!!stream&&showPv);q('#pcm').classList.toggle('on',!!stream&&showPv);o.style.setProperty('--dim',C.dim/100);v.classList.toggle('mir',mirv);o.classList.toggle('gridon',!!C.grid);q('#pct').style.display=C.ctl&&stream?'':'none';if(!C.ctl||!stream)q('#ccp').style.display='none'};
+  const trk=()=>stream&&stream.getVideoTracks()[0];
+  const capSet=async(k,val)=>{const tr=trk();if(!tr)return false;const a={[k]:val};if(k==='colorTemperature')a.whiteBalanceMode='manual';else if(k==='focusDistance')a.focusMode='manual';else if(k==='iso')a.exposureMode='manual';try{await tr.applyConstraints({advanced:[a]});return true}catch(e){return false}};
+  const buildCtl=()=>{const p=q('#ccp');p.innerHTML='';const tr=trk();if(!C.ctl||!tr||!tr.getCapabilities)return;let cp={},st={};try{cp=tr.getCapabilities();st=tr.getSettings()}catch(e){}
+   const cv=C.cv=C.cv||{};let n=0;const add=h=>{n++;p.appendChild(h)};
+   const row=(lab,inner,noval)=>{const l=document.createElement('label');l.innerHTML='<span class="r"><b>'+lab+'</b>'+(noval?'':'<i></i>')+'</span>';l.appendChild(inner);return l};
+   [['zoom','cz_zoom'],['exposureCompensation','cz_exp'],['colorTemperature','cz_wb'],['focusDistance','cz_focus'],['brightness','cz_bri'],['contrast','cz_con'],['saturation','cz_sat'],['sharpness','cz_shp'],['iso','cz_iso']].forEach(([k,lb])=>{const c=cp[k];if(!c||typeof c.min!=='number'||!(c.max>c.min))return;
+    const r=document.createElement('input');r.type='range';r.min=c.min;r.max=c.max;r.step=c.step||(c.max-c.min)/100;const cur=cv[k]!==undefined?cv[k]:(typeof st[k]==='number'?st[k]:c.min),dg=k==='zoom'||k==='exposureCompensation'?1:0;r.value=cur;
+    const l=row(esc(t(lb)),r),vi=l.querySelector('i');vi.textContent=(+cur).toFixed(dg);r.oninput=()=>{const x=+r.value;cv[k]=x;vi.textContent=x.toFixed(dg);capSet(k,x)};add(l)});
+   [['focusMode','cz_focusm'],['whiteBalanceMode','cz_wbm']].forEach(([k,lb])=>{const a=cp[k];if(!Array.isArray(a)||!a.includes('manual')||!a.includes('continuous'))return;
+    const s=document.createElement('select');s.innerHTML=['continuous','manual'].map(x=>`<option value="${x}">${esc(t(x==='manual'?'cz_man':'avauto'))}</option>`).join('');s.value=cv[k]==='manual'?'manual':'continuous';s.onchange=()=>{cv[k]=s.value;capSet(k,s.value)};add(row(esc(t(lb)),s,1))});
+   if(cp.torch){const b=document.createElement('button');b.className='mini';b.textContent='🔦 '+t('cz_torch');let on=false;b.onclick=async()=>{const nx=!on;if(await capSet('torch',nx)){on=nx;b.classList.toggle('on',on)}};add(b)}
+   if(!n){const h=document.createElement('p');h.className='hint';h.style.color='#ddd';h.textContent=t('cz_none');p.appendChild(h)}
+   else{const rb=document.createElement('button');rb.className='mini';rb.textContent=t('cz_reset');rb.onclick=async()=>{if(recState!=='idle')return;C.cv={};stopCam();await enableCam(false);q('#ccp').style.display=''};p.appendChild(rb)}
+   (async()=>{for(const k of Object.keys(cv))if(cp[k]!==undefined)await capSet(k,cv[k])})()};
  const attach=st=>{stream=st;mirv=mirOf(st);showPv=true;v.srcObject=st;const pl=v.play&&v.play();if(pl&&pl.catch)pl.catch(()=>{});
-  try{if(st.getAudioTracks().length){ac=new(window.AudioContext||window.webkitAudioContext)();const sc=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=256;buf=new Uint8Array(an.fftSize);sc.connect(an)}}catch(e){}camUI()};
+  try{if(st.getAudioTracks().length){ac=new(window.AudioContext||window.webkitAudioContext)();const sc=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=256;buf=new Uint8Array(an.fftSize);sc.connect(an)}}catch(e){}camUI();buildCtl()};
  const stopCam=()=>{camStop(stream);stream=null;v.srcObject=null;an=null;try{ac&&ac.close()}catch(e){}ac=null;camUI()};
- const wake=async()=>{try{wl=await navigator.wakeLock.request('screen')}catch(e){}},unwake=()=>{try{wl&&wl.release()}catch(e){}wl=null};
+ const wake=async()=>{try{if(wl&&!wl.released)return;wl=await navigator.wakeLock.request('screen')}catch(e){}},unwake=()=>{try{wl&&wl.release()}catch(e){}wl=null};
  const camSetup=()=>new Promise(res=>{
   const m=document.createElement('div');m.className='cams';
   m.innerHTML=`<div class="camb"><h3>${t('camt')}</h3><div class="camv"><video playsinline muted autoplay></video><p class="camm"></p></div><p class="hint">${t('camhint')}</p><p class="hint">${t('camset')}</p><div class="camact"><button class="mini" data-x>${t('camcan')}</button><button class="add" data-ok style="margin:0;padding:9px 22px">${t('camok')}</button></div></div>`;
@@ -994,18 +1106,15 @@ function tele(g){
   let st=null;if(!force&&C.ready){try{st=await camGet(C.face,C.dev,true)}catch(e){st=null}}
   if(!st)st=await camSetup();if(!st)return false;C.ready=true;attach(st);return true};
  const countdown=cb=>{clearTimeout(cdT);const e=document.createElement('div');e.className='tpcd';o.appendChild(e);let n=3;const tick=()=>{if(n<=0){e.remove();cb();return}e.textContent=n;e.style.animation='none';void e.offsetWidth;e.style.animation='';sTick();n--;cdT=setTimeout(tick,1000)};tick()};
- const doneDlg=(blob,ext,silent)=>{const url=URL.createObjectURL(blob),name=((g.title||'video').replace(/[\\/:*?"<>|]+/g,'').trim()||'video')+'-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.'+ext;
-  const m=document.createElement('div');m.className='cams';m.dataset.vid='1';
-  m.innerHTML=`<div class="camb"><h3>${t('vdone')} · ${(blob.size/1048576).toFixed(1)} MB</h3><div class="camv"><video controls playsinline src="${url}"></video></div>${silent?'<p class="hint" style="color:#ff9f0a">'+t('micsil')+'</p>':''}<p class="hint">${t('vhint')}</p><div class="camact" style="flex-wrap:wrap"><button class="mini" data-d>${t('vdel')}</button><button class="add" data-dl style="margin:0;padding:9px 18px">⬇ ${t('vdl')}</button></div></div>`;
-  o.appendChild(m);const file=new File([blob],name,{type:blob.type});
-  const dl=()=>{const a=document.createElement('a');a.href=url;a.download=name;a.click();m.dataset.saved='1';toast('✓ '+t('vdlok'))};
-  m.querySelector('[data-dl]').onclick=dl;
-  m.querySelector('[data-d]').onclick=()=>{if(m.dataset.saved||confirm(t('vconf'))){URL.revokeObjectURL(url);m.remove()}}};
- const finish=async()=>{const type=(rec&&rec.mimeType)||mt||'video/webm';let blob=new Blob(chunks,{type});chunks=[];if(!blob.size){toast(t('camerr'));return}toast(t('vproc'));try{blob=/mp4/.test(type)?await fixMp4(blob):await fixWebm(blob,recAcc)}catch(e){}doneDlg(blob,/mp4/.test(type)?'mp4':'webm',maxLvl<.02)};
+  const doneDlg=(blob,ext,silent,id)=>videoDlg(o,g.title,blob,ext,silent,id);
+  const finish=async()=>{clearInterval(rdT);const type=(rec&&rec.mimeType)||mt||'video/webm',myId=rid,myMeta=rmeta;let blob=new Blob(chunks,{type});chunks=[];if(!blob.size){toast(t('camerr'));return}
+   if(myId){myMeta.done=true;myMeta.dur=recAcc;rq=rq.then(()=>recMeta(myId,{...myMeta})).catch(()=>{})}
+   toast(t('vproc'));try{blob=/mp4/.test(type)?await fixMp4(blob):await fixWebm(blob,recAcc)}catch(e){}doneDlg(blob,/mp4/.test(type)?'mp4':'webm',maxLvl<.02,myId)};
  const startRec=()=>{if(!stream||!stream.getAudioTracks().length||stream._noMic){toast(t('micno'));return false}
   if(!window.MediaRecorder){toast(t('camno'));return false}
-  mt=recMime();try{rec=new MediaRecorder(stream,{...(mt?{mimeType:mt}:{}),videoBitsPerSecond:C.res==='720'?5e6:8e6,audioBitsPerSecond:192e3})}catch(e){toast(t('camerr')+' ['+e.name+']');return false}
-  chunks=[];maxLvl=0;lastS=-1;rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=finish;rec.start(1000);recState='rec';recT0=Date.now();recAcc=0;wake();return true};
+  mt=recMime();const vb=C.vbr?+C.vbr*1e6:(C.res==='720'?5e6:C.res==='2160'?2e7:8e6)*(+C.fps>=60?1.5:1);try{rec=new MediaRecorder(stream,{...(mt?{mimeType:mt}:{}),videoBitsPerSecond:Math.round(vb),audioBitsPerSecond:(+C.abr||192)*1000})}catch(e){toast(t('camerr')+' ['+e.name+']');return false}
+  chunks=[];maxLvl=0;lastS=-1;rid=null;rmeta=null;rwarn=0;if(C.bk){rid=Date.now().toString(36);rmeta={id:rid,t0:Date.now(),mime:rec.mimeType||mt||'video/webm',title:g.title||'',n:0,size:0,dur:0,done:false}}
+  rec.ondataavailable=e=>{if(e.data&&e.data.size){const i=chunks.push(e.data)-1;if(rid){const id=rid,mm=rmeta;mm.n=chunks.length;mm.size+=e.data.size;mm.dur=mm.n*1000;rq=rq.then(()=>recPut(id,i,e.data,{...mm})).catch(()=>{if(!rwarn){rwarn=1;toast(t('rcfail'))}})}}};rec.onstop=finish;rec.start(1000);clearInterval(rdT);if(C.bk)rdT=setInterval(()=>{try{if(rec.state==='recording')rec.requestData()}catch(e){}},2000);recState='rec';recT0=Date.now();recAcc=0;wake();return true};
  const pauseSess=()=>{if(recState!=='rec')return;try{rec.pause()}catch(e){}recAcc+=Date.now()-recT0;recState='pause';play=false;by=null;rui();sOff()};
  const resumeSess=()=>{if(recState!=='pause')return;try{rec.resume()}catch(e){}recT0=Date.now();recState='rec';play=true;by='c';pos=last=b.scrollTop;rui();sOn()};
  const stopRec=()=>{if(recState==='idle')return;if(recState==='rec')recAcc+=Date.now()-recT0;recState='idle';play=false;by=null;unwake();try{rec.stop()}catch(e){finish()}rui();sOn()};
@@ -1016,7 +1125,7 @@ function tele(g){
   b.scrollTop=0;pos=last=0;play=false;by=null;lab();
   countdown(()=>{if(startRec()){play=true;by='c';pos=last=b.scrollTop;rui()}})};
  const frame=ts=>{const dt=pt?(ts-pt)/1000:0;pt=ts;
-  if(play){if(Math.abs(b.scrollTop-last)>2)pos=b.scrollTop;pos+=P.speed*dt;b.scrollTop=pos;last=b.scrollTop;if(b.scrollTop+b.clientHeight>=b.scrollHeight-2){play=false;by=null;lab()}}
+  if(play){if(Math.abs(b.scrollTop-last)>2)pos=b.scrollTop;pos+=P.speed*dt;b.scrollTop=pos;last=b.scrollTop;if(b.scrollTop+b.clientHeight>=b.scrollHeight-2){play=false;by=null;lab();recState==='idle'&&unwake()}}
   if(an&&stream){an.getByteTimeDomainData(buf);let m=0;for(let i=0;i<buf.length;i++){const x=Math.abs(buf[i]-128)/128;if(x>m)m=x}if(recState==='rec'&&m>maxLvl)maxLvl=m;q('#plv').style.width=Math.min(100,m*220)+'%'}
   if(recState!=='idle'){const sc=Math.floor(el()/1000);if(sc!==lastS){lastS=sc;q('#ptm').textContent=pad(sc/60|0)+':'+pad(sc%60)}}
   raf=requestAnimationFrame(frame)};
@@ -1024,15 +1133,16 @@ function tele(g){
   if(e.code==='Space'){e.preventDefault();if(recState!=='idle')sessBtn();else tog()}
   else if(e.key==='Escape'){if(recState!=='idle')stopRec();else close()}
   else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();P.speed=Math.min(160,Math.max(0,P.speed+(e.key==='ArrowUp'?10:-10)));q('#pv').value=P.speed}};
- const vis=()=>{if(document.hidden){if(recState==='rec')pauseSess();else if(stream&&recState==='idle')stopCam()}else if(recState!=='idle')wake()};
+ const vis=()=>{if(document.hidden){if(recState==='rec')pauseSess();else if(stream&&recState==='idle')stopCam()}else if(recState!=='idle'||play)wake()};
  const close=()=>{if(recState!=='idle'){stopRec();return}if(q('.cams[data-vid]')&&!q('.cams[data-vid]').dataset.saved&&!confirm(t('vlose')))return;
   clearTimeout(cdT);cancelAnimationFrame(raf);document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis);unwake();o.querySelectorAll('.cams video').forEach(x=>{camStop(x.srcObject);if(x.src&&x.src.startsWith('blob:'))URL.revokeObjectURL(x.src)});stopCam();o.remove();save()};
  q('#ps').oninput=e=>{P.size=+e.target.value;draw()};q('#pv').oninput=e=>{P.speed=+e.target.value};
  q('#pd').oninput=e=>{C.dim=+e.target.value;o.style.setProperty('--dim',C.dim/100)};
- q('#pn').onclick=e=>{P.notes=!P.notes;e.currentTarget.classList.toggle('on',P.notes);draw();sTick()};
+ q('#pmr').onclick=e=>{P.mirror=!P.mirror;e.currentTarget.classList.toggle('on',P.mirror);o.classList.toggle('mirtx',P.mirror);sTick()};
+  q('#pn').onclick=e=>{P.notes=!P.notes;e.currentTarget.classList.toggle('on',P.notes);draw();sTick()};
  q('#pcm').onclick=async()=>{sTick();if(stream&&recState!=='idle'){showPv=!showPv;camUI()}else if(stream)stopCam();else await enableCam(false)};
  q('#pcw').onclick=async()=>{sTick();stopCam();C.face=C.face==='user'&&!C.dev?'environment':'user';C.dev='';await enableCam(false)};
- q('#pcs').onclick=sessBtn;q('#pstop').onclick=stopRec;
+ q('#pcs').onclick=sessBtn;q('#pstop').onclick=stopRec;q('#pct').onclick=()=>{sTick();const p=q('#ccp');p.style.display=p.style.display==='none'?'':'none'};
  q('#pp').onclick=e=>{tog();e.currentTarget.blur()};q('#pc').onclick=close;
  document.addEventListener('keydown',key);document.addEventListener('visibilitychange',vis);draw();rui();camUI();raf=requestAnimationFrame(frame);
 }
@@ -1049,16 +1159,25 @@ function avUI(){const A=avCfg(),o=(v,l,s)=>`<option value="${qa(v)}"${s?' select
  $('#avc').innerHTML=c;
  let m=o('',t('avdef'),!A.mic)+mics.map((d,i)=>o(d.deviceId,d.label||'Microphone '+(i+1),A.mic===d.deviceId)).join('');
  if(A.mic&&!mics.some(d=>d.deviceId===A.mic))m+=o(A.mic,'Microphone',true);
- $('#avm').innerHTML=m;$('#avr').value=A.res==='720'?'720':'1080';
+ $('#avm').innerHTML=m;$('#avr').value=A.res==='720'?'720':A.res==='2160'?'2160':'1080';
  $('#avp').innerHTML=[['auto','avp_auto'],['raw','avp_raw'],['clean','avp_clean']].map(([k,l])=>o(k,t(l),(A.proc||'auto')===k)).join('');
- $('#avw').classList.toggle('on',A.wide!==false);$('#avw').setAttribute('aria-checked',A.wide!==false)}
+ $('#avw').classList.toggle('on',A.wide!==false);$('#avw').setAttribute('aria-checked',A.wide!==false);
+ const sel=(id,arr,cur)=>{$(id).innerHTML=arr.map(([v,l])=>o(v,l,String(cur)===v)).join('')},tg=(id,on)=>{$(id).classList.toggle('on',!!on);$(id).setAttribute('aria-checked',!!on)};
+ sel('#avb',[['',t('avauto')],['4','4 Mbps'],['8','8 Mbps'],['12','12 Mbps'],['20','20 Mbps']],A.vbr||'');
+ sel('#avf',[['24','24 fps'],['30','30 fps'],['60','60 fps']],A.fps||30);
+ sel('#avab',[['128','128 kbps'],['192','192 kbps'],['256','256 kbps']],A.abr||192);
+ sel('#avfm',[['',t('avauto')],['mp4','MP4'],['webm','WebM']],A.fmt||'');
+ tg('#avk',A.bk);tg('#avt',A.ctl);tg('#avg',A.grid);recStat()}
 function avInit(){const A=()=>avCfg();
  $('#avc').onchange=e=>{const v=e.target.value,a=A();if(v.startsWith('d:'))a.dev=v.slice(2);else{a.dev='';a.face=v.slice(2)}save()};
  $('#avm').onchange=e=>{A().mic=e.target.value;save()};
  $('#avr').onchange=e=>{A().res=e.target.value;save()};
  $('#avp').onchange=e=>{A().proc=e.target.value;save()};
  $('#avw').onclick=()=>{const a=A();a.wide=a.wide===false;save();avUI()};
- $('#avl').onclick=async()=>{await avList(true);avUI()}}
+ $('#avl').onclick=async()=>{await avList(true);avUI()};
+ $('#avb').onchange=e=>{A().vbr=e.target.value;save()};$('#avf').onchange=e=>{A().fps=+e.target.value;save()};$('#avab').onchange=e=>{A().abr=+e.target.value;save()};$('#avfm').onchange=e=>{A().fmt=e.target.value;save()};
+ $('#avk').onclick=()=>{const a=A();a.bk=!a.bk;save();avUI();sTick()};$('#avt').onclick=()=>{const a=A();a.ctl=!a.ctl;save();avUI();sTick()};$('#avg').onclick=()=>{const a=A();a.grid=!a.grid;save();avUI();sTick()};
+ $('#avro').onclick=()=>{sSel();recUI()}}
 const TABS=[['pf','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>','t_pf'],['pz','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','t_pz'],['sn','<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>','t_sn'],['lg','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','lang'],['bk','<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/>','t_bk']];let tab='pf';
 const ACC=[['blue','#2f6bff'],['indigo','#b05cf5'],['coral','#ff6a4d'],['green','#25c05a'],['rose','#f43f6e'],['amber','#f59e0b']];
 const prof=()=>{$('#pnn').textContent=S.pf?.name||t('myprof');avs()};
@@ -1117,7 +1236,7 @@ $('#abk').onclick=async()=>{
  save();abst();sOn();if(S.ab)autoBk(true)};
 $('#abf').onclick=async()=>{if(await pickDir()){abst();autoBk(true)}};
 $('#abn').onclick=async()=>{if(!dirH&&window.showDirectoryPicker&&!await pickDir())return;if(dirH){if(await autoBk(true,true))toast('✓ '+t('saved'));else toast('⚠ '+(perr||'permission'))}else $('#exp').click()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){const c=cur();c&&snap(c,true);save()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){const c=cur();c&&snap(c,true);saveNow()}});
 $('#flt').onchange=e=>{S.flt=e.target.value;save();list(1);sSel()};
 $('#srt').onclick=()=>{S.srt=!S.srt;save();$('#srt').classList.toggle('on',S.srt);list(1);sSel()};
 avInit();$('#snd').onclick=()=>{S.snd=!S.snd;save();$('#snd').classList.toggle('on',S.snd);$('#snd').setAttribute('aria-checked',S.snd);sOn()};
@@ -1126,9 +1245,9 @@ $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObje
 $('#imp').onclick=()=>$('#impf').click();
 $('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=JSON.parse(r.result);if(!raw||!Array.isArray(raw.games))throw 0;const d=clean(raw);if(raw.games.length&&!d.games.length)throw 0;['games','ideas','trash','pf','lang','mode','acc','glass','fs','vol','abi','snd','intro'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;save();labels();fopts();list();ed()}catch(x){alert('Invalid file')}};r.readAsText(f)};
 
-(async()=>{try{const d=await idbGet();if(d)Object.assign(S,d);else{const o=localStorage.getItem('storydesk');if(o){Object.assign(S,JSON.parse(o));save()}}}catch(e){}try{navigator.storage.persist()}catch(e){}S.t0=S.t0||Date.now();S.trash=(S.trash||[]).filter(x=>Date.now()-x.del<2592e6);try{dirH=await kget('dir')}catch(e){}if(S.theme&&!S.mode){const m={midnight:['dark','indigo'],light:['light','blue'],aurora:['dark','green'],sunset:['dark','coral'],sakura:['light','rose']}[S.theme];if(m){S.mode=m[0];S.acc=m[1]}delete S.theme}labels();list(1);ed();if(S.intro===false)sp.remove();if(S.ab&&dirH&&!await abPerm(false))toast(t('abg'),t('abg'),()=>autoBk(true));else if(S.games.length&&Date.now()-(S.lastBk||S.t0)>6048e5)toast(t('abr'),t('exp'),()=>$('#exp').click())})();
+(async()=>{try{let d=await idbGet(),o=null;try{o=JSON.parse(localStorage.getItem('storydesk')||'null')}catch(e){}if(o&&typeof o==='object'&&Array.isArray(o.games)&&(!d||(o.sts||0)>(d.sts||0)))d=o,d.__ls=1;if(d){const ls=d.__ls;delete d.__ls;Object.assign(S,d);if(ls)save()}}catch(e){}try{navigator.storage.persist()}catch(e){}S.t0=S.t0||Date.now();S.trash=(S.trash||[]).filter(x=>Date.now()-x.del<2592e6);try{dirH=await kget('dir')}catch(e){}if(S.theme&&!S.mode){const m={midnight:['dark','indigo'],light:['light','blue'],aurora:['dark','green'],sunset:['dark','coral'],sakura:['light','rose']}[S.theme];if(m){S.mode=m[0];S.acc=m[1]}delete S.theme}labels();list(1);ed();if(S.intro===false)sp.remove();if(S.ab&&dirH&&!await abPerm(false))toast(t('abg'),t('abg'),()=>autoBk(true));else if(S.games.length&&Date.now()-(S.lastBk||S.t0)>6048e5)toast(t('abr'),t('exp'),()=>$('#exp').click())})();
 $('#ver').textContent='Edition '+VER;$('#spi').src=$('#pfi').src=document.querySelector('.brand img').src;const sp=$('#sp');const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),900)};
-setTimeout(hide,2600);sp.onclick=hide;
+setTimeout(hide,2600);sp.onclick=hide;setTimeout(recBoot,4500);
 
 /* PWA: kurulum + güncelleme (yalnızca http/https üzerinde) */
 if(location.protocol.startsWith('http')){
