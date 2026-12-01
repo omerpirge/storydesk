@@ -367,6 +367,17 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .tpc #pp,.tpc #pcs{grid-column:span 2;width:100%;padding:13px 6px!important;font-size:14px;line-height:1.2}
 .tp.recon #pp{display:none}.tp.recon #pcs{grid-column:1/-1}
 }
+.gxc{border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0;background:var(--card)}
+.gxh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}.gxh>b{min-width:0;overflow-wrap:anywhere}
+.gxch{display:flex;gap:6px;flex-wrap:wrap}.gxch .tg{padding:6px 11px;font-size:12px}
+.gxm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px;font-size:12px;color:var(--mut)}
+.gxm>div{border:1px solid var(--bd);border-radius:10px;padding:8px}.gxm b{display:block;color:var(--txt);margin-bottom:2px}.gxm .gxnw{color:var(--acc);font-weight:700}
+.gxc details{margin-top:8px}.gxc summary{cursor:pointer;font-size:12px;color:var(--acc)}
+.gxr{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 12px;font-size:12px;margin:8px 0;align-items:baseline}.gxr span{overflow-wrap:anywhere;color:var(--mut)}
+.gxd{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;border-radius:10px;background:#0003;padding:8px;margin-top:6px}
+.gxd .a{background:#34c75933}.gxd .d{background:#ff3b3033}.gxd .s{opacity:.55;text-align:center;font-style:italic}
+.gxbk{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.gxbk .tg{font-size:12px}
+@media(max-width:520px){.gxm{grid-template-columns:1fr}.gxr{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -436,7 +447,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='2.7';
+const VER='2.8';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -632,6 +643,32 @@ cz_man:['Manuel','Manual','手動','수동','Manuell','手动'],
 cz_none:['Bu kamera ek kontrol sunmuyor.','This camera offers no extra controls.','このカメラには追加のコントロールがありません。','이 카메라는 추가 컨트롤을 제공하지 않습니다.','Diese Kamera bietet keine zusätzlichen Regler.','此相机没有额外的控制项。'],
 cz_reset:['Sıfırla','Reset','リセット','초기화','Zurücksetzen','重置'],
 serr:['Değişiklikler kaydedilemiyor (depolama dolu ya da kapalı olabilir). Yedek dosyası indirmeni öneririm.','Changes can’t be saved (storage may be full or disabled). Download a backup file to be safe.','変更を保存できません（ストレージが満杯か無効の可能性があります）。念のためバックアップファイルをダウンロードしてください。','변경 사항을 저장할 수 없습니다(저장 공간이 가득 찼거나 꺼져 있을 수 있음). 백업 파일을 다운로드해 두세요.','Änderungen können nicht gespeichert werden (Speicher voll oder deaktiviert). Lade zur Sicherheit eine Backup-Datei herunter.','无法保存更改（存储空间可能已满或被禁用）。建议下载一份备份文件。'],
+gxs:['{c} oyunda çakışma var. Drive’dan eklenecek yeni oyun: {n}.','{c} game(s) have conflicts. New games to add from Drive: {n}.','{c}件のゲームで競合があります。Driveから追加される新しいゲーム: {n}件。','{c}개 게임에 충돌이 있습니다. Drive에서 추가할 새 게임: {n}개.','Bei {c} Spiel(en) gibt es Konflikte. Neue Spiele aus Drive: {n}.','{c} 个游戏有冲突。将从 Drive 添加的新游戏：{n} 个。'],
+gxl:['Bu cihaz','This device','この端末','이 기기','Dieses Gerät','此设备'],
+gxb:['İkisi de','Keep both','両方残す','둘 다 유지','Beide behalten','都保留'],
+gxn:['daha yeni','newer','新しい','더 최신','neuer','较新'],
+gxa:['Hepsinde en yeniyi al','Use the newest for all','すべて新しい方','모두 최신 것으로','Überall die neueste','全部选较新的'],
+gxal:['Hepsinde bu cihaz','This device for all','すべてこの端末','모두 이 기기','Überall dieses Gerät','全部用此设备'],
+gxar:['Hepsinde Drive','Drive for all','すべてDrive','모두 Drive','Überall Drive','全部用 Drive'],
+gxap:['Uygula ve eşitle','Apply and sync','適用して同期','적용 후 동기화','Anwenden und synchronisieren','应用并同步'],
+gxd:['Yeşil: yalnızca Drive’da · Kırmızı: yalnızca bu cihazda','Green: only on Drive · Red: only on this device','緑: Driveのみ · 赤: この端末のみ','초록: Drive에만 있음 · 빨강: 이 기기에만 있음','Grün: nur in Drive · Rot: nur auf diesem Gerät','绿色：仅在 Drive · 红色：仅在此设备'],
+gxsame:['… {n} satır aynı …','… {n} identical lines …','… 同じ行 {n} 行 …','… 동일한 {n}줄 …','… {n} identische Zeilen …','… {n} 行相同 …'],
+gxw:['{n} kelime','{n} words','{n}語','{n}단어','{n} Wörter','{n} 词'],
+gxed:['Son sürüm kaydı','Last saved version','最後の保存','마지막 저장','Zuletzt gespeichert','最后保存'],
+gxnone:['bilinmiyor','unknown','不明','알 수 없음','unbekannt','未知'],
+gxdet:['Farkları göster','Show differences','違いを表示','차이 보기','Unterschiede anzeigen','显示差异'],
+gxtxt:['Metin','Text','本文','본문','Text','文本'],
+gxf_title:['Başlık','Title','タイトル','제목','Titel','标题'],
+gxf_vtitle:['Video başlığı','Video title','動画タイトル','영상 제목','Videotitel','视频标题'],
+gxf_series:['Seri','Series','シリーズ','시리즈','Serie','系列'],
+gxf_date:['Tarih','Date','日付','날짜','Datum','日期'],
+gxf_desc:['Açıklama','Description','説明','설명','Beschreibung','说明'],
+gxf_tags:['Etiketler','Tags','タグ','태그','Tags','标签'],
+gxf_flags:['Durum işaretleri','Status flags','ステータス','상태 표시','Statusmarkierungen','状态标记'],
+gxf_img:['Görseller','Images','画像','이미지','Bilder','图片'],
+gxf_other:['Diğer alanlar','Other fields','その他の項目','기타 항목','Weitere Felder','其他字段'],
+gxdone:['Çakışmalar çözüldü, seçmediğin sürümler geçmişe eklendi.','Conflicts resolved; the versions you didn’t choose were added to history.','競合を解決しました。選ばなかった版は履歴に追加されました。','충돌을 해결했습니다. 선택하지 않은 버전은 기록에 추가되었습니다.','Konflikte gelöst; nicht gewählte Versionen wurden dem Verlauf hinzugefügt.','冲突已解决；未选择的版本已加入历史记录。'],
+gxt:['Çakışmaları çöz','Resolve conflicts','競合を解決','충돌 해결','Konflikte lösen','解决冲突'],
 vdel:['Sil','Discard','破棄','삭제','Verwerfen','丢弃'],
 vhint:['Video yalnızca bu cihazda kalır. “Cihaza indir” ile kaydet; Galeri ya da Dosyalar uygulamasındaki İndirilenler klasöründe görünür.','The video stays on this device only. Save it with “Download to device”; it appears in Gallery or in the Downloads folder of Files.','この動画は端末内にのみ保存されます。「端末にダウンロード」で保存すると、ギャラリーまたはファイルのダウンロードフォルダに表示されます。','영상은 이 기기에만 남습니다. “기기에 다운로드”로 저장하면 갤러리 또는 파일 앱의 다운로드 폴더에 나타납니다.','Das Video bleibt nur auf diesem Gerät. Speichere es mit „Auf Gerät herunterladen“; es erscheint in der Galerie oder im Ordner „Downloads“.','视频仅保存在此设备上。点击“下载到设备”保存后，可在相册或文件应用的“下载”文件夹中找到。'],
 vdlok:['İndirildi','Downloaded','ダウンロードしました','다운로드됨','Heruntergeladen','已下载'],
@@ -646,8 +683,8 @@ gcr:['Drive’daki veriyi kullan','Use the data in Drive','ドライブのデー
 gcrd:['Bu cihazdaki veriler silinir, Drive’dakilerle değiştirilir','This device’s data is replaced with what is in Drive','この端末のデータはドライブのデータに置き換えられます','이 기기의 데이터는 드라이브의 데이터로 대체됩니다','Die Daten dieses Geräts werden durch die aus Drive ersetzt','本设备的数据将被云端硬盘中的数据替换'],
 gcl:['Bu cihazdaki veriyi kullan','Use this device’s data','この端末のデータを使う','이 기기의 데이터 사용','Daten dieses Geräts verwenden','使用本设备的数据'],
 gcld:['Drive’daki veriler silinir, bu cihazdakilerle değiştirilir','The data in Drive is replaced with this device’s data','ドライブのデータはこの端末のデータに置き換えられます','드라이브의 데이터는 이 기기의 데이터로 대체됩니다','Die Daten in Drive werden durch die dieses Geräts ersetzt','云端硬盘中的数据将被本设备的数据替换'],
-gcm:['İkisini birleştir (önerilen)','Merge both (recommended)','両方を統合（おすすめ）','둘 다 합치기(권장)','Beides zusammenführen (empfohlen)','合并两者（推荐）'],
-gcmd:['Hiçbir şey kaybolmaz, farklı kopyalar “(Drive)” ile eklenir','Nothing is lost; differing copies are added with “(Drive)”','何も失われません。異なるコピーは「(Drive)」付きで追加されます','잃는 것은 없으며, 다른 사본은 “(Drive)”로 추가됩니다','Nichts geht verloren, abweichende Kopien erhalten “(Drive)”','不会丢失任何内容，不同的副本会加上“(Drive)”'],
+gcm:['Karşılaştır ve seç (önerilen)','Compare and choose (recommended)','比較して選ぶ（おすすめ）','비교하고 선택 (권장)','Vergleichen und wählen (empfohlen)','比较并选择（推荐）'],
+gcmd:['Çakışan oyunları tek tek karşılaştır, hangisini tutacağına sen karar ver. Yeni oyunlar otomatik birleşir, seçmediğin sürüm geçmişe eklenir.','Compare each conflicting game and decide which to keep. New games merge automatically and the version you don’t pick is added to history.','競合したゲームを1つずつ比較して残す方を選びます。新しいゲームは自動で統合され、選ばなかった版は履歴に追加されます。','충돌한 게임을 하나씩 비교해 남길 쪽을 선택합니다. 새 게임은 자동으로 합쳐지고 선택하지 않은 버전은 기록에 추가됩니다.','Vergleiche jedes betroffene Spiel und entscheide, welche Version bleibt. Neue Spiele werden automatisch zusammengeführt, die nicht gewählte Version landet im Verlauf.','逐个比较有冲突的游戏，由你决定保留哪一个。新游戏会自动合并，未选择的版本会加入历史记录。'],
 gdq:['Google Drive bağlantısı kesilsin mi? Verilerin bu cihazda kalır.','Disconnect Google Drive? Your data stays on this device.','Googleドライブの接続を解除しますか?データはこの端末に残ります。','Google 드라이브 연결을 해제할까요? 데이터는 이 기기에 남습니다.','Google Drive trennen? Deine Daten bleiben auf diesem Gerät.','断开 Google 云端硬盘?数据会保留在此设备上。'],
 gdis:['Bağlantı kesildi','Disconnected','接続を解除しました','연결이 해제되었습니다','Getrennt','已断开'],
 stat:['Durum','Status','ステータス','상태','Status','状态'],
@@ -852,6 +889,7 @@ function dlBk(){if(Date.now()-(S.lastBk||0)>864e5)$('#exp').click()}
 function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none';const q=$('#abi');q.innerHTML=[5,10,20,30].map(n=>`<option value="${n}">${n} ${t('abm')}</option>`).join('');q.value=String(S.abi||10);q.disabled=!S.ab;$('#abir').style.opacity=S.ab?'':'.45';$('#abdh').style.display=S.abd&&!S.ab?'':'none'}
 /* release notes */
 const CL=[
+{v:'2.8',tr:['Google Drive çakışma çözümü: eşitlemede çakışan oyunlar artık tek tek “Bu cihaz / Drive / İkisi de” seçeneğiyle karşılaştırılıyor; son sürüm kaydı, kelime sayısı ve satır satır metin farkı gösteriliyor','Seçmediğin sürüm kaybolmaz, oyunun sürüm geçmişine eklenir; iki cihazın geçmişi birleşir','Yeni oyunlar otomatik eklenir; yalnızca geçmişi farklı olan oyunlar için çakışma sorulmaz','Eski “(Drive)” kopyası yalnızca “İkisi de” seçilirse oluşur'],en:['Google Drive conflict resolution: conflicting games are now compared one by one with “This device / Drive / Keep both”, showing the last saved version, word count and a line-by-line text diff','The version you don’t choose isn’t lost; it is added to the game’s version history, and both devices’ histories are combined','New games are added automatically; games that differ only in history don’t raise a conflict','A “(Drive)” copy is only created if you choose “Keep both”']},
 {v:'2.7',tr:['Kayıt sırasında düşen kare hızı (fps) giderildi: önce telefonun donanım kodlayıcısının desteklediği daha hafif H.264 biçimi seçiliyor (WebM’de VP9 yerine VP8)','Otomatik video bit hızı ölçülü hâle getirildi (720p 4, 1080p 6, 4K 16 Mbps)','Kayıt sırasında ekranı yoran bulanıklık ve gölge efektleri hafifletildi, ses seviyesi göstergesi daha az güncelleniyor'],en:['Fixed the frame-rate drop while recording: the lighter H.264 format that phone hardware encoders support is now chosen first (VP8 instead of VP9 for WebM)','Automatic video bitrate is now more moderate (720p 4, 1080p 6, 4K 16 Mbps)','Blur and shadow effects that strain the screen while recording were reduced, and the audio level meter updates less often']},
 {v:'2.6',tr:['Yazarken takılma giderildi: değişiklikler artık her harfte değil, yazmayı bıraktıktan kısa süre sonra (ve sayfa kapanırken) kaydediliyor','Depolama hatasında her tuşta uyarı çıkmıyor; önce yedek depolama deneniyor, olmazsa tek bir uyarı veriliyor','Google Drive: büyük veriler (çok sayıda kapak resmi) için kesintiye dayanıklı yükleme','Drive birleştirmede aynı oyunun tekrar tekrar kopyalanması ve kimliklerin uzaması düzeltildi','Çevrimdışı önbellek: yalnızca başarılı yanıtlar saklanıyor, eksik bir dosya güncellemeyi artık engellemiyor','Seslendirme: okurken ekranın sönmemesi ve telefonda daha sade kontrol çubuğu'],en:['Typing lag fixed: changes are now saved shortly after you stop typing (and when the page closes) instead of on every keystroke','On a storage error you no longer get an alert on every key; a fallback storage is tried first and only one warning is shown','Google Drive: resumable upload for large data (many cover images)','Drive merge no longer copies the same game again and again, and ids no longer keep growing','Offline cache: only successful responses are stored, and one missing file no longer blocks an update','Teleprompter: the screen stays on while reading, and a simpler control bar on phones']},
 {v:'2.5',tr:['Ayarlar › Ses ve görüntü’ye üç isteğe bağlı bölüm eklendi (hiçbiri açıkça seçmedikçe devreye girmez)','Kayıt yedeği: açarsan kayıt sırasında video parçaları tarayıcı depolamasına (IndexedDB) da yazılır; uygulama çökerse ya da sayfa kapanırsa “Saklanan kayıtlar”dan kurtarılır','Gelişmiş kalite: video bit hızı, kare hızı (24/30/60), ses bit hızı, video biçimi (MP4/WebM) ve 4K çözünürlük seçeneği','Kamera kontrolleri: seslendirmede 🎛 paneli (zoom, pozlama, odak, beyaz dengesi, fener; cihazın desteklediği kadar) ve ızgara çizgileri','Yarım kalmış video dosyaları da artık düzgün süre bilgisiyle açılabiliyor'],en:['Three optional sections were added to Settings › Sound & video (none of them is active unless you choose it)','Recording backup: when on, video pieces are also written to browser storage (IndexedDB) while recording; after a crash or a closed page you can recover them from “Stored recordings”','Advanced quality: video bitrate, frame rate (24/30/60), audio bitrate, video format (MP4/WebM) and a 4K resolution option','Camera controls: a 🎛 panel in the teleprompter (zoom, exposure, focus, white balance, torch, as far as the device supports) and grid lines','Unfinished video files can now be opened with a proper duration too']},
@@ -909,7 +947,7 @@ function bkst(){const e=$('#bks');if(!e)return;if(S.gd){e.textContent='☁ Drive
 setInterval(bkst,6e4);
 /* Google Drive eşitleme (yalnızca web sürümü) */
 const CID='266502112470-pnv2o2ogdb1ingldkoho8qkop286to2e.apps.googleusercontent.com',GSC='https://www.googleapis.com/auth/drive.appdata',DR='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files',GFN='storydesk-data.json';
-let gtk=null,gexp=0,gtc=null,gecb=null,gbusy=0,gTm,gconf=0,gerrT=0;
+let gtk=null,gexp=0,gtc=null,gecb=null,gbusy=0,gTm,gconf=0,gcx=0,gerrT=0;
 const hsh=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const gH=()=>hsh(JSON.stringify({g:S.games,t:S.trash||[],i:S.ideas||[],p:S.pf||{}}));
 const gp=()=>({v:1,t:Date.now(),games:S.games,trash:S.trash||[],ideas:S.ideas||[],pf:S.pf||{}});
@@ -933,12 +971,58 @@ async function gpush(m,pl){const body=JSON.stringify(pl);
 function gdone(inter,ver,h){S.gver=String(ver);S.ghash=h;S.gts=Date.now();S.gneed=false;idbSet(S);gUI();if(inter)toast('✓ '+t('gok'))}
 const grefresh=()=>{labels();fopts();list();ed()};
 async function gapply(pl,m,inter){pl=clean(pl);S.games=pl.games||[];S.trash=pl.trash||[];S.ideas=pl.ideas||[];S.pf=pl.pf||{};if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;grefresh();gdone(inter,m.version,gH())}
-function gmerge(rm){rm=clean(rm);const loc=new Map(S.games.map(g=>[g.id,g])),un=(a,b)=>{const ids=new Set(a.map(x=>x.id));return a.concat((b||[]).filter(x=>!ids.has(x.id)))};
- const sig=g=>[(g.title||'').replace(/ \(Drive\)$/,''),g.text,g.desc,g.vtitle,g.date,g.series].join('\u0001'),sigs=new Set(S.games.map(sig));
-  (rm.games||[]).forEach(g=>{const l=loc.get(g.id);if(!l){S.games.push(g);sigs.add(sig(g))}else if(JSON.stringify(l)!==JSON.stringify(g)&&!sigs.has(sig(g))){S.games.push({...g,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:(g.title||t('untitled'))+' (Drive)'});sigs.add(sig(g))}});
- S.trash=un(S.trash||[],rm.trash);S.ideas=un(S.ideas||[],rm.ideas);if(!S.pf||!Object.keys(S.pf).length)S.pf=rm.pf||{}}
+const gLast=g=>(g.hist&&g.hist[0]&&g.hist[0].t)||0,gWords=g=>((g.text||'').trim().match(/\S+/g)||[]).length,gNid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const gNrm=g=>JSON.stringify({...g,hist:undefined});
+function gLines(a,b){const A=(a||'').split('\n'),B=(b||'').split('\n');let p=0;while(p<A.length&&p<B.length&&A[p]===B[p])p++;let e=0;while(e<A.length-p&&e<B.length-p&&A[A.length-1-e]===B[B.length-1-e])e++;
+ const am=A.slice(p,A.length-e),bm=B.slice(p,B.length-e),ops=[];A.slice(0,p).forEach(x=>ops.push(['=',x]));
+ if(am.length*bm.length>2.5e6){const sb=new Set(bm),sa=new Set(am);am.forEach(x=>{if(!sb.has(x))ops.push(['-',x])});bm.forEach(x=>{if(!sa.has(x))ops.push(['+',x])})}
+ else{const n=am.length,m=bm.length,w=m+1,T=new Uint32Array((n+1)*w);for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i*w+j]=am[i]===bm[j]?T[(i+1)*w+j+1]+1:Math.max(T[(i+1)*w+j],T[i*w+j+1]);
+  let i=0,j=0;while(i<n&&j<m){if(am[i]===bm[j]){ops.push(['=',am[i]]);i++;j++}else if(T[(i+1)*w+j]>=T[i*w+j+1])ops.push(['-',am[i++]]);else ops.push(['+',bm[j++]])}while(i<n)ops.push(['-',am[i++]]);while(j<m)ops.push(['+',bm[j++]])}
+ A.slice(A.length-e).forEach(x=>ops.push(['=',x]));return ops}
+function gDiffHtml(a,b){const ops=gLines(a,b),chg=ops.map(o=>o[0]!=='='),near=ops.map((o,i)=>chg[i]||chg[i-1]||chg[i+1]);let out='',run=0,shown=0;
+ const flush=()=>{if(run>0){out+=`<div class="s">${esc(t('gxsame').replace('{n}',run))}</div>`;run=0}};
+ ops.forEach((o,i)=>{if(o[0]==='='&&!near[i]){run++;return}flush();if(shown++>300)return;const c=o[0]==='+'?'a':o[0]==='-'?'d':'';out+=`<div class="${c}">${o[0]==='='?'  ':o[0]+' '}${esc(o[1].slice(0,300))||'&nbsp;'}</div>`});flush();if(shown>300)out+='<div class="s">…</div>';return out}
+function gHist(win,lose,both){const m=new Map();[...(win.hist||[]),...(lose.hist||[])].forEach(h=>{const o=m.get(h.x);if(!o||h.t>o.t)m.set(h.x,{t:h.t,x:h.x})});
+ if(!both&&lose.text&&lose.text.trim()&&lose.text!==win.text&&!m.has(lose.text))m.set(lose.text,{t:Date.now(),x:lose.text});
+ return[...m.values()].sort((a,b)=>b.t-a.t).slice(0,40)}
+function gPlan(rm){const loc=new Map(S.games.map(g=>[g.id,g])),tr=new Set((S.trash||[]).map(x=>x.id)),conf=[],add=[],hist=[];
+ (rm.games||[]).forEach(g=>{const l=loc.get(g.id);if(!l){if(!tr.has(g.id))add.push(g);return}
+  const ln=clean({games:[l]}).games[0];if(gNrm(ln)!==gNrm(g))conf.push({l,r:g});else hist.push({l,r:g})});return{conf,add,hist}}
+function gRest(rm){const un=(a,b)=>{const ids=new Set(a.map(x=>x.id));return a.concat((b||[]).filter(x=>!ids.has(x.id)))};
+ S.trash=un(S.trash||[],rm.trash).filter(x=>!S.games.some(g=>g.id===x.id));S.ideas=un(S.ideas||[],rm.ideas);if(!S.pf||!Object.keys(S.pf).length)S.pf=rm.pf||{}}
+function gResolve(plan,rm,sel){const {conf,add,hist}=plan;
+ conf.forEach((c,i)=>{const k=S.games.findIndex(g=>g.id===c.l.id);if(k<0)return;const v=sel[i]||'l';
+  if(v==='r')S.games[k]={...c.r,hist:gHist(c.r,c.l)};
+  else if(v==='b'){S.games[k]={...c.l,hist:gHist(c.l,c.r,true)};S.games.push({...c.r,id:gNid(),title:(c.r.title||t('untitled'))+' (Drive)'})}
+  else S.games[k]={...c.l,hist:gHist(c.l,c.r)}});
+ hist.forEach(h=>{const k=S.games.findIndex(g=>g.id===h.l.id);if(k>=0)S.games[k]={...S.games[k],hist:gHist(S.games[k],h.r,true)}});
+ add.forEach(g=>S.games.push(g));gRest(rm);if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null}
+async function gFinish(m,plan,rm,sel){gbusy=1;try{gResolve(plan,rm,sel);const r=await gpush(m,gp());grefresh();gdone(true,r.version,gH());toast(t('gxdone'))}catch(x){gerr(x,true)}finally{gbusy=0}}
+function gcmp(m,rm){const plan=gPlan(rm),{conf,add}=plan;
+ if(!conf.length){gFinish(m,plan,rm,[]);return}
+ const F=[['title','gxf_title'],['vtitle','gxf_vtitle'],['series','gxf_series'],['date','gxf_date'],['desc','gxf_desc']],cut=x=>esc(String(x||'—').slice(0,120)),tm=x=>x?new Date(x).toLocaleString(S.lang):t('gxnone');
+ const newer=c=>{const a=gLast(c.l),b=gLast(c.r);return Math.abs(a-b)<6e4?'':a>b?'l':'r'},sel=conf.map(c=>newer(c)||'l');
+ const chip=(v,l,on)=>`<button class="tg${on?' on':''}" data-v="${v}">${l}</button>`;
+ const card=(c,i)=>{const nw=newer(c),box=(k,ic,lb,g)=>`<div><b>${ic} ${lb}</b>${t('gxed')}: ${nw===k?'<span class="gxnw">':'<span>'}${tm(gLast(g))}${nw===k?' · '+t('gxn'):''}</span><br>${t('gxw').replace('{n}',gWords(g))}</div>`;
+  return `<div class="gxc" data-i="${i}"><div class="gxh"><b>${esc(c.l.title||c.r.title||t('untitled'))}</b><div class="gxch">${chip('l','💻 '+t('gxl'),sel[i]==='l')}${chip('r','☁️ Drive',sel[i]==='r')}${chip('b',t('gxb'),sel[i]==='b')}</div></div><div class="gxm">${box('l','💻',t('gxl'),c.l)}${box('r','☁️','Drive',c.r)}</div><details><summary>${t('gxdet')}</summary><div class="gxdet"></div></details></div>`};
+ const sh=sheet(t('gxt'),`<p class="hint">${esc(t('gxs').replace('{c}',conf.length).replace('{n}',add.length))}</p><div class="gxbk"><button class="tg" data-b="n">${t('gxa')}</button><button class="tg" data-b="l">${t('gxal')}</button><button class="tg" data-b="r">${t('gxar')}</button></div>${conf.map(card).join('')}<p class="hint">${t('gxd')}</p><div style="margin-top:12px"><button class="add" id="gxok" style="margin:0">${t('gxap')}</button></div>`);
+ gcx=1;const ob=new MutationObserver(()=>{if(!document.body.contains(sh)){gcx=0;ob.disconnect()}});ob.observe(document.body,{childList:true});
+ const paint=()=>sh.querySelectorAll('.gxc').forEach(el=>el.querySelectorAll('.gxch .tg').forEach(b=>b.classList.toggle('on',b.dataset.v===sel[+el.dataset.i])));
+ sh.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.matches||!d.matches('details'))return;const box=d.querySelector('.gxdet');if(box.dataset.f)return;box.dataset.f=1;const c=conf[+d.closest('.gxc').dataset.i],l=c.l,r=c.r;let h='';
+  const row=(lb,a,b)=>`<div class="gxr"><b>${lb}</b><span>💻 ${a}</span><span>☁️ ${b}</span></div>`;
+  F.forEach(([k,lb])=>{if((l[k]||'')!==(r[k]||''))h+=row(t(lb),cut(l[k]),cut(r[k]))});
+  if(JSON.stringify(l.tags||[])!==JSON.stringify(r.tags||[]))h+=row(t('gxf_tags'),cut((l.tags||[]).join(', ')),cut((r.tags||[]).join(', ')));
+  if(['voice','edit','pub'].some(k=>!!l[k]!==!!r[k]))h+=row(t('gxf_flags'),['voice','edit','pub'].map(k=>l[k]?'✓':'·').join(' '),['voice','edit','pub'].map(k=>r[k]?'✓':'·').join(' '));
+  if((l.logo||'')!==(r.logo||'')||(l.thumb||'')!==(r.thumb||''))h+=`<div class="gxr"><b>${t('gxf_img')}</b><span>≠</span></div>`;
+  const kn=new Set(['title','vtitle','series','date','desc','text','tags','voice','edit','pub','logo','thumb','hist']);
+  if([...new Set([...Object.keys(l),...Object.keys(r)])].some(k=>!kn.has(k)&&JSON.stringify(l[k]??null)!==JSON.stringify(r[k]??null)))h+=`<div class="gxr"><b>${t('gxf_other')}</b><span>≠</span></div>`;
+  if((l.text||'')!==(r.text||''))h+=`<div class="gxr"><b>${t('gxtxt')}</b></div><div class="gxd">${gDiffHtml(l.text,r.text)}</div>`;
+  box.innerHTML=h||'—'},true);
+ sh.addEventListener('click',e=>{const v=e.target.closest('.gxch [data-v]');if(v){sel[+v.closest('.gxc').dataset.i]=v.dataset.v;paint();return}
+  const bk=e.target.closest('[data-b]');if(bk){conf.forEach((c,i)=>sel[i]=bk.dataset.b==='n'?(newer(c)||'l'):bk.dataset.b);paint();return}
+  if(e.target.closest('#gxok')){sh.close();gFinish(m,plan,rm,sel)}})}
 async function gsync(inter,force){
- if(!S.gd||gbusy||gconf||!navigator.onLine)return;gbusy=1;
+ if(!S.gd||gbusy||gconf||gcx||!navigator.onLine)return;gbusy=1;
  try{await gtoken(inter,force).catch(x=>{gpopHint(x);if(force&&gtk&&Date.now()<gexp-3e4)return gtk;throw{need:1,scope:x&&x.scope,type:typeof x==='string'?x:''}});
   const m=await gmeta(),h=gH(),empty=!S.games.length&&!(S.ideas||[]).length&&!(S.trash||[]).length;
   if(!m){const r=await gpush(null,gp());gdone(inter,r.version,h)}
@@ -952,7 +1036,7 @@ function gerr(e,inter){if(e&&e.need){S.gneed=true;idbSet(S);gUI();if(e.scope)toa
 function gconflict(m){gconf=1;const sh=sheet(t('gc'),`<p class="hint" style="margin-bottom:10px">${t('gcd')}</p><div class="box">${[['r','☁️','gcr','gcrd'],['l','💻','gcl','gcld'],['m','🔀','gcm','gcmd']].map(([k,i,a,b])=>`<button class="opt" data-c="${k}"><span class="ic">${i}</span><b>${t(a)}</b><small>${t(b)}</small></button>`).join('')}</div>`);
  const ob=new MutationObserver(()=>{if(!document.body.contains(sh)){gconf=0;ob.disconnect()}});ob.observe(document.body,{childList:true});
  sh.addEventListener('click',async e=>{const o=e.target.closest('[data-c]');if(!o)return;const k=o.dataset.c;sh.close();gbusy=1;
-  try{if(k==='r')await gapply(await gpull(m),m,true);else{if(k==='m')gmerge(await gpull(m));const r=await gpush(m,gp());if(k==='m')grefresh();gdone(true,r.version,gH())}}catch(x){gerr(x,true)}finally{gbusy=0}})}
+  try{if(k==='r')await gapply(await gpull(m),m,true);else if(k==='m')gcmp(m,clean(await gpull(m)));else{const r=await gpush(m,gp());gdone(true,r.version,gH())}}catch(x){gerr(x,true)}finally{gbusy=0}})}
 function gUI(){const on=!!S.gd,c=$('#gcn');if(!c)return;c.style.display=on?'none':'';$('#gcx').style.display=on?'':'none';$('#gst').textContent=on?(S.gneed?t('gneed'):t('gon')+(S.gts?' · '+t('gls')+': '+new Date(S.gts).toLocaleString(S.lang):'')):'';bkst()}
 function gInit(){
  $('#gcn').onclick=()=>{S.gd=true;S.gver=null;S.ghash=null;S.gneed=false;idbSet(S);gUI();gsync(true)};
