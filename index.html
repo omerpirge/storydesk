@@ -178,22 +178,8 @@ body::before{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srg
 .opt:hover,.tb:hover{transform:none}.opt:active{transform:scale(.98)}
 .opt:hover{background:color-mix(in srgb,var(--txt) 11%,transparent)}
 [data-mode=light] .md{background:#2a2f4a47}
-/* Liquid glass (Saydam) */
-[data-glass=clear]{--gbg:rgba(255,255,255,.075);--gtop:rgba(255,255,255,.36);--gbot:rgba(255,255,255,.07);--gsh:0 14px 44px rgba(0,0,0,.38)}
-[data-glass=clear][data-mode=light]{--gbg:rgba(255,255,255,.46);--gtop:rgba(255,255,255,.98);--gbot:rgba(255,255,255,.4);--gsh:0 14px 44px rgba(70,80,130,.2)}
-[data-glass=clear] body::before{background:radial-gradient(700px 480px at 85% 0,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%),radial-gradient(600px 480px at 5% 95%,color-mix(in srgb,var(--acc) 35%,transparent),transparent 70%)}
-[data-glass=clear] body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(30px);animation:drift 22s ease-in-out infinite alternate;background:radial-gradient(380px 380px at 20% 30%,color-mix(in srgb,var(--acc) 50%,transparent),transparent 70%),radial-gradient(320px 320px at 75% 70%,rgba(76,201,255,.4),transparent 70%),radial-gradient(300px 300px at 60% 15%,rgba(255,106,213,.32),transparent 70%)}
 @keyframes drift{to{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}}
-[data-glass=clear] :is(.sb,.card,.pn){background:linear-gradient(135deg,var(--gbg),color-mix(in srgb,var(--gbg) 45%,transparent));-webkit-backdrop-filter:blur(30px) saturate(1.9) brightness(1.06);backdrop-filter:blur(30px) saturate(1.9) brightness(1.06);box-shadow:var(--gsh),inset 0 1px 0 var(--gtop),inset 0 -1px 0 var(--gbot),inset 1px 0 0 var(--gbot)}
-[data-glass=clear] :is(.card,.pn){border-color:color-mix(in srgb,var(--gtop) 55%,transparent);position:relative}
-[data-glass=clear] .sb{border-right-color:color-mix(in srgb,var(--gtop) 45%,transparent);box-shadow:inset -1px 0 0 var(--gbot),inset 0 1px 0 var(--gtop)}
-[data-glass=clear] :is(.card,.pn)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.2),transparent 36%,transparent 64%,rgba(255,255,255,.07))}
-[data-glass=clear] :is(.box,.opt,.pcard){background:var(--gbg);border-color:color-mix(in srgb,var(--gtop) 50%,transparent);box-shadow:inset 0 1px 0 var(--gtop)}
-[data-glass=clear] .opt.on{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:var(--acc)}
-[data-glass=clear] :is(.add,.done,.tb.on){background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 72%,#fff),var(--acc));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px color-mix(in srgb,var(--acc) 45%,transparent)}
-[data-glass=clear] :is(.mini,.in,.tg,.th){background:var(--gbg);border-color:color-mix(in srgb,var(--gtop) 50%,transparent)}
-[data-glass=clear] .tg.on{background:color-mix(in srgb,var(--acc) 22%,transparent);border-color:var(--acc)}
-[data-glass=clear] .it.on{background:color-mix(in srgb,var(--acc) 24%,transparent);box-shadow:inset 0 1px 0 var(--gtop)}
+
 @media(prefers-reduced-motion:reduce){body::after{animation:none!important}}
 /* Motion system */
 :root{--spring:cubic-bezier(.34,1.56,.64,1);--ios:cubic-bezier(.32,.72,0,1)}
@@ -258,7 +244,6 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .pn.one{grid-template-columns:1fr;height:auto;max-height:86vh;width:min(540px,94vw)}.pn.one .pr{max-height:86vh}
 .tw{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--bd);margin-bottom:8px}
 .tw .nm{flex:1;min-width:0}.tw small{display:block;color:var(--mut);font-size:12px}
-[data-glass=clear] .seg button.on{background:var(--gbg)}
 .stl{display:grid;gap:14px}.stl .row{font-size:14px;color:var(--txt)}
 .fab{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;height:56px;min-width:56px;padding:0 15px;border-radius:99px;background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--bd);box-shadow:0 12px 34px #0005;color:var(--txt);overflow:hidden;cursor:pointer;transition:box-shadow .3s,transform .3s var(--ios)}
 .fab b{max-width:0;opacity:0;white-space:nowrap;font-size:14px;font-weight:600;transition:max-width .5s var(--ios),opacity .3s,margin .4s var(--ios)}
@@ -324,7 +309,6 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .tp:not(.cam) .camonly{display:none}
 .tpc,#tpb{position:relative;z-index:1}
 .tp.cam{background:#000}
-.tp.cam #tpb{padding-top:10vh}
 .tp.cam .tpc{background:#000c;border-bottom-color:#fff2;color:#ddd}
 .tp.cam .tpc b{color:#fff}.tp.cam #tpb div{color:#fff;text-shadow:0 1px 4px #000c}
 .cams{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#000a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--txt)}
@@ -353,10 +337,15 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .ccp .mini{background:#fff2;border-color:#fff3;color:#fff}.ccp .mini.on{border-color:var(--acc);color:var(--acc)}
 .tpc .camonly[hidden]{display:none}
 .tph,.tpx,.tpt{display:contents}.tpc #pq,.tpc #pfo{display:none}
+/* v3.1: metnin konumu sabit. Kontrol çubuğu her ekran boyutunda metnin ÜSTÜNE biner; çubuğun ya da kameranın durumu metni oynatmaz */
+.tpc{position:absolute;top:0;left:0;right:0;z-index:2;background:var(--bg)}
+#tpb{position:absolute;left:0;right:0;bottom:0;top:62px;flex:none;padding-top:38vh}
 .tpc #pc{order:9;display:inline-flex;flex-direction:row;gap:6px;align-items:center;white-space:nowrap;line-height:1;padding:10px 14px}.tpc #pc .pcl{line-height:1}.tpc #pc svg{width:13px;height:13px}
 @media(max-width:860px){
-.tpc{display:block}
-.tph{display:flex;align-items:center;gap:8px}
+.tpc{display:block;position:absolute;top:0;left:0;right:0;z-index:6;background:var(--bg)}
+.tp:not(.tpfold) .tpc{box-shadow:0 18px 40px rgba(0,0,0,.32)}
+#tpb{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 61px)}
+.tph{display:flex;align-items:center;gap:8px;min-height:40px}
 .tph>b:first-child{flex:1;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 .tph .prb{flex:none;gap:6px;font-size:12px}.tph .lvl{width:30px}
 .tpc .tph .mini{flex:none;place-items:center;width:44px;height:40px;padding:0;font-size:17px;line-height:1}
@@ -364,8 +353,8 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .tpc .tph #pc svg{width:18px;height:18px}.tp.recon .tpc .tph #pc{display:none}
 .tpc #pfo{display:grid}.tpc #pfo svg{transition:transform .25s}.tp:not(.tpfold) .tpc #pfo svg{transform:rotate(180deg)}
 .tp.tpfold .tpc #pq{display:grid}
-.tpx{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px;align-items:center;margin-top:10px}
-.tp.tpfold .tpx{display:none}
+.tpx{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px;align-items:center;margin-top:10px;max-height:300px;overflow:hidden;padding:2px;margin-left:-2px;margin-right:-2px;transition:max-height .45s var(--ios),opacity .3s var(--ios),margin-top .45s var(--ios),visibility 0s}
+.tp.tpfold .tpx{max-height:0;opacity:0;margin-top:0;padding-top:0;padding-bottom:0;visibility:hidden;pointer-events:none;transition:max-height .45s var(--ios),opacity .22s var(--ios),margin-top .45s var(--ios),visibility 0s .45s}
 .tpc .lsz,.tpc .lsp{grid-column:span 2;min-width:0}
 .tpc label input[type=range]{flex:1;min-width:0;width:100%}
 .tpc .tpt{grid-column:1/-1;display:flex;gap:8px}
@@ -375,7 +364,106 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .tpc #pp,.tpc #pcs{grid-column:span 2;width:100%;padding:13px 6px!important;font-size:14px;line-height:1.2}
 .tp.recon #pp{display:none}.tp.recon #pcs{grid-column:1/-1}
 }
+
+/* ===== Saydam: Apple tarzı sıvı cam (Liquid Glass) ===== */
+[data-acc=blue]{--a2:#22d3ee;--a3:#8b5cf6}[data-acc=indigo]{--a2:#ec4899;--a3:#3b82f6}[data-acc=coral]{--a2:#f59e0b;--a3:#ec4899}
+[data-acc=green]{--a2:#14b8a6;--a3:#84cc16}[data-acc=rose]{--a2:#f97316;--a3:#a855f7}[data-acc=amber]{--a2:#ef4444;--a3:#ec4899}
+/* koyu tema: duman gibi koyu cam, kenarlarda parlak ışık */
+[data-glass=clear]{--r:26px;
+ --gf1:rgba(255,255,255,.15);--gf2:rgba(255,255,255,.035);--gbg:rgba(255,255,255,.10);--gbg2:rgba(255,255,255,.04);
+ --gsel:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.12));
+ --gtop:rgba(255,255,255,.72);--gbot:rgba(255,255,255,.30);--gmid:rgba(255,255,255,.15);--glow:rgba(255,255,255,.08);--gdash:rgba(255,255,255,.34);
+ --gtrk:linear-gradient(180deg,rgba(0,0,0,.28),rgba(255,255,255,.12));
+ --gtint:color-mix(in srgb,var(--acc) 8%,transparent);
+ --gsh:0 18px 44px rgba(2,5,22,.46),0 2px 10px rgba(2,5,22,.28);--gsm:0 6px 16px rgba(2,5,22,.22);
+ --shine:radial-gradient(130px circle at var(--mx,-500px) var(--my,-500px),rgba(255,255,255,.24),transparent 72%);
+ --ring:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.14) 26%,rgba(255,255,255,0) 50%,rgba(255,255,255,.16) 74%,rgba(255,255,255,.7));
+ --mesh:radial-gradient(70vmax 56vmax at 94% -10%,color-mix(in srgb,var(--acc) 60%,transparent),transparent 62%),radial-gradient(62vmax 52vmax at -8% 106%,color-mix(in srgb,var(--a2) 48%,transparent),transparent 62%),linear-gradient(118deg,transparent 28%,color-mix(in srgb,var(--acc) 30%,transparent) 43%,color-mix(in srgb,var(--a3) 34%,transparent) 49%,transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--acc) 16%,var(--bg)),var(--bg) 58%,color-mix(in srgb,var(--a2) 14%,var(--bg)))}
+/* açık tema: sütlü beyaz cam, yumuşak mavi gölge */
+[data-glass=clear][data-mode=light]{
+ --gf1:rgba(255,255,255,.74);--gf2:rgba(255,255,255,.28);--gbg:rgba(255,255,255,.60);--gbg2:rgba(255,255,255,.30);
+ --gsel:linear-gradient(180deg,#fff,rgba(255,255,255,.72));
+ --gtop:#fff;--gbot:rgba(255,255,255,.8);--gmid:rgba(84,98,168,.17);--glow:rgba(255,255,255,.45);--gdash:rgba(84,98,168,.36);
+ --gtrk:linear-gradient(180deg,rgba(60,72,130,.24),rgba(60,72,130,.10));
+ --gtint:color-mix(in srgb,var(--acc) 6%,transparent);
+ --gsh:0 18px 44px rgba(58,72,130,.22),0 2px 10px rgba(58,72,130,.10);--gsm:0 5px 14px rgba(58,72,130,.14);
+ --shine:radial-gradient(130px circle at var(--mx,-500px) var(--my,-500px),rgba(255,255,255,.95),transparent 72%);
+ --ring:linear-gradient(135deg,#fff,rgba(255,255,255,.4) 26%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.45) 74%,rgba(255,255,255,.95));
+ --mesh:radial-gradient(70vmax 56vmax at 94% -10%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 62%),radial-gradient(62vmax 52vmax at -8% 106%,color-mix(in srgb,var(--a2) 34%,transparent),transparent 62%),linear-gradient(118deg,transparent 28%,color-mix(in srgb,var(--acc) 20%,transparent) 43%,color-mix(in srgb,var(--a3) 24%,transparent) 49%,transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--acc) 13%,var(--bg)),var(--bg) 58%,color-mix(in srgb,var(--a2) 11%,var(--bg)))}
+/* arka plan: tema renginden akan ışık şeridi */
+[data-glass=clear] body::before{z-index:-1;background:var(--mesh)}
+[data-glass=clear] body::after{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;filter:blur(40px);opacity:.85;animation:drift 26s ease-in-out infinite alternate;background:radial-gradient(30vmax 30vmax at 22% 32%,color-mix(in srgb,var(--a2) 52%,transparent),transparent 70%),radial-gradient(26vmax 26vmax at 78% 66%,color-mix(in srgb,var(--acc) 48%,transparent),transparent 70%),radial-gradient(22vmax 22vmax at 58% 14%,color-mix(in srgb,var(--a3) 42%,transparent),transparent 70%)}
+[data-glass=clear][data-mode=light] body::after{opacity:.5}
+[data-glass=clear] .tp:not(.cam){background:var(--mesh)}
+/* büyük yüzeyler: bulanık, doygun cam; kenarda köşegen ışık halkası */
+[data-glass=clear] :is(.sb,.card,.pn,.camb,.toast,.fab,.mb){background:linear-gradient(135deg,var(--gf1),var(--gf2) 55%,var(--gf1)),var(--gtint);-webkit-backdrop-filter:blur(26px) saturate(1.9) brightness(1.08);backdrop-filter:blur(26px) saturate(1.9) brightness(1.08);border:1px solid var(--gmid);box-shadow:var(--gsh),inset 0 0 30px var(--glow)}
+[data-glass=clear] :is(.card,.pn,.camb){position:relative}
+[data-glass=clear] :is(.card,.pn,.camb,.sb,.toast,.fab,.mb)::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;background:var(--ring);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+/* yüzen kenar çubuğu ve üst çubuk */
+@media(min-width:861px){
+ [data-glass=clear] .app{grid-template-columns:312px 1fr}
+ [data-glass=clear] aside.sb{position:relative;margin:12px 0 12px 12px;border-radius:30px;overflow:hidden}
+}
+@media(max-width:860px){
+ [data-glass=clear] aside.sb{left:10px;top:calc(env(safe-area-inset-top) + 10px);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(84vw,330px);padding-top:0;border-radius:30px;overflow:hidden;transform:translateX(-112%)}
+ [data-glass=clear] aside.sb.open{transform:none}
+ [data-glass=clear] .mb{top:calc(env(safe-area-inset-top) + 8px);left:10px;right:10px;padding:8px 12px;border-radius:24px}
+}
+/* küçük yüzeyler ve kontroller: aynı cam, yönlü ışık kenarı, dokunuşu izleyen parlama */
+[data-glass=clear] :is(.opt,.tg,.mini,.in,.qs,select,.seg,.pcard,.box,.tags,.tw,.vpre,.av){background:linear-gradient(160deg,var(--gbg),var(--gbg2));border:1px solid var(--gmid);box-shadow:inset 1.5px 1.5px 1px -1px var(--gtop),inset -1.5px -1.5px 1px -1px var(--gbot),inset 0 0 16px var(--glow),var(--gsm)}
+[data-glass=clear] :is(.opt,.tg,.mini,.qs,select){background:var(--shine),linear-gradient(160deg,var(--gbg),var(--gbg2))}
+[data-glass=clear] .mini{border-radius:99px}
+[data-glass=clear] :is(.in,.qs,select){border-radius:14px}
+[data-glass=clear] .qs,[data-glass=clear] select{color:var(--txt)}
+[data-glass=clear] :is(.th,.logo){background:var(--shine),var(--gbg);border-color:var(--gdash)}
+/* seçili durumlar: tema renginde parlak cam */
+[data-glass=clear] :is(.tg.on,.opt.on,.mini.on){background:var(--shine),linear-gradient(180deg,color-mix(in srgb,var(--acc) 56%,rgba(255,255,255,.2)),color-mix(in srgb,var(--acc) 28%,transparent));border-color:color-mix(in srgb,var(--acc) 62%,#fff);box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.85),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.45),inset 0 0 18px rgba(255,255,255,.12),0 8px 22px color-mix(in srgb,var(--acc) 36%,transparent)}
+[data-glass=clear] .it:hover{background:var(--shine),var(--gbg)}
+[data-glass=clear] .it.on{background:var(--shine),linear-gradient(135deg,color-mix(in srgb,var(--acc) 36%,rgba(255,255,255,.14)),color-mix(in srgb,var(--acc) 16%,transparent));box-shadow:inset 1.5px 1.5px 1px -1px var(--gtop),inset -1.5px -1.5px 1px -1px var(--gbot),0 6px 18px color-mix(in srgb,var(--acc) 22%,transparent)}
+[data-glass=clear] :is(.add,.done,.tb.on){background:var(--shine),linear-gradient(180deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc));box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.9),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.35),inset 0 -8px 14px -6px rgba(0,0,0,.14),0 10px 26px color-mix(in srgb,var(--acc) 42%,transparent)}
+[data-glass=clear] .tb:hover:not(.on){background:var(--shine),var(--gbg)}
+[data-glass=clear] .seg button{border-radius:11px}
+[data-glass=clear] .seg button.on{background:var(--shine),var(--gsel);color:var(--txt);box-shadow:inset 1.5px 1.5px 1px -1px var(--gtop),0 3px 10px rgba(2,5,22,.22)}
+[data-glass=clear] ::placeholder{color:color-mix(in srgb,var(--txt) 52%,transparent);opacity:1}
+[data-glass=clear] .toast{width:max-content}
+/* basınca yaylanan cam */
+[data-glass=clear] :is(.opt,.tg,.mini,.tb,.seg button,.add,.done,.it){transition:transform .55s var(--spring),box-shadow .3s,border-color .3s,filter .3s,background-color .3s}
+[data-glass=clear] :is(.opt,.tg,.mini,.tb,.seg button,.add,.done,.it):active{transform:scale(.95);filter:brightness(1.16) saturate(1.15);transition:transform .16s var(--ios),filter .16s}
+/* anahtar ve kaydırıcı */
+[data-glass=clear] .ios{background:rgba(120,126,150,.34);box-shadow:inset 0 1px 3px rgba(0,0,0,.30),inset 0 0 0 1px var(--gmid)}
+[data-glass=clear] .ios.on{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 82%,#fff),var(--acc));box-shadow:inset 0 1px 2px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.3),0 0 16px color-mix(in srgb,var(--acc) 45%,transparent)}
+[data-glass=clear] .ios i{background:linear-gradient(180deg,#fff,#eceef4);box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.05)}
+[data-glass=clear] .ios:active i{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.66))}
+[data-glass=clear] input[type=range]{height:8px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc)) 0 0/calc(14px + (100% - 28px)*var(--pf,.5)) 100% no-repeat,var(--gtrk);box-shadow:inset 0 1px 2px rgba(0,0,0,.3),inset 0 0 0 1px var(--gmid)}
+[data-glass=clear] input[type=range]::-webkit-slider-thumb{width:28px;height:28px;background:linear-gradient(180deg,#fff,#e9ebf2);box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 1px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.08)}
+[data-glass=clear] input[type=range]::-moz-range-thumb{width:28px;height:28px;background:linear-gradient(180deg,#fff,#e9ebf2);box-shadow:0 3px 10px rgba(0,0,0,.4)}
+[data-glass=clear] input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--acc)}
+/* perde ve seslendirme çubuğu */
+[data-glass=clear] .md,[data-glass=clear] #dr{background:rgba(8,10,24,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+[data-glass=clear][data-mode=light] .md,[data-glass=clear][data-mode=light] #dr{background:rgba(225,230,250,.4)}
+[data-glass=clear] .tp:not(.cam) .tpc{background:linear-gradient(180deg,var(--gf1),var(--gf2)),var(--gtint);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border-bottom:1px solid var(--gmid);box-shadow:inset 0 1px 0 var(--gtop)}
+[data-glass=clear] .tp:not(.cam) .tpc,[data-glass=clear] .tp:not(.cam) .tpc :is(.tg,.mini,label){color:var(--txt)}
+@media(max-width:860px){[data-glass=clear] body::after{animation:none}[data-glass=clear] :is(.sb,.card,.pn,.camb,.toast,.fab,.mb){-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}}
+@media(prefers-reduced-transparency:reduce){[data-glass=clear] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}[data-glass=clear] :is(.sb,.card,.pn,.camb,.toast,.fab,.mb){background:var(--card)}[data-glass=clear] :is(.card,.pn,.camb,.sb,.toast,.fab,.mb)::before{display:none}}
 </style>
+<script>
+/* v3.1 Saydam cam: kaydırıcı dolgusu ve dokunuşu izleyen ışık (yalnızca görünüm; veriye dokunmaz) */
+(function(){
+ const rg=i=>{try{const mn=+i.min||0,mx=i.max===''?100:+i.max,v=+i.value;i.style.setProperty('--pf',mx>mn?Math.min(1,Math.max(0,(v-mn)/(mx-mn))):0)}catch(e){}};
+ try{const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,enumerable:d.enumerable,get:d.get,set(v){d.set.call(this,v);if(this.type==='range')rg(this)}})}catch(e){}
+ const all=()=>document.querySelectorAll('input[type=range]').forEach(rg);
+ document.addEventListener('input',e=>{if(e.target&&e.target.type==='range')rg(e.target)},true);
+ document.addEventListener('DOMContentLoaded',()=>{all();try{new MutationObserver(all).observe(document.body,{childList:true,subtree:true})}catch(e){}});
+ const SEL='.opt,.tg,.mini,.it,.add,.done,.tb,.seg button,.th,.logo,.qs,select';let cur=null;
+ const clr=()=>{if(cur){cur.style.removeProperty('--mx');cur.style.removeProperty('--my');cur=null}};
+ const mv=e=>{if(document.documentElement.dataset.glass!=='clear'){clr();return}
+  const el=e.target&&e.target.closest?e.target.closest(SEL):null;if(el!==cur)clr();if(!el)return;cur=el;
+  const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')};
+ document.addEventListener('pointermove',mv,{passive:true});document.addEventListener('pointerdown',mv,{passive:true});
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')clr()},{passive:true});document.addEventListener('pointercancel',clr,{passive:true});
+ document.addEventListener('pointerout',e=>{if(!e.relatedTarget)clr()},{passive:true});
+})();
+</script>
 </head>
 <body>
 <div id="sp"><div><div class="mark"><img id="spi" alt=""></div><h1>StoryDesk</h1><p id="spt"></p></div></div>
@@ -444,7 +532,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='2.9';
+const VER='3.1';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -888,6 +976,8 @@ function dlBk(){if(Date.now()-(S.lastBk||0)>864e5)$('#exp').click()}
 function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none';const q=$('#abi');q.innerHTML=[5,10,20,30].map(n=>`<option value="${n}">${n} ${t('abm')}</option>`).join('');q.value=String(S.abi||10);q.disabled=!S.ab;$('#abir').style.opacity=S.ab?'':'.45';$('#abdh').style.display=S.abd&&!S.ab?'':'none'}
 /* release notes */
 const CL=[
+{v:'3.1',tr:['Seslendirme: yazının konumu artık hiçbir durumda oynamıyor. Kontrol çubuğu her ekran boyutunda metnin üstüne biner; kamera açılıp kapanırken de metin yerinde kalır (önceden ekranın üstüne doğru zıplıyordu)','Seslendirme (telefon): kontrol çubuğu yumuşak bir animasyonla açılıp kapanıyor','Saydam cam baştan yapıldı (macOS/iOS “Liquid Glass”): yüzen cam kenar çubuğu ve üst çubuk, kenarlarda köşegen parlayan ışık, arama kutusu, seçim kutuları, anahtarlar ve kaydırıcılar dahil her yüzey cam','Dokunduğunda ya da imleci gezdirdiğinde camın üstünde ışık seni izliyor, düğmeler basınca yaylanıyor, kaydırıcılar tema renginde doluyor','Altı tema rengi ve açık/koyu temayla uyumlu çalışıyor'],en:['Teleprompter: the text position no longer moves in any situation. The control bar overlaps the text at every screen size, and the text stays put when the camera turns on or off (it used to jump toward the top of the screen)','Teleprompter (phone): the control bar opens and closes with a smooth animation','The Clear glass was rebuilt (macOS/iOS “Liquid Glass”): a floating glass sidebar and top bar, diagonal specular edges, and every surface is glass, including the search box, selection tiles, switches and sliders','A highlight follows your finger or pointer on the glass, buttons spring when pressed, and sliders fill with the theme color','Works with all six theme colors and light/dark mode']},
+{v:'3.0',tr:['Seslendirme (telefon): kontrol çubuğu açılıp kapanırken yazı artık kaymıyor; çubuk metnin üstüne biner, metnin konumu sabit kalır','Saydam cam malzemesi yenilendi: Apple’daki gibi bulanık, doygun ve kenarı ışıklı sıvı cam; kartlar, kenar çubuğu, ayar paneli, düğmeler, anahtarlar ve kaydırıcılar buna uyar','Altı tema rengi ve açık/koyu tema ile uyumlu: arka plandaki renk akışı seçtiğin renge göre değişir','Telefonda daha hafif: bulanıklık azaltıldı ve arka plan animasyonu kapatıldı; “saydamlığı azalt” ayarı açık cihazlarda mat görünüme dönülür'],en:['Teleprompter (phone): the text no longer moves when the control bar opens or closes; the bar overlaps the text so its position stays fixed','The Clear glass material was rebuilt: blurred, saturated glass with bright specular edges like Apple’s; cards, sidebar, settings panel, buttons, switches and sliders follow it','Works with all six theme colors and light/dark mode: the colorful background flow follows your chosen color','Lighter on phones: less blur and the background animation is off; devices with “reduce transparency” fall back to a matte look']},
 {v:'2.9',tr:['Seslendirme (telefon): kontrol çubuğu artık açılıp kapanıyor; üstte başlık, ▶/⏸, ✕ ve aç/kapa oku var','Kapalıyken metin ekranın tamamını kaplar; Başlat’a ya da kayda basınca çubuk kendiliğinden kapanır, kayıt bitince açılır','Kayıt sırasında ✕ gizlenir (yanlışlıkla kaydı bitirmemek için), duraklatma için ▶/⏸ kullanılır, durdurma düğmesi aynı yerde'],en:['Teleprompter (phone): the control bar now collapses; the top row has the title, ▶/⏸, ✕ and a show/hide chevron','When collapsed the text fills the screen; the bar collapses by itself when you press Play or start recording, and opens again when recording ends','During recording ✕ is hidden (so you don’t end the recording by accident); use ▶/⏸ to pause, the stop button stays where it was']},
 {v:'2.8',tr:['Google Drive çakışma çözümü: eşitlemede çakışan oyunlar artık tek tek “Bu cihaz / Drive / İkisi de” seçeneğiyle karşılaştırılıyor; son sürüm kaydı, kelime sayısı ve satır satır metin farkı gösteriliyor','Seçmediğin sürüm kaybolmaz, oyunun sürüm geçmişine eklenir; iki cihazın geçmişi birleşir','Yeni oyunlar otomatik eklenir; yalnızca geçmişi farklı olan oyunlar için çakışma sorulmaz','Eski “(Drive)” kopyası yalnızca “İkisi de” seçilirse oluşur'],en:['Google Drive conflict resolution: conflicting games are now compared one by one with “This device / Drive / Keep both”, showing the last saved version, word count and a line-by-line text diff','The version you don’t choose isn’t lost; it is added to the game’s version history, and both devices’ histories are combined','New games are added automatically; games that differ only in history don’t raise a conflict','A “(Drive)” copy is only created if you choose “Keep both”']},
 {v:'2.7',tr:['Kayıt sırasında düşen kare hızı (fps) giderildi: önce telefonun donanım kodlayıcısının desteklediği daha hafif H.264 biçimi seçiliyor (WebM’de VP9 yerine VP8)','Otomatik video bit hızı ölçülü hâle getirildi (720p 4, 1080p 6, 4K 16 Mbps)','Kayıt sırasında ekranı yoran bulanıklık ve gölge efektleri hafifletildi, ses seviyesi göstergesi daha az güncelleniyor'],en:['Fixed the frame-rate drop while recording: the lighter H.264 format that phone hardware encoders support is now chosen first (VP8 instead of VP9 for WebM)','Automatic video bitrate is now more moderate (720p 4, 1080p 6, 4K 16 Mbps)','Blur and shadow effects that strain the screen while recording were reduced, and the audio level meter updates less often']},
