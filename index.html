@@ -466,6 +466,16 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .gdb ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:1.7}
 .gdb li{margin:5px 0}
 .gdb b{color:var(--txt)}
+/* v3.2 telefon: ayarlar penceresindeki 6 sekme dar ekranda sığar, içerik sağa taşmaz */
+@media(max-width:700px){
+ .pn{grid-template-columns:minmax(0,1fr)}
+ .ps{min-width:0}
+ .tabs{min-width:0;gap:4px}
+ .tb{flex:1 1 0;min-width:0;justify-content:center;padding:6px 0}
+ .tb .ti{width:min(34px,100%)}
+ .brr{gap:6px}.brc{width:34px;height:34px}.brr .brt{width:32px;height:32px}.brx{width:28px;height:28px}.brr .brk{padding-left:8px;padding-right:6px;font-weight:600;letter-spacing:0}
+}
+@media(max-width:340px){.pg .row{flex-wrap:wrap;gap:6px 10px}.pg .row select.in{max-width:100%!important}.brr{flex-wrap:wrap}.brr .brk{flex:1 1 100%;order:-1}}
 </style>
 <script>
 /* v3.1 Saydam cam: kaydırıcı dolgusu ve dokunuşu izleyen ışık (yalnızca görünüm; veriye dokunmaz) */
@@ -555,7 +565,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='3.2';
+const VER='3.3';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -1331,6 +1341,7 @@ zh:[
 function guideHTML(){const G=GD[S.lang]||GD.en;return G.map(([h,ls],i)=>`<details class="gd"${i?'':' open'}><summary>${esc(h)}</summary><div class="gdb"><ul>${ls.map(x=>'<li>'+esc(x.replace(/\{(\w+)\}/g,(m,k)=>T[k]?t(k):m)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>').join('')}</ul></div></details>`).join('')}
 /* release notes */
 const CL=[
+{v:'3.3',tr:['Telefon: Ayarlar penceresi dar ekranlarda artık sağa taşmıyor; altı sekmenin hepsi görünüyor ve içerik iki yandan eşit boşlukla duruyor','Telefon: köşeli parantez kuralı satırında yazı kutusu daha geniş'],en:['Phone: the Settings window no longer overflows to the right on narrow screens; all six tabs are visible and the content has equal margins on both sides','Phone: the text box in a bracket rule row is wider']},
 {v:'3.2',tr:['Yeni: Köşeli parantez seçenekleri. Ayarlar › Kişiselleştirme’de hangi köşeli parantezin hangi renkte görüneceğini sen belirlersin: hazır “ARA SAHNE” ve “GÖRÜNTÜ” kurallarını değiştirebilir ya da silebilir, “[MÜZİK:]” gibi yeni kurallar ekleyebilirsin. Renkler editörde, seslendirme modunda ve Word dışa aktarımında geçerli','Yeni: Kılavuz sekmesi. Bütün özellikler kısa başlıklar altında, uygulamanın altı dilinde anlatılıyor','Word’e aktarırken notlar artık kendi renklerinde çıkıyor'],en:['New: Bracket note options. In Settings › Personalization you decide which bracket notes get which color: you can change or delete the built-in “CUTSCENE” and “FOOTAGE” rules and add new ones such as “[MUSIC:]”. The colors apply in the editor, the teleprompter and the Word export','New: a Guide tab. Every feature is explained under short headings in all six app languages','Notes now keep their own colors when exported to Word']},
 {v:'3.1',tr:['Seslendirme: yazının konumu artık hiçbir durumda oynamıyor. Kontrol çubuğu her ekran boyutunda metnin üstüne biner; kamera açılıp kapanırken de metin yerinde kalır (önceden ekranın üstüne doğru zıplıyordu)','Seslendirme (telefon): kontrol çubuğu yumuşak bir animasyonla açılıp kapanıyor','Saydam cam baştan yapıldı (macOS/iOS “Liquid Glass”): yüzen cam kenar çubuğu ve üst çubuk, kenarlarda köşegen parlayan ışık, arama kutusu, seçim kutuları, anahtarlar ve kaydırıcılar dahil her yüzey cam','Dokunduğunda ya da imleci gezdirdiğinde camın üstünde ışık seni izliyor, düğmeler basınca yaylanıyor, kaydırıcılar tema renginde doluyor','Altı tema rengi ve açık/koyu temayla uyumlu çalışıyor'],en:['Teleprompter: the text position no longer moves in any situation. The control bar overlaps the text at every screen size, and the text stays put when the camera turns on or off (it used to jump toward the top of the screen)','Teleprompter (phone): the control bar opens and closes with a smooth animation','The Clear glass was rebuilt (macOS/iOS “Liquid Glass”): a floating glass sidebar and top bar, diagonal specular edges, and every surface is glass, including the search box, selection tiles, switches and sliders','A highlight follows your finger or pointer on the glass, buttons spring when pressed, and sliders fill with the theme color','Works with all six theme colors and light/dark mode']},
 {v:'3.0',tr:['Seslendirme (telefon): kontrol çubuğu açılıp kapanırken yazı artık kaymıyor; çubuk metnin üstüne biner, metnin konumu sabit kalır','Saydam cam malzemesi yenilendi: Apple’daki gibi bulanık, doygun ve kenarı ışıklı sıvı cam; kartlar, kenar çubuğu, ayar paneli, düğmeler, anahtarlar ve kaydırıcılar buna uyar','Altı tema rengi ve açık/koyu tema ile uyumlu: arka plandaki renk akışı seçtiğin renge göre değişir','Telefonda daha hafif: bulanıklık azaltıldı ve arka plan animasyonu kapatıldı; “saydamlığı azalt” ayarı açık cihazlarda mat görünüme dönülür'],en:['Teleprompter (phone): the text no longer moves when the control bar opens or closes; the bar overlaps the text so its position stays fixed','The Clear glass material was rebuilt: blurred, saturated glass with bright specular edges like Apple’s; cards, sidebar, settings panel, buttons, switches and sliders follow it','Works with all six theme colors and light/dark mode: the colorful background flow follows your chosen color','Lighter on phones: less blur and the background animation is off; devices with “reduce transparency” fall back to a matte look']},
