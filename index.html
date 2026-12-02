@@ -410,7 +410,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
  [data-glass=clear] .mb{top:calc(env(safe-area-inset-top) + 8px);left:10px;right:10px;padding:8px 12px;border-radius:24px}
 }
 /* küçük yüzeyler ve kontroller: aynı cam, yönlü ışık kenarı, dokunuşu izleyen parlama */
-[data-glass=clear] :is(.opt,.tg,.mini,.in,.qs,select,.seg,.pcard,.box,.tags,.tw,.vpre,.av){background:linear-gradient(160deg,var(--gbg),var(--gbg2));border:1px solid var(--gmid);box-shadow:inset 1.5px 1.5px 1px -1px var(--gtop),inset -1.5px -1.5px 1px -1px var(--gbot),inset 0 0 16px var(--glow),var(--gsm)}
+[data-glass=clear] :is(.opt,.tg,.mini,.in,.qs,select,.seg,.pcard,.box,.tags,.tw,.vpre,.av,.gd){background:linear-gradient(160deg,var(--gbg),var(--gbg2));border:1px solid var(--gmid);box-shadow:inset 1.5px 1.5px 1px -1px var(--gtop),inset -1.5px -1.5px 1px -1px var(--gbot),inset 0 0 16px var(--glow),var(--gsm)}
 [data-glass=clear] :is(.opt,.tg,.mini,.qs,select){background:var(--shine),linear-gradient(160deg,var(--gbg),var(--gbg2))}
 [data-glass=clear] .mini{border-radius:99px}
 [data-glass=clear] :is(.in,.qs,select){border-radius:14px}
@@ -445,6 +445,27 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 [data-glass=clear] .tp:not(.cam) .tpc,[data-glass=clear] .tp:not(.cam) .tpc :is(.tg,.mini,label){color:var(--txt)}
 @media(max-width:860px){[data-glass=clear] body::after{animation:none}[data-glass=clear] :is(.sb,.card,.pn,.camb,.toast,.fab,.mb){-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}}
 @media(prefers-reduced-transparency:reduce){[data-glass=clear] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}[data-glass=clear] :is(.sb,.card,.pn,.camb,.toast,.fab,.mb){background:var(--card)}[data-glass=clear] :is(.card,.pn,.camb,.sb,.toast,.fab,.mb)::before{display:none}}
+/* v3.2 köşeli parantez kuralları + kılavuz */
+.toast{width:max-content}
+.hl mark.nc{background:color-mix(in srgb,var(--bc) 30%,transparent)}
+.nt.nc{color:var(--bc);font-weight:700}
+.brl{display:grid;gap:8px}
+.brr{display:flex;align-items:center;gap:8px}
+.brr .brk{flex:1;min-width:0;margin:0;font-weight:700;letter-spacing:.01em;border-radius:12px}
+.brc{position:relative;flex:none;width:38px;height:38px;border-radius:50%;border:2px solid color-mix(in srgb,var(--txt) 30%,transparent);overflow:hidden;cursor:pointer;box-shadow:0 2px 8px #0003}
+.brc input{position:absolute;left:-8px;top:-8px;width:60px;height:60px;opacity:0;cursor:pointer;padding:0;border:0}
+.brr .brt{flex:none;width:36px;height:36px;padding:0;border-radius:50%;font-size:15px;display:grid;place-items:center}
+.brx{flex:none;width:34px;height:34px;border-radius:50%;color:var(--mut);font-size:15px;transition:.25s}
+.brx:hover{background:#ff3b3025;color:#ff5b50}
+.gd{border:1px solid var(--bd);border-radius:18px;background:color-mix(in srgb,var(--txt) 4%,transparent);margin-bottom:10px;overflow:hidden}
+.gd summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;font-size:15px;display:flex;align-items:center}
+.gd summary::-webkit-details-marker{display:none}
+.gd summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .3s var(--ios)}
+.gd[open] summary::after{transform:rotate(-135deg)}
+.gdb{padding:0 16px 14px}
+.gdb ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:1.7}
+.gdb li{margin:5px 0}
+.gdb b{color:var(--txt)}
 </style>
 <script>
 /* v3.1 Saydam cam: kaydırıcı dolgusu ve dokunuşu izleyen ışık (yalnızca görünüm; veriye dokunmaz) */
@@ -496,6 +517,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
     <div class="sh" data-i="s_glass"></div><div class="box g2" id="gls"></div>
     <div class="sh" data-i="s_mode"></div><div class="box g2" id="mds"></div>
     <div class="sh" data-i="s_ed"></div><div class="box"><div class="row"><span data-i="fsz"></span><input type="range" id="fs" min="14" max="26"></div><div class="row"><span data-i="intro"></span><button class="ios" id="itg" role="switch"><i></i></button></div></div>
+    <div class="sh" data-i="s_br"></div><div class="box" id="brb"><p class="hint" data-i="br_h"></p><div class="brl" id="brl"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="mini" id="bra" data-i="br_add"></button><button class="mini" id="brr" data-i="br_reset"></button></div></div>
    </section>
     <section class="pg" data-p="sn"><div class="sh" data-i="avh"></div><div class="box">
      <div class="row"><span data-i="avcam"></span><select class="in" id="avc" style="width:auto;max-width:62%;margin:0"></select></div>
@@ -520,7 +542,8 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
      <div class="row"><span data-i="avgrid"></span><button class="ios" id="avg" role="switch"><i></i></button></div>
      <p class="hint" data-i="avctld"></p></div>
      <div class="sh" data-i="sound"></div><div class="box"><div class="row"><span data-i="sound"></span><button class="ios" id="snd" role="switch"><i></i></button></div><div class="row"><span data-i="vol"></span><input type="range" id="vol" min="0" max="100"></div></div></section>
-   <section class="pg" data-p="lg"><div class="sh" data-i="lang"></div><div class="box g3" id="lgo"></div></section>
+   <section class="pg" data-p="hp"><div id="gdc"></div></section>
+    <section class="pg" data-p="lg"><div class="sh" data-i="lang"></div><div class="box g3" id="lgo"></div></section>
    <section class="pg" data-p="bk"><div class="sh" data-i="t_bk"></div><div class="box g2"><button class="opt" id="exp"><span class="ic">💾</span><b data-i="exp"></b><small data-i="bkh"></small></button><button class="opt" id="imp"><span class="ic">📂</span><b data-i="imp"></b><small data-i="bkh2"></small></button><input type="file" id="impf" accept=".json" hidden></div>
     <div id="gdb" style="display:none"><div class="sh" data-i="gdr"></div><div class="box"><button class="opt" id="gcn"><span class="ic">☁️</span><b data-i="gcn"></b><small data-i="gcnd"></small></button><div id="gcx" style="display:none"><p class="hint" id="gst" style="margin-bottom:10px"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" id="gsn" data-i="gsn"></button><button class="mini" id="gdc" data-i="gdc"></button></div></div></div><p class="hint" data-i="gpoph" style="margin:8px 4px 0"></p></div>
     <div class="sh" data-i="abk"></div><div class="box"><div class="row"><span data-i="abk"></span><button class="ios" id="abk" role="switch"><i></i></button></div><div class="row"><button class="mini" id="abf" data-i="abf"></button><span id="abd" style="font-size:12px"></span></div><div class="row"><button class="mini" id="abn" data-i="abn"></button><span style="font-size:12px"><span data-i="abl"></span>: <b id="abt"></b></span></div>
@@ -532,7 +555,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='3.1';
+const VER='3.2';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -830,8 +853,21 @@ function clean(d){const o={},S1=(v,n)=>typeof v==='string'?v.slice(0,n):'',A=a=>
  const p=d.pf&&typeof d.pf==='object'?d.pf:{};o.pf={name:S1(p.name,40),ch:S1(p.ch,60)};if(sImg(p.img))o.pf.img=p.img;
  if(L.some(l=>l[0]===d.lang))o.lang=d.lang;if(['dark','light'].includes(d.mode))o.mode=d.mode;if(ACC.some(a=>a[0]===d.acc))o.acc=d.acc;if(['mat','clear'].includes(d.glass))o.glass=d.glass;
  if(typeof d.fs==='number')o.fs=Math.min(26,Math.max(14,d.fs));if(typeof d.vol==='number')o.vol=Math.min(100,Math.max(0,d.vol));if([5,10,20,30].includes(d.abi))o.abi=d.abi;['snd','intro'].forEach(k=>{if(typeof d[k]==='boolean')o[k]=d[k]});
+ if(Array.isArray(d.br))o.br=d.br.slice(0,40).filter(r=>r&&typeof r==='object'&&typeof r.k==='string').map((r,i)=>({id:typeof r.id==='string'&&/^[\w-]{1,40}$/.test(r.id)?r.id:'r'+i,k:r.k.slice(0,40),c:r.c==='acc'||r.c==='vn'||HEX.test(r.c)?r.c:'acc',d:r.d==='a'||r.d==='g'?r.d:''}));
  return o}
-const ntype=m=>{const k=m.slice(1).trim().toLocaleLowerCase('tr');return /^(ara\s*sahne|cutscene|interlude|zwischensequenz|間奏|幕间|컷신)/.test(k)?'a':/^(görüntü|goruntu|footage|visual|b-roll|aufnahme|映像|画面|영상)/.test(k)?'g':'o'};
+/* köşeli parantez kuralları (Ayarlar › Kişiselleştirme) */
+const LEG={a:/^(ara\s*sahne|cutscene|interlude|zwischensequenz|間奏|幕间|컷신)/,g:/^(görüntü|goruntu|footage|visual|b-roll|aufnahme|映像|画面|영상)/};
+const HEX=/^#[0-9a-f]{6}$/i;
+const nrm=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('en').replace(/ı/g,'i');
+const brKey=k=>String(k||'').replace(/[\[\]]/g,'').trim().replace(/[:：]+$/,'').trim();
+const brDisp=k=>'['+String(k||'').replace(/[\[\]]/g,'').trim()+']';
+let _brC=null,HLR=null;
+const brDef=()=>[{id:'da',k:t('br_a'),c:'acc',d:'a'},{id:'dg',k:t('br_g'),c:'vn',d:'g'}];
+const brList=()=>Array.isArray(S.br)?S.br.filter(r=>r&&typeof r==='object'&&typeof r.k==='string'):brDef();
+function brComp(){if(_brC&&_brC.s===S.br&&_brC.l===S.lang)return _brC.r;const r=brList().map(x=>({p:nrm(brKey(x.k)),c:x.c==='acc'||x.c==='vn'||HEX.test(x.c)?x.c:'acc',d:x.d==='a'||x.d==='g'?x.d:''})).filter(x=>x.p||x.d);_brC={s:S.br,l:S.lang,r};return r}
+function nrule(m){const inner=m.slice(1,-1).trim().slice(0,80);if(!inner)return null;const lc=inner.toLocaleLowerCase('tr'),cn=nrm(inner);for(const r of brComp()){if(r.d&&LEG[r.d].test(lc))return r;if(r.p&&cn.startsWith(r.p)&&!(/[a-z0-9]$/.test(r.p)&&/^[a-z0-9]/.test(cn.slice(r.p.length))))return r}return null}
+function nattr(m,pre){const r=nrule(m);if(!r)return' class="'+pre+'no"';if(r.c==='acc')return' class="'+pre+'na"';if(r.c==='vn')return' class="'+pre+'ng"';return' class="'+pre+'nc" style="--bc:'+r.c+'"'}
+function brHex(c){if(HEX.test(c))return c;if(c==='vn'){const v=getComputedStyle(document.documentElement).getPropertyValue('--vn').trim();return HEX.test(v)?v:'#22d3ee'}return(ACC.find(a=>a[0]===(S.acc||'indigo'))||ACC[0])[1]}
 const qa=s=>esc(s).replace(/"/g,'&quot;');
 const DB=new Promise(r=>{try{const q=indexedDB.open('storydesk',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 const idbGet=async()=>{const d=await DB;return d?new Promise(r=>{const q=d.transaction('k').objectStore('k').get('S');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}):null};
@@ -900,7 +936,8 @@ function ed(){if(S.view==='i'){edIdea();return}
  $('#ttl').value=g.title;$('#ttl').placeholder=t('title');
  $('#txt').value=g.text;$('#txt').placeholder=t('ph');
  const dur=()=>{const d=mmss(secs($('#txt').value));document.querySelectorAll('.dur').forEach(e=>e.textContent=d)};
- const counts=()=>{const v=$('#txt').value,x=v.trim(),a=$('#txt');$('#cnt').textContent=(x?x.split(/\s+/).length:0)+' '+t('words')+' · '+x.length+' '+t('chars')+' · ⏱ '+mmss(secs(v));const h=$('#hl');h.innerHTML=esc(v).replace(/\[[^\]\n]*\]/g,m=>'<mark class="n'+ntype(m)+'">'+m+'</mark>')+'\u200b';h.style.paddingRight=(a.offsetWidth-a.clientWidth+6)+'px';h.scrollTop=a.scrollTop;dur()};
+ const counts=()=>{const v=$('#txt').value,x=v.trim(),a=$('#txt');$('#cnt').textContent=(x?x.split(/\s+/).length:0)+' '+t('words')+' · '+x.length+' '+t('chars')+' · ⏱ '+mmss(secs(v));const h=$('#hl');h.innerHTML=esc(v).replace(/\[[^\]\n]*\]/g,m=>'<mark'+nattr(m,'')+'>'+m+'</mark>')+'\u200b';h.style.paddingRight=(a.offsetWidth-a.clientWidth+6)+'px';h.scrollTop=a.scrollTop;dur()};
+ HLR=()=>{if($('#txt')&&$('#hl'))counts()};
  const media=()=>{
   $('#lg').innerHTML=g.logo?`<img src="${g.logo}" alt=""><span class="x" id="xl">×</span>`:t('logo');
   $('#th').innerHTML=g.thumb?`<img src="${g.thumb}" alt=""><span class="x" id="dt" title="${t('dlth')}" style="right:36px">⬇</span><span class="x" id="xt">×</span><b class="dur"></b>`:t('upth');
@@ -974,8 +1011,327 @@ let perr='';
 async function pickDir(){perr='';try{dirH=await showDirectoryPicker({mode:'readwrite'});try{await kset('dir',dirH)}catch(e){}return true}catch(e){perr=e.name||'err';return false}}
 function dlBk(){if(Date.now()-(S.lastBk||0)>864e5)$('#exp').click()}
 function abst(){bkst();const k=$('#abk');const on=!!(S.ab||S.abd);k.classList.toggle('on',on);k.setAttribute('aria-checked',on);$('#abd').textContent=S.ab&&dirH?dirH.name:S.abd?t('abdl'):'';$('#abt').textContent=S.lastBk?new Date(S.lastBk).toLocaleString(S.lang):t('abnone');if(!window.showDirectoryPicker)$('#abf').style.display='none';const q=$('#abi');q.innerHTML=[5,10,20,30].map(n=>`<option value="${n}">${n} ${t('abm')}</option>`).join('');q.value=String(S.abi||10);q.disabled=!S.ab;$('#abir').style.opacity=S.ab?'':'.45';$('#abdh').style.display=S.abd&&!S.ab?'':'none'}
+Object.assign(T,{
+s_br:['Köşeli parantez seçenekleri','Bracket note options','角括弧メモの設定','대괄호 메모 설정','Optionen für eckige Klammern','方括号备注设置'],
+br_h:['Metinde [köşeli parantez] içine yazdığın notlar, içi aşağıdaki yazılardan biriyle başlıyorsa seçtiğin renkle görünür. Büyük/küçük harf, Türkçe karakterler ve “:” önemli değil. Örnek: [MÜZİK:] kuralı, [MÜZİK: gerilim teması] notunu boyar. Kurallar yukarıdan aşağı denenir; hiçbirine uymayan notlar gri kalır.','Notes you write in [square brackets] are shown in the color you pick when they start with one of the texts below. Capitals, accents and the “:” don’t matter. Example: the rule [MUSIC:] colors the note [MUSIC: tense theme]. Rules are tried from top to bottom; notes that match none stay gray.','本文中の[角括弧]で書いたメモは、先頭が下のいずれかの文字で始まると、選んだ色で表示されます。大文字小文字や「:」は区別しません。例：ルール[音楽:]は、メモ[音楽: 緊張のテーマ]に色を付けます。ルールは上から順に判定され、どれにも一致しないメモはグレーのままです。','본문에서 [대괄호]로 쓴 메모는 아래 문구 중 하나로 시작하면 선택한 색으로 표시됩니다. 대소문자와 “:”는 구분하지 않습니다. 예: [음악:] 규칙은 [음악: 긴장감 있는 테마] 메모에 색을 입힙니다. 규칙은 위에서 아래로 확인하며, 어디에도 맞지 않는 메모는 회색으로 남습니다.','Notizen in [eckigen Klammern] erscheinen in der gewählten Farbe, wenn sie mit einem der Texte unten beginnen. Groß-/Kleinschreibung, Akzente und der „:“ sind egal. Beispiel: Die Regel [MUSIK:] färbt die Notiz [MUSIK: spannendes Thema]. Die Regeln werden von oben nach unten geprüft; Notizen ohne Treffer bleiben grau.','正文中用[方括号]写的备注，如果开头与下面某条规则相同，就会显示为你选的颜色。不区分大小写、重音和“:”。例如规则[音乐:]会给备注[音乐: 紧张的主题]上色。规则从上到下依次匹配，都不匹配的备注保持灰色。'],
+br_add:['Ekle','Add','追加','추가','Hinzufügen','添加'],
+br_reset:['Varsayılana dön','Reset to defaults','初期設定に戻す','기본값으로','Zurücksetzen','恢复默认'],
+br_ph:['[MÜZİK:]','[MUSIC:]','[音楽:]','[음악:]','[MUSIK:]','[音乐:]'],
+br_a:['ARA SAHNE:','CUTSCENE:','間奏:','컷신:','ZWISCHENSEQUENZ:','幕间:'],
+br_g:['GÖRÜNTÜ:','FOOTAGE:','映像:','영상:','AUFNAHME:','画面:'],
+br_col:['Renk seç','Pick a color','色を選ぶ','색 선택','Farbe wählen','选择颜色'],
+br_theme:['Tema rengini kullan','Use the theme color','テーマカラーを使う','테마 색 사용','Themenfarbe verwenden','使用主题色'],
+br_del:['Kuralı sil','Delete rule','ルールを削除','규칙 삭제','Regel löschen','删除规则'],
+br_empty:['Kural yok; tüm notlar gri görünür.','No rules; every note looks gray.','ルールがありません。すべてのメモがグレーで表示されます。','규칙이 없습니다. 모든 메모가 회색으로 표시됩니다.','Keine Regeln; alle Notizen sind grau.','没有规则，所有备注都显示为灰色。'],
+t_hp:['Kılavuz','Guide','ガイド','가이드','Anleitung','使用指南']
+});
+const GD={
+tr:[
+["Başlarken",[
+"Kenar çubuğundaki **{new}** düğmesiyle yeni bir hikaye aç. Başlığı yaz ve hikayeyi yazmaya başla; yazmayı bıraktıktan kısa süre sonra her şey kendiliğinden kaydedilir.",
+"Soldaki listeden bir oyun seç. Telefonda listeyi ☰ düğmesiyle açarsın.",
+"**{settings}** (⚙) ve çöp kutusu (🗑) kenar çubuğunun altında.",
+"Geniş ekranda üç sütun görürsün: solda durum ve yayın öncesi kontrol, ortada metin, sağda küçük resim ve YouTube bilgileri. Telefonda hepsi tek sütunda alt alta dizilir."]],
+["Metin yazma ve notlar",[
+"[Köşeli parantez] içine yazdığın her şey nottur. Notlar editörde ve seslendirme modunda renkli görünür, okuma süresi hesabına katılmaz ve **{exc}** ile kopyalarken metinden çıkarılır.",
+"Metnin altındaki satırda kelime sayısı, karakter sayısı ve ⏱ tahmini okuma süresi görünür (saniyede yaklaşık 2,5 kelime).",
+"Notun rengini, nasıl başladığı belirler; örneğin [ARA SAHNE: kapı açılır]. Kuralları **{t_pz}** › **{s_br}** bölümünden değiştirebilir, silebilir ya da yeni kural ekleyebilirsin.",
+"Hiçbir kurala uymayan notlar gri görünür."]],
+["Durum ve yayın öncesi kontrol",[
+"Durum kartında üç anahtar var: **{voice}**, **{edit}** ve **{pub}**. Listede küçük rozetler olarak görünürler ve liste filtresi bunlara göre çalışır.",
+"**{ckt}** altı maddedir: küçük resim, başlık ve açıklama, bölüm zaman damgaları, bitiş ekranı ve kartlar, müzik/telif kontrolü, altyazı. Başlıkta kaç maddenin tamam olduğu görünür."]],
+["YouTube bilgileri",[
+"**{thumb}**: kutuya tıklayıp resim yükle. ⬇ indirir, × kaldırır. Önizleme kartı videonun YouTube’da nasıl görüneceğini gösterir; 🌙/☀ düğmesi önizlemeyi koyu ya da açık yapar.",
+"**{vt}** (en fazla 100 karakter, 60’ı geçince sayaç turuncu olur), **{dt}**, **{ds}**, **{ser}** ve **{tag}** alanlarını doldur. Etiket eklemek için Enter ya da virgül kullan.",
+"Oyunun sol üstündeki logo kutusu, listede görünen küçük resmi belirler. **{t_pf}** bölümündeki fotoğrafın ve kanal adın önizlemede görünür."]],
+["Seslendirme modu ve kayıt",[
+"Editörün sağ altındaki kırmızı kayıt düğmesine bas: **{tele}** açılır. Yazı boyutunu ve hızı ayarla, **{notes}** düğmesiyle notları göster ya da gizle, sonra **{play}** düğmesine bas.",
+"Klavye: Boşluk başlatır/duraklatır, ↑ ve ↓ hızı değiştirir, Esc kapatır (kayıt sürüyorsa kaydı bitirir).",
+"**{cam}** kamerayı yazının arkasında gösterir; 🔄 ön ve arka kamera arasında geçer, **{camdim}** görüntüyü karartır. **{t_sn}** bölümünde 🎛 **{avctl}** (zoom, pozlama, odak, beyaz dengesi, fener; cihazın desteklediği kadar) ve ızgara çizgilerini de açabilirsin.",
+"**{camst}** kamerayı ve mikrofonu açar, 3-2-1 sayar, sonra kaydı ve yazının akışını birlikte başlatır. ⏸ ile duraklatır, sağ alttaki durdur düğmesiyle bitirirsin; ardından videoyu cihazına indirebileceğin bir pencere açılır. Mikrofon gerekir, sessiz kayıt yapılmaz.",
+"Telefonda kontrol çubuğu oka dokununca kapanır; oynat’a ya da kayda basınca kendiliğinden kapanır. Yazı yerinden oynamaz.",
+"Kamera, mikrofon, çözünürlük ve kalite seçenekleri **{t_sn}** bölümünde. **{avrecs}** açıksa yarım kalan bir kaydı **{rcman}** bölümünden kurtarabilirsin."]],
+["Sürüm geçmişi",[
+"Metnin üstündeki **{hist}** düğmesi eski sürümleri gösterir. Sürümler yazarken (en fazla yaklaşık iki dakikada bir) ve başka oyuna geçerken otomatik kaydedilir; son 40 sürüm saklanır.",
+"Bir sürümü seçip okuyabilir, **{restore}** diyerek geri alabilirsin. Geri almadan önce mevcut metnin de sürüm olarak saklanır; hiçbir şey kaybolmaz."]],
+["Fikirler",[
+"Listenin üstündeki **{vi}** sekmesine geç ve **{newi}** düğmesine bas. Bir fikrin başlığı, notu ve bağlantısı olur; ⭐ **{star}** işaretlenen fikirler listenin başında durur.",
+"**{toGame}** fikri oyuna çevirir: not ve bağlantı oyunun metnine [köşeli parantez] notu olarak taşınır, fikir listeden kalkar. Fikri silince **{undo}** seçeneği çıkar."]],
+["Arama, filtre ve sıralama",[
+"Arama kutusu başlık, YouTube başlığı, seri, etiket, açıklama ve hikaye metninin içinde arar; bulduğu yerden küçük bir alıntı gösterir.",
+"Filtre menüsünde **{all}**, **{draft}**, **{vr}**, **{rd}** ve **{pub}** var. Oyunlarda seri ya da etiket varsa iki menü daha çıkar.",
+"📅 düğmesi oyunları yayın tarihine göre (en erken önce) sıralar."]],
+["Dışa aktarma ve çöp kutusu",[
+"Metnin üstündeki **{ex}** düğmesi: **{exc}**, **{exf}**, **{ext}**, **{exw}**. Word dosyasında notlar kendi renkleriyle çıkar.",
+"Silinen oyun 30 gün boyunca çöp kutusunda (🗑) kalır; **{rest}** ile geri getirirsin. Silince çıkan bildirimde de **{undo}** var."]],
+["Yedekleme ve eşitleme",[
+"**{t_bk}** › **{exp}** her şeyi (görseller dahil) tek bir .json dosyasına yedekler; **{imp}** ile geri yüklersin.",
+"**{abk}**: Chrome ve Edge’de **{abf}** ile bir klasör seç; uygulama oraya 5, 10, 20 ya da 30 dakikada bir yedek yazar. Diğer tarayıcılarda günde bir kez indirme yedeği alınır. **{abn}** hemen yedekler. Kenar çubuğunun altındaki satır son yedeğin zamanını gösterir; yedek eskiyince turuncu olur.",
+"**{gcn}** (yalnızca web sürümü): verilerin kendi Google Drive’ındaki gizli bir klasörde durur ve cihazların arasında eşitlenir; **{gsn}** hemen eşitler. Aynı oyun iki cihazda değiştiyse hangisini tutacağını ya da ikisini birden tutmayı seçersin. Tema, renkler, dil ve köşeli parantez kuralları cihaza özeldir, eşitlenmez."]],
+["Kişiselleştirme",[
+"**{t_pz}** bölümünde altı vurgu renginden birini, **{g_mat}** ya da **{g_clr}** cam görünümünü ve açık ya da koyu temayı seçersin. **{fsz}** editördeki yazıyı büyütür ya da küçültür.",
+"**{s_br}**: her satır bir kuraldır. Notun başlangıcını yaz, örneğin [MÜZİK:], ve bir renk seç. Not, başlangıcı uyan ilk kuralın (yukarıdan aşağı) rengiyle görünür. 🎨 rengi tema rengine bağlar, ✕ kuralı siler, **{br_add}** yeni kural açar, **{br_reset}** iki hazır kuralı geri getirir.",
+"**{lang}** bölümünden altı dilden birini seç. **{sound}** ve ses seviyesi **{t_sn}** bölümünde."]],
+["Kurulum ve güncellemeler",[
+"Bilgisayarda Chrome/Edge’de adres çubuğundaki yükle simgesiyle, Android’de menüden “Ana ekrana ekle” ile, iPhone’da Safari’de Paylaş › Ana Ekrana Ekle ile kurarsın. Tarayıcı destekliyorsa **{t_bk}** bölümünde de **{inst}** düğmesi çıkar. Kurulunca çevrimdışı da çalışır.",
+"Yeni sürüm hazır olunca yenileme bildirimi çıkar. Ayarlar penceresinin sol altındaki sürüm yazısına dokunursan **{cl}** açılır."]]
+],
+en:[
+["Getting started",[
+"Press **{new}** in the sidebar to start a new story. Type a title and start writing; a moment after you stop typing, everything is saved automatically.",
+"Pick a game from the list on the left. On a phone, open the list with the ☰ button.",
+"**{settings}** (⚙) and the trash (🗑) are at the bottom of the sidebar.",
+"Wide screens show three columns: status and the pre-publish checklist on the left, the text in the middle, the thumbnail and YouTube details on the right. On a phone everything stacks in one column."]],
+["Writing and notes",[
+"Anything you write in [square brackets] is a note. Notes are colored in the editor and the teleprompter, are left out of the reading-time estimate, and are removed from the text when you use **{exc}**.",
+"The line under the text shows word and character counts and a ⏱ estimated reading time (about 2.5 words per second).",
+"A note’s color depends on how it starts, for example [CUTSCENE: door opens]. You can change or delete the rules, or add new ones, in **{t_pz}** › **{s_br}**.",
+"Notes that match no rule are gray."]],
+["Status and checklist",[
+"The status card has three switches: **{voice}**, **{edit}** and **{pub}**. They show as small badges in the list, and the list filter uses them.",
+"**{ckt}** has six items: thumbnail, title and description, chapter timestamps, end screen and cards, music/copyright check, subtitles. The heading shows how many are done."]],
+["YouTube details",[
+"**{thumb}**: click the box to upload an image. ⬇ downloads it and × removes it. The preview card shows how the video will look on YouTube; the 🌙/☀ button switches the preview between dark and light.",
+"Fill in **{vt}** (up to 100 characters; the counter turns orange after 60), **{dt}**, **{ds}**, **{ser}** and **{tag}**. Press Enter or comma to add a tag.",
+"The logo box at the top left of a game sets the small picture shown in the list. Your photo and channel name from **{t_pf}** appear in the preview."]],
+["Teleprompter and recording",[
+"Press the red record button at the bottom right of the editor to open **{tele}**. Set the text size and speed, show or hide notes with **{notes}**, then press **{play}**.",
+"Keyboard: Space starts or pauses, ↑ and ↓ change the speed, Esc closes (or ends a recording in progress).",
+"**{cam}** shows your camera behind the text. 🔄 switches between front and back cameras and **{camdim}** darkens the picture. In **{t_sn}** you can also switch on 🎛 **{avctl}** (zoom, exposure, focus, white balance, torch, as far as your device supports) and grid lines.",
+"**{camst}** opens the camera and microphone, counts 3-2-1, then starts recording and scrolling together. Use ⏸ to pause and the stop button at the bottom right to finish; a window then lets you download the video to your device. A microphone is required, silent recordings aren’t made.",
+"On a phone the control bar folds with the arrow, and folds by itself when you press play or start recording. The text doesn’t move.",
+"Camera, microphone, resolution and quality options are in **{t_sn}**. With **{avrecs}** on, an interrupted recording can be recovered from **{rcman}**."]],
+["Version history",[
+"The **{hist}** button above the text shows earlier versions. Versions are saved automatically while you write (at most about once every two minutes) and when you switch games; the last 40 are kept.",
+"Pick a version to read it, then press **{restore}**. Your current text is saved as a version first, so nothing is lost."]],
+["Ideas",[
+"Switch to **{vi}** at the top of the list and press **{newi}**. An idea has a title, a note and a link; ideas marked ⭐ **{star}** stay at the top.",
+"**{toGame}** turns the idea into a game: the note and link move into the text as [bracket] notes and the idea leaves the list. Deleting an idea offers **{undo}**."]],
+["Search, filter and sort",[
+"The search box looks through titles, YouTube titles, series, tags, descriptions and the story text itself, and shows a snippet of what it found.",
+"The filter menu has **{all}**, **{draft}**, **{vr}**, **{rd}** and **{pub}**. When games have a series or tags, two more menus appear.",
+"The 📅 button sorts games by publish date (earliest first)."]],
+["Export and trash",[
+"**{ex}** above the text: **{exc}**, **{exf}**, **{ext}**, **{exw}**. In the Word file the notes come out in their own colors.",
+"Deleted games stay in the trash (🗑) for 30 days and come back with **{rest}**. The notice right after deleting also has **{undo}**."]],
+["Backup and sync",[
+"**{t_bk}** › **{exp}** saves everything, images included, into a single .json file; **{imp}** brings it back.",
+"**{abk}**: in Chrome and Edge, pick a folder with **{abf}** and the app writes a backup there every 5, 10, 20 or 30 minutes. In other browsers it downloads a backup once a day. **{abn}** backs up immediately. The line at the bottom of the sidebar shows when the last backup was made and turns orange when it gets old.",
+"**{gcn}** (web version only): your data is kept in a hidden folder in your own Google Drive and synced across devices; **{gsn}** syncs right away. If the same game changed on two devices, you choose which version to keep, or keep both. Theme, colors, language and bracket rules are per device and aren’t synced."]],
+["Personalization",[
+"In **{t_pz}** you pick one of six accent colors, **{g_mat}** or **{g_clr}** glass, and light or dark mode. **{fsz}** changes the text size in the editor.",
+"**{s_br}**: each row is a rule. Type how a note starts, for example [MUSIC:], and pick a color. A note is shown in the color of the first rule (top to bottom) that its beginning matches. 🎨 ties the color to the theme color, ✕ deletes the rule, **{br_add}** adds a new one and **{br_reset}** brings back the two default rules.",
+"Choose one of six languages in **{lang}**. **{sound}** and volume are in **{t_sn}**."]],
+["Install and updates",[
+"On a computer, install with the install icon in the Chrome/Edge address bar; on Android use “Add to Home screen” in the menu; on iPhone use Share › Add to Home Screen in Safari. When your browser supports it, an **{inst}** button also appears under **{t_bk}**. Once installed, it works offline too.",
+"When a new version is ready, a reload notice appears. Tap the version label at the bottom left of the settings window to open **{cl}**."]]
+],
+ja:[
+["はじめに",[
+"サイドバーの**{new}**ボタンで新しいストーリーを作ります。タイトルを入力して書き始めると、入力をやめた少し後に自動で保存されます。",
+"左のリストからゲームを選びます。スマホでは☰ボタンでリストを開きます。",
+"**{settings}**（⚙）とゴミ箱（🗑）はサイドバーの下にあります。",
+"広い画面では3列表示です。左に進行状況と公開前チェック、中央に本文、右にサムネイルとYouTube情報が並びます。スマホでは1列に縦に並びます。"]],
+["本文とメモ",[
+"[角括弧]の中に書いたものはメモです。メモはエディターと読み上げモードで色付きで表示され、読み上げ時間の計算には含まれず、**{exc}**ではテキストから取り除かれます。",
+"本文の下に、単語数・文字数と⏱読み上げ時間の目安が表示されます（1秒あたり約2.5語）。",
+"メモの色は書き出しで決まります。例：[間奏: ドアが開く]。ルールの変更・削除・追加は**{t_pz}** › **{s_br}**で行えます。",
+"どのルールにも当てはまらないメモはグレーで表示されます。"]],
+["進行状況と公開前チェック",[
+"進行状況カードには**{voice}**、**{edit}**、**{pub}**の3つのスイッチがあります。リストに小さなバッジとして表示され、リストの絞り込みにも使われます。",
+"**{ckt}**は6項目です：サムネイル、タイトルと説明、チャプターのタイムスタンプ、終了画面とカード、音楽・著作権の確認、字幕。見出しに完了数が表示されます。"]],
+["YouTube情報",[
+"**{thumb}**：枠をクリックして画像をアップロードします。⬇でダウンロード、×で削除。プレビューカードでYouTube上の見た目を確認でき、🌙/☀でプレビューを暗い/明るいに切り替えます。",
+"**{vt}**（最大100文字、60文字を超えるとカウンターがオレンジになります）、**{dt}**、**{ds}**、**{ser}**、**{tag}**を入力します。タグはEnterまたはカンマで追加します。",
+"ゲームの左上のロゴ欄は、リストに表示される小さな画像になります。**{t_pf}**の写真とチャンネル名はプレビューに表示されます。"]],
+["読み上げモードと録画",[
+"エディターの右下の赤い録画ボタンを押すと**{tele}**が開きます。文字サイズと速度を調整し、**{notes}**ボタンでメモの表示/非表示を切り替えて、**{play}**を押します。",
+"キーボード：スペースで開始/一時停止、↑と↓で速度変更、Escで閉じる（録画中は録画を終了）。",
+"**{cam}**は文字の後ろにカメラ映像を表示します。🔄で前面/背面を切り替え、**{camdim}**で映像を暗くします。**{t_sn}**では、🎛**{avctl}**（ズーム、露出、フォーカス、ホワイトバランス、ライト。端末が対応する範囲）とグリッド線もオンにできます。",
+"**{camst}**はカメラとマイクを起動し、3・2・1とカウントしてから録画と文字のスクロールを同時に始めます。⏸で一時停止、右下の停止ボタンで終了すると、動画を端末に保存できる画面が開きます。マイクが必要で、無音の録画はできません。",
+"スマホでは、操作バーは矢印で折りたたまれ、再生を押したり録画を始めたりすると自動で折りたたまれます。文字の位置は動きません。",
+"カメラ、マイク、解像度、画質の設定は**{t_sn}**にあります。**{avrecs}**をオンにしておくと、中断した録画を**{rcman}**から復元できます。"]],
+["バージョン履歴",[
+"本文の上の**{hist}**ボタンで過去のバージョンを見られます。バージョンは書いている間（約2分に1回まで）とゲームを切り替えるときに自動保存され、最新の40件が残ります。",
+"バージョンを選んで内容を読み、**{restore}**で戻せます。戻す前に現在の本文もバージョンとして保存されるので、何も失われません。"]],
+["アイデア",[
+"リスト上部の**{vi}**タブに切り替えて**{newi}**を押します。アイデアにはタイトル、メモ、リンクがあり、⭐**{star}**を付けたものはリストの先頭に並びます。",
+"**{toGame}**でアイデアがゲームになります。メモとリンクは[角括弧]のメモとして本文に移り、アイデアはリストから消えます。アイデアを削除すると**{undo}**が表示されます。"]],
+["検索・絞り込み・並べ替え",[
+"検索ボックスは、タイトル、YouTubeタイトル、シリーズ、タグ、説明、ストーリー本文の中を探し、見つかった箇所の抜粋を表示します。",
+"絞り込みメニューには**{all}**、**{draft}**、**{vr}**、**{rd}**、**{pub}**があります。シリーズやタグがあると、さらに2つのメニューが表示されます。",
+"📅ボタンでゲームを公開日順（早い順）に並べ替えます。"]],
+["書き出しとゴミ箱",[
+"本文の上の**{ex}**：**{exc}**、**{exf}**、**{ext}**、**{exw}**。Wordファイルではメモがそれぞれの色で出力されます。",
+"削除したゲームは30日間ゴミ箱（🗑）に残り、**{rest}**で戻せます。削除直後の通知には**{undo}**もあります。"]],
+["バックアップと同期",[
+"**{t_bk}** › **{exp}**は、画像を含むすべてを1つの.jsonファイルにバックアップし、**{imp}**で復元します。",
+"**{abk}**：ChromeとEdgeでは**{abf}**でフォルダーを選ぶと、5・10・20・30分ごとにそこへバックアップが保存されます。ほかのブラウザーでは1日1回、ダウンロード形式のバックアップを取ります。**{abn}**はすぐにバックアップします。サイドバー下の行に最後のバックアップ時刻が表示され、古くなるとオレンジになります。",
+"**{gcn}**（Web版のみ）：データはあなた自身のGoogle Drive内の非表示フォルダーに保存され、端末間で同期されます。**{gsn}**ですぐに同期できます。同じゲームを2台で変更した場合は、どちらを残すか、両方残すかを選びます。テーマ・色・言語・角括弧ルールは端末ごとの設定で、同期されません。"]],
+["カスタマイズ",[
+"**{t_pz}**では、6色のアクセントカラー、**{g_mat}**または**{g_clr}**のガラス表現、ライト/ダークモードを選べます。**{fsz}**でエディターの文字サイズを変えられます。",
+"**{s_br}**：1行が1つのルールです。メモの書き出し（例：[音楽:]）を入力して色を選びます。メモは、書き出しが一致した最初のルール（上から順）の色で表示されます。🎨で色をテーマカラーに連動させ、✕でルールを削除、**{br_add}**で新しいルール、**{br_reset}**で2つの初期ルールに戻します。",
+"**{lang}**で6つの言語から選べます。**{sound}**と音量は**{t_sn}**にあります。"]],
+["インストールとアップデート",[
+"PCではChrome/Edgeのアドレスバーのインストールアイコン、Androidではメニューの「ホーム画面に追加」、iPhoneではSafariの共有 › ホーム画面に追加でインストールできます。ブラウザーが対応していれば**{t_bk}**に**{inst}**ボタンも表示されます。インストール後はオフラインでも動作します。",
+"新しいバージョンが用意されると再読み込みの通知が出ます。設定画面の左下のバージョン表示をタップすると**{cl}**が開きます。"]]
+],
+ko:[
+["시작하기",[
+"사이드바의 **{new}** 버튼으로 새 이야기를 만듭니다. 제목을 쓰고 이야기를 쓰기 시작하면, 입력을 멈춘 뒤 잠시 후 모든 내용이 자동 저장됩니다.",
+"왼쪽 목록에서 게임을 선택합니다. 휴대폰에서는 ☰ 버튼으로 목록을 엽니다.",
+"**{settings}**(⚙)와 휴지통(🗑)은 사이드바 아래에 있습니다.",
+"넓은 화면에서는 3단으로 보입니다. 왼쪽에 진행 상태와 게시 전 점검, 가운데에 본문, 오른쪽에 썸네일과 YouTube 정보가 있습니다. 휴대폰에서는 한 줄로 위아래로 쌓입니다."]],
+["본문 쓰기와 메모",[
+"[대괄호] 안에 쓴 내용은 모두 메모입니다. 메모는 편집기와 낭독 모드에서 색으로 표시되고, 읽는 시간 계산에서 제외되며, **{exc}**로 복사할 때 본문에서 빠집니다.",
+"본문 아래에 단어 수, 글자 수, ⏱ 예상 읽기 시간이 표시됩니다(초당 약 2.5단어).",
+"메모의 색은 시작하는 말로 정해집니다. 예: [컷신: 문이 열린다]. 규칙은 **{t_pz}** › **{s_br}**에서 바꾸거나 삭제하거나 새로 추가할 수 있습니다.",
+"어떤 규칙에도 맞지 않는 메모는 회색으로 표시됩니다."]],
+["진행 상태와 게시 전 점검",[
+"상태 카드에는 **{voice}**, **{edit}**, **{pub}** 세 개의 스위치가 있습니다. 목록에 작은 배지로 표시되며 목록 필터에도 쓰입니다.",
+"**{ckt}**은 여섯 항목입니다: 썸네일, 제목과 설명, 챕터 타임스탬프, 엔딩 화면과 카드, 음악/저작권 확인, 자막. 제목에 완료한 항목 수가 표시됩니다."]],
+["YouTube 정보",[
+"**{thumb}**: 상자를 눌러 이미지를 올립니다. ⬇는 다운로드, ×는 삭제입니다. 미리보기 카드로 YouTube에서의 모습을 확인할 수 있고, 🌙/☀ 버튼으로 미리보기를 어둡게/밝게 바꿉니다.",
+"**{vt}**(최대 100자, 60자를 넘으면 카운터가 주황색이 됩니다), **{dt}**, **{ds}**, **{ser}**, **{tag}**를 입력합니다. 태그는 Enter나 쉼표로 추가합니다.",
+"게임 왼쪽 위의 로고 칸은 목록에 보이는 작은 이미지가 됩니다. **{t_pf}**의 사진과 채널 이름은 미리보기에 표시됩니다."]],
+["낭독 모드와 녹화",[
+"편집기 오른쪽 아래의 빨간 녹화 버튼을 누르면 **{tele}**가 열립니다. 글자 크기와 속도를 조절하고, **{notes}** 버튼으로 메모를 보이거나 숨긴 뒤 **{play}**를 누릅니다.",
+"키보드: 스페이스바는 시작/일시정지, ↑와 ↓는 속도 변경, Esc는 닫기(녹화 중이면 녹화 종료)입니다.",
+"**{cam}**은 글자 뒤에 카메라 화면을 보여 줍니다. 🔄로 전면/후면을 바꾸고, **{camdim}**으로 화면을 어둡게 합니다. **{t_sn}**에서 🎛 **{avctl}**(줌, 노출, 초점, 화이트 밸런스, 손전등. 기기가 지원하는 범위)와 격자선도 켤 수 있습니다.",
+"**{camst}**은 카메라와 마이크를 켜고 3-2-1을 센 뒤 녹화와 글자 스크롤을 함께 시작합니다. ⏸로 일시정지하고 오른쪽 아래 정지 버튼으로 끝내면, 영상을 기기에 저장할 수 있는 창이 열립니다. 마이크가 필요하며 소리 없는 녹화는 하지 않습니다.",
+"휴대폰에서는 화살표를 눌러 컨트롤 바를 접을 수 있고, 재생을 누르거나 녹화를 시작하면 자동으로 접힙니다. 글자 위치는 움직이지 않습니다.",
+"카메라, 마이크, 해상도, 화질 옵션은 **{t_sn}**에 있습니다. **{avrecs}**를 켜 두면 중단된 녹화를 **{rcman}**에서 복구할 수 있습니다."]],
+["버전 기록",[
+"본문 위의 **{hist}** 버튼으로 이전 버전을 볼 수 있습니다. 버전은 글을 쓰는 동안(약 2분에 한 번 이하)과 다른 게임으로 넘어갈 때 자동 저장되며, 최근 40개가 남습니다.",
+"버전을 골라 읽어 본 뒤 **{restore}**를 누르면 되돌릴 수 있습니다. 되돌리기 전에 현재 본문도 버전으로 저장되므로 잃는 것이 없습니다."]],
+["아이디어",[
+"목록 위의 **{vi}** 탭으로 바꾸고 **{newi}**를 누릅니다. 아이디어에는 제목, 메모, 링크가 있고, ⭐ **{star}**로 표시한 것은 목록 맨 위에 옵니다.",
+"**{toGame}**을 누르면 아이디어가 게임이 됩니다. 메모와 링크는 [대괄호] 메모로 본문에 들어가고 아이디어는 목록에서 사라집니다. 아이디어를 삭제하면 **{undo}**가 나타납니다."]],
+["검색, 필터, 정렬",[
+"검색창은 제목, YouTube 제목, 시리즈, 태그, 설명, 이야기 본문 안을 찾고 찾은 부분의 발췌를 보여 줍니다.",
+"필터 메뉴에는 **{all}**, **{draft}**, **{vr}**, **{rd}**, **{pub}**가 있습니다. 게임에 시리즈나 태그가 있으면 메뉴가 두 개 더 나타납니다.",
+"📅 버튼은 게임을 게시일 순(빠른 날짜부터)으로 정렬합니다."]],
+["내보내기와 휴지통",[
+"본문 위의 **{ex}**: **{exc}**, **{exf}**, **{ext}**, **{exw}**. Word 파일에서는 메모가 각자의 색으로 나옵니다.",
+"삭제한 게임은 30일 동안 휴지통(🗑)에 남으며 **{rest}**로 되살릴 수 있습니다. 삭제 직후 알림에도 **{undo}**가 있습니다."]],
+["백업과 동기화",[
+"**{t_bk}** › **{exp}**는 이미지를 포함한 모든 것을 하나의 .json 파일로 백업하고, **{imp}**로 복원합니다.",
+"**{abk}**: Chrome과 Edge에서는 **{abf}**로 폴더를 고르면 5, 10, 20, 30분마다 그곳에 백업이 저장됩니다. 다른 브라우저에서는 하루에 한 번 다운로드 백업을 받습니다. **{abn}**은 바로 백업합니다. 사이드바 아래 줄에 마지막 백업 시각이 표시되고, 오래되면 주황색이 됩니다.",
+"**{gcn}**(웹 버전만): 데이터는 내 Google Drive의 숨겨진 폴더에 저장되고 기기 간에 동기화됩니다. **{gsn}**으로 바로 동기화합니다. 같은 게임을 두 기기에서 바꿨다면 어느 쪽을 남길지, 둘 다 남길지 고릅니다. 테마, 색, 언어, 대괄호 규칙은 기기별 설정이라 동기화되지 않습니다."]],
+["맞춤 설정",[
+"**{t_pz}**에서 여섯 가지 강조 색 중 하나, **{g_mat}** 또는 **{g_clr}** 유리 질감, 라이트/다크 모드를 고릅니다. **{fsz}**는 편집기 글자 크기를 바꿉니다.",
+"**{s_br}**: 한 줄이 규칙 하나입니다. 메모의 시작 문구(예: [음악:])를 쓰고 색을 고르세요. 메모는 시작 문구가 맞는 첫 번째 규칙(위에서 아래로)의 색으로 표시됩니다. 🎨는 색을 테마 색에 연결하고, ✕는 규칙을 삭제하며, **{br_add}**는 새 규칙을 추가하고, **{br_reset}**은 기본 규칙 두 개를 되돌립니다.",
+"**{lang}**에서 여섯 언어 중 하나를 고릅니다. **{sound}**와 볼륨은 **{t_sn}**에 있습니다."]],
+["설치와 업데이트",[
+"컴퓨터의 Chrome/Edge에서는 주소창의 설치 아이콘, Android에서는 메뉴의 “홈 화면에 추가”, iPhone에서는 Safari의 공유 › 홈 화면에 추가로 설치합니다. 브라우저가 지원하면 **{t_bk}**에 **{inst}** 버튼도 나타납니다. 설치하면 오프라인에서도 작동합니다.",
+"새 버전이 준비되면 새로고침 알림이 나타납니다. 설정 창 왼쪽 아래의 버전 표시를 누르면 **{cl}**가 열립니다."]]
+],
+de:[
+["Erste Schritte",[
+"Mit **{new}** in der Seitenleiste legst du eine neue Story an. Gib einen Titel ein und schreib los; kurz nachdem du aufhörst zu tippen, wird alles automatisch gespeichert.",
+"Wähle links in der Liste ein Spiel aus. Auf dem Handy öffnest du die Liste mit der Schaltfläche ☰.",
+"**{settings}** (⚙) und der Papierkorb (🗑) befinden sich unten in der Seitenleiste.",
+"Auf breiten Bildschirmen siehst du drei Spalten: links Status und Checkliste vor der Veröffentlichung, in der Mitte der Text, rechts Vorschaubild und YouTube-Angaben. Auf dem Handy stehen alle untereinander in einer Spalte."]],
+["Schreiben und Notizen",[
+"Alles in [eckigen Klammern] ist eine Notiz. Notizen werden im Editor und im Sprechermodus farbig angezeigt, zählen nicht zur Lesezeit und werden bei **{exc}** aus dem Text entfernt.",
+"Unter dem Text stehen Wort- und Zeichenzahl sowie die geschätzte Lesezeit ⏱ (etwa 2,5 Wörter pro Sekunde).",
+"Die Farbe einer Notiz hängt davon ab, womit sie beginnt, z. B. [ZWISCHENSEQUENZ: Tür öffnet sich]. Die Regeln änderst, löschst oder ergänzt du unter **{t_pz}** › **{s_br}**.",
+"Notizen, die zu keiner Regel passen, sind grau."]],
+["Status und Checkliste",[
+"Die Statuskarte hat drei Schalter: **{voice}**, **{edit}** und **{pub}**. Sie erscheinen als kleine Marken in der Liste und steuern den Listenfilter.",
+"**{ckt}** hat sechs Punkte: Vorschaubild, Titel und Beschreibung, Kapitel-Zeitmarken, Endbildschirm und Karten, Musik-/Urheberrechtsprüfung, Untertitel. In der Überschrift siehst du, wie viele erledigt sind."]],
+["YouTube-Angaben",[
+"**{thumb}**: Klicke auf das Feld, um ein Bild hochzuladen. ⬇ lädt es herunter, × entfernt es. Die Vorschaukarte zeigt, wie das Video auf YouTube aussieht; mit 🌙/☀ wechselst du zwischen dunkler und heller Vorschau.",
+"Fülle **{vt}** (höchstens 100 Zeichen, ab 60 wird der Zähler orange), **{dt}**, **{ds}**, **{ser}** und **{tag}** aus. Tags fügst du mit Enter oder Komma hinzu.",
+"Das Logo-Feld oben links im Spiel bestimmt das kleine Bild in der Liste. Dein Foto und der Kanalname aus **{t_pf}** erscheinen in der Vorschau."]],
+["Sprechermodus und Aufnahme",[
+"Der rote Aufnahmeknopf unten rechts im Editor öffnet **{tele}**. Stelle Schriftgröße und Tempo ein, blende mit **{notes}** die Notizen ein oder aus und drücke **{play}**.",
+"Tastatur: Leertaste startet/pausiert, ↑ und ↓ ändern das Tempo, Esc schließt (bei laufender Aufnahme beendet es sie).",
+"**{cam}** zeigt die Kamera hinter dem Text. Mit 🔄 wechselst du zwischen Front- und Rückkamera, **{camdim}** dunkelt das Bild ab. Unter **{t_sn}** kannst du außerdem 🎛 **{avctl}** (Zoom, Belichtung, Fokus, Weißabgleich, Taschenlampe – soweit das Gerät es unterstützt) und Hilfslinien einschalten.",
+"**{camst}** schaltet Kamera und Mikrofon ein, zählt 3-2-1 und startet dann Aufnahme und Textlauf gemeinsam. Mit ⏸ pausierst du, mit dem Stopp-Knopf unten rechts beendest du; danach öffnet sich ein Fenster, in dem du das Video auf dein Gerät laden kannst. Ein Mikrofon ist nötig, stumme Aufnahmen gibt es nicht.",
+"Auf dem Handy klappst du die Steuerleiste mit dem Pfeil ein; sie klappt auch von selbst ein, wenn du Start drückst oder aufnimmst. Der Text bleibt dabei an seinem Platz.",
+"Kamera, Mikrofon, Auflösung und Qualität stellst du unter **{t_sn}** ein. Ist **{avrecs}** aktiv, kannst du eine unterbrochene Aufnahme unter **{rcman}** wiederherstellen."]],
+["Versionsverlauf",[
+"Die Schaltfläche **{hist}** über dem Text zeigt frühere Versionen. Versionen werden beim Schreiben (höchstens etwa alle zwei Minuten) und beim Wechsel des Spiels automatisch gespeichert; die letzten 40 bleiben erhalten.",
+"Wähle eine Version, lies sie und drücke **{restore}**. Vorher wird dein aktueller Text ebenfalls als Version gesichert, es geht also nichts verloren."]],
+["Ideen",[
+"Wechsle oben in der Liste zu **{vi}** und drücke **{newi}**. Eine Idee hat Titel, Notiz und Link; mit ⭐ **{star}** markierte Ideen stehen oben.",
+"**{toGame}** macht aus der Idee ein Spiel: Notiz und Link wandern als [Klammer]-Notizen in den Text, die Idee verschwindet aus der Liste. Beim Löschen einer Idee erscheint **{undo}**."]],
+["Suchen, Filtern, Sortieren",[
+"Die Suche durchsucht Titel, YouTube-Titel, Serien, Tags, Beschreibungen und den Story-Text selbst und zeigt einen Ausschnitt der Fundstelle.",
+"Das Filtermenü bietet **{all}**, **{draft}**, **{vr}**, **{rd}** und **{pub}**. Haben Spiele eine Serie oder Tags, erscheinen zwei weitere Menüs.",
+"Die Schaltfläche 📅 sortiert die Spiele nach Veröffentlichungsdatum (frühestes zuerst)."]],
+["Export und Papierkorb",[
+"**{ex}** über dem Text: **{exc}**, **{exf}**, **{ext}**, **{exw}**. In der Word-Datei erscheinen die Notizen in ihren Farben.",
+"Gelöschte Spiele bleiben 30 Tage im Papierkorb (🗑); mit **{rest}** holst du sie zurück. Die Meldung direkt nach dem Löschen bietet ebenfalls **{undo}**."]],
+["Sicherung und Synchronisierung",[
+"**{t_bk}** › **{exp}** sichert alles inklusive Bildern in einer einzigen .json-Datei; mit **{imp}** stellst du sie wieder her.",
+"**{abk}**: In Chrome und Edge wählst du mit **{abf}** einen Ordner; die App legt dort alle 5, 10, 20 oder 30 Minuten eine Sicherung ab. In anderen Browsern wird einmal täglich eine Download-Sicherung erstellt. **{abn}** sichert sofort. Die Zeile unten in der Seitenleiste zeigt, wann die letzte Sicherung war, und wird orange, wenn sie alt ist.",
+"**{gcn}** (nur Web-Version): Deine Daten liegen in einem versteckten Ordner in deinem eigenen Google Drive und werden zwischen Geräten abgeglichen; **{gsn}** gleicht sofort ab. Wurde dasselbe Spiel auf zwei Geräten geändert, wählst du, welche Version bleibt – oder behältst beide. Design, Farben, Sprache und Klammer-Regeln gelten pro Gerät und werden nicht synchronisiert."]],
+["Anpassen",[
+"Unter **{t_pz}** wählst du eine von sechs Akzentfarben, das Glasmaterial **{g_mat}** oder **{g_clr}** sowie helles oder dunkles Design. **{fsz}** ändert die Schriftgröße im Editor.",
+"**{s_br}**: Jede Zeile ist eine Regel. Schreibe den Anfang der Notiz, z. B. [MUSIK:], und wähle eine Farbe. Eine Notiz erscheint in der Farbe der ersten Regel (von oben nach unten), zu deren Anfang sie passt. 🎨 koppelt die Farbe an die Themenfarbe, ✕ löscht die Regel, **{br_add}** legt eine neue an, **{br_reset}** stellt die zwei Standardregeln wieder her.",
+"Unter **{lang}** wählst du eine von sechs Sprachen. **{sound}** und Lautstärke findest du unter **{t_sn}**."]],
+["Installation und Updates",[
+"Am Computer installierst du die App in Chrome/Edge über das Installationssymbol in der Adressleiste, unter Android über „Zum Startbildschirm hinzufügen“, auf dem iPhone in Safari über Teilen › Zum Home-Bildschirm. Unterstützt der Browser es, erscheint auch unter **{t_bk}** die Schaltfläche **{inst}**. Danach funktioniert sie auch offline.",
+"Ist eine neue Version bereit, erscheint ein Hinweis zum Neuladen. Tippst du unten links im Einstellungsfenster auf die Versionsangabe, öffnen sich die **{cl}**."]]
+],
+zh:[
+["开始使用",[
+"点击侧边栏的**{new}**按钮新建一个故事。写上标题，开始写作；停止输入片刻后，所有内容都会自动保存。",
+"在左侧列表中选择一个游戏。手机上用☰按钮打开列表。",
+"**{settings}**（⚙）和垃圾桶（🗑）在侧边栏底部。",
+"宽屏下是三栏：左边是状态和发布前检查，中间是正文，右边是缩略图和YouTube信息。手机上全部纵向排成一列。"]],
+["写作与备注",[
+"写在[方括号]里的内容都是备注。备注在编辑器和配音模式中会显示为彩色，不计入朗读时长，使用**{exc}**复制时会从文本中去掉。",
+"正文下方显示字数、字符数和⏱预计朗读时长（约每秒2.5个词）。",
+"备注的颜色取决于它的开头，例如[幕间: 门打开]。你可以在**{t_pz}** › **{s_br}**中修改、删除规则或添加新规则。",
+"不符合任何规则的备注显示为灰色。"]],
+["状态与发布前检查",[
+"状态卡片有三个开关：**{voice}**、**{edit}**和**{pub}**。它们在列表中显示为小标记，列表筛选也基于它们。",
+"**{ckt}**共六项：缩略图、标题和简介、章节时间戳、片尾画面和卡片、音乐/版权检查、字幕。标题处会显示已完成的项数。"]],
+["YouTube信息",[
+"**{thumb}**：点击方框上传图片。⬇下载，×删除。预览卡片显示视频在YouTube上的样子，🌙/☀可在深色和浅色预览之间切换。",
+"填写**{vt}**（最多100个字符，超过60个字符计数器会变橙色）、**{dt}**、**{ds}**、**{ser}**和**{tag}**。添加标签请按回车或逗号。",
+"游戏左上角的标志框决定列表中显示的小图。**{t_pf}**中的头像和频道名称会显示在预览里。"]],
+["配音模式与录制",[
+"点击编辑器右下角的红色录制按钮即可打开**{tele}**。调整字号和速度，用**{notes}**按钮显示或隐藏备注，然后点击**{play}**。",
+"键盘：空格开始/暂停，↑和↓调节速度，Esc关闭（正在录制时会结束录制）。",
+"**{cam}**会在文字后面显示摄像头画面。🔄切换前后摄像头，**{camdim}**可调暗画面。在**{t_sn}**中还可以开启🎛**{avctl}**（缩放、曝光、对焦、白平衡、手电筒，取决于设备支持）和网格线。",
+"**{camst}**会打开摄像头和麦克风，倒数3-2-1后同时开始录制和文字滚动。用⏸暂停，点右下角的停止按钮结束，随后会弹出可把视频保存到设备的窗口。需要麦克风，不会录制无声视频。",
+"在手机上，点箭头可收起控制栏；点击播放或开始录制时会自动收起。文字位置不会移动。",
+"摄像头、麦克风、分辨率和画质选项在**{t_sn}**中。开启**{avrecs}**后，中断的录制可以在**{rcman}**中恢复。"]],
+["版本历史",[
+"正文上方的**{hist}**按钮可查看旧版本。版本会在写作时（大约每两分钟最多一次）和切换游戏时自动保存，保留最近40个。",
+"选择一个版本阅读，然后点击**{restore}**即可恢复。恢复前当前文本也会保存为一个版本，所以不会丢失任何内容。"]],
+["创意",[
+"切换到列表上方的**{vi}**标签，再点**{newi}**。一个创意包含标题、备注和链接；标记⭐**{star}**的创意排在最前面。",
+"**{toGame}**会把创意变成游戏：备注和链接会作为[方括号]备注放进正文，该创意从列表中移除。删除创意时会出现**{undo}**。"]],
+["搜索、筛选与排序",[
+"搜索框会在标题、YouTube标题、系列、标签、简介和故事正文中查找，并显示找到位置的摘录。",
+"筛选菜单有**{all}**、**{draft}**、**{vr}**、**{rd}**和**{pub}**。如果游戏有系列或标签，还会出现两个菜单。",
+"📅按钮按发布日期（最早的在前）对游戏排序。"]],
+["导出与垃圾桶",[
+"正文上方的**{ex}**：**{exc}**、**{exf}**、**{ext}**、**{exw}**。Word文件中备注会以各自的颜色输出。",
+"删除的游戏会在垃圾桶（🗑）中保留30天，可用**{rest}**找回。删除后立即出现的提示里也有**{undo}**。"]],
+["备份与同步",[
+"**{t_bk}** › **{exp}**会把所有内容（包括图片）备份到一个.json文件，用**{imp}**恢复。",
+"**{abk}**：在Chrome和Edge中，用**{abf}**选择一个文件夹，应用会每5、10、20或30分钟在其中保存一次备份。其他浏览器每天下载一次备份。**{abn}**会立即备份。侧边栏底部那一行显示上次备份的时间，备份过旧时会变成橙色。",
+"**{gcn}**（仅网页版）：数据保存在你自己的Google Drive的隐藏文件夹中，并在多台设备间同步；**{gsn}**可立即同步。如果同一个游戏在两台设备上都被修改，你可以选择保留哪个，或两个都保留。主题、颜色、语言和方括号规则是每台设备各自的设置，不会同步。"]],
+["个性化",[
+"在**{t_pz}**中可选择六种强调色之一、**{g_mat}**或**{g_clr}**玻璃质感，以及浅色或深色模式。**{fsz}**可调整编辑器的文字大小。",
+"**{s_br}**：每一行是一条规则。输入备注的开头（例如[音乐:]）并选择颜色。备注会按第一条开头匹配的规则（从上到下）的颜色显示。🎨让颜色跟随主题色，✕删除规则，**{br_add}**新增规则，**{br_reset}**恢复两条默认规则。",
+"在**{lang}**中选择六种语言之一。**{sound}**和音量在**{t_sn}**中。"]],
+["安装与更新",[
+"在电脑上用Chrome/Edge地址栏的安装图标安装；Android用菜单里的“添加到主屏幕”；iPhone在Safari中用“分享 › 添加到主屏幕”。浏览器支持时，**{t_bk}**中也会出现**{inst}**按钮。安装后可离线使用。",
+"有新版本时会弹出刷新提示。点击设置窗口左下角的版本号即可打开**{cl}**。"]]
+]
+};
+
+function guideHTML(){const G=GD[S.lang]||GD.en;return G.map(([h,ls],i)=>`<details class="gd"${i?'':' open'}><summary>${esc(h)}</summary><div class="gdb"><ul>${ls.map(x=>'<li>'+esc(x.replace(/\{(\w+)\}/g,(m,k)=>T[k]?t(k):m)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>').join('')}</ul></div></details>`).join('')}
 /* release notes */
 const CL=[
+{v:'3.2',tr:['Yeni: Köşeli parantez seçenekleri. Ayarlar › Kişiselleştirme’de hangi köşeli parantezin hangi renkte görüneceğini sen belirlersin: hazır “ARA SAHNE” ve “GÖRÜNTÜ” kurallarını değiştirebilir ya da silebilir, “[MÜZİK:]” gibi yeni kurallar ekleyebilirsin. Renkler editörde, seslendirme modunda ve Word dışa aktarımında geçerli','Yeni: Kılavuz sekmesi. Bütün özellikler kısa başlıklar altında, uygulamanın altı dilinde anlatılıyor','Word’e aktarırken notlar artık kendi renklerinde çıkıyor'],en:['New: Bracket note options. In Settings › Personalization you decide which bracket notes get which color: you can change or delete the built-in “CUTSCENE” and “FOOTAGE” rules and add new ones such as “[MUSIC:]”. The colors apply in the editor, the teleprompter and the Word export','New: a Guide tab. Every feature is explained under short headings in all six app languages','Notes now keep their own colors when exported to Word']},
 {v:'3.1',tr:['Seslendirme: yazının konumu artık hiçbir durumda oynamıyor. Kontrol çubuğu her ekran boyutunda metnin üstüne biner; kamera açılıp kapanırken de metin yerinde kalır (önceden ekranın üstüne doğru zıplıyordu)','Seslendirme (telefon): kontrol çubuğu yumuşak bir animasyonla açılıp kapanıyor','Saydam cam baştan yapıldı (macOS/iOS “Liquid Glass”): yüzen cam kenar çubuğu ve üst çubuk, kenarlarda köşegen parlayan ışık, arama kutusu, seçim kutuları, anahtarlar ve kaydırıcılar dahil her yüzey cam','Dokunduğunda ya da imleci gezdirdiğinde camın üstünde ışık seni izliyor, düğmeler basınca yaylanıyor, kaydırıcılar tema renginde doluyor','Altı tema rengi ve açık/koyu temayla uyumlu çalışıyor'],en:['Teleprompter: the text position no longer moves in any situation. The control bar overlaps the text at every screen size, and the text stays put when the camera turns on or off (it used to jump toward the top of the screen)','Teleprompter (phone): the control bar opens and closes with a smooth animation','The Clear glass was rebuilt (macOS/iOS “Liquid Glass”): a floating glass sidebar and top bar, diagonal specular edges, and every surface is glass, including the search box, selection tiles, switches and sliders','A highlight follows your finger or pointer on the glass, buttons spring when pressed, and sliders fill with the theme color','Works with all six theme colors and light/dark mode']},
 {v:'3.0',tr:['Seslendirme (telefon): kontrol çubuğu açılıp kapanırken yazı artık kaymıyor; çubuk metnin üstüne biner, metnin konumu sabit kalır','Saydam cam malzemesi yenilendi: Apple’daki gibi bulanık, doygun ve kenarı ışıklı sıvı cam; kartlar, kenar çubuğu, ayar paneli, düğmeler, anahtarlar ve kaydırıcılar buna uyar','Altı tema rengi ve açık/koyu tema ile uyumlu: arka plandaki renk akışı seçtiğin renge göre değişir','Telefonda daha hafif: bulanıklık azaltıldı ve arka plan animasyonu kapatıldı; “saydamlığı azalt” ayarı açık cihazlarda mat görünüme dönülür'],en:['Teleprompter (phone): the text no longer moves when the control bar opens or closes; the bar overlaps the text so its position stays fixed','The Clear glass material was rebuilt: blurred, saturated glass with bright specular edges like Apple’s; cards, sidebar, settings panel, buttons, switches and sliders follow it','Works with all six theme colors and light/dark mode: the colorful background flow follows your chosen color','Lighter on phones: less blur and the background animation is off; devices with “reduce transparency” fall back to a matte look']},
 {v:'2.9',tr:['Seslendirme (telefon): kontrol çubuğu artık açılıp kapanıyor; üstte başlık, ▶/⏸, ✕ ve aç/kapa oku var','Kapalıyken metin ekranın tamamını kaplar; Başlat’a ya da kayda basınca çubuk kendiliğinden kapanır, kayıt bitince açılır','Kayıt sırasında ✕ gizlenir (yanlışlıkla kaydı bitirmemek için), duraklatma için ▶/⏸ kullanılır, durdurma düğmesi aynı yerde'],en:['Teleprompter (phone): the control bar now collapses; the top row has the title, ▶/⏸, ✕ and a show/hide chevron','When collapsed the text fills the screen; the bar collapses by itself when you press Play or start recording, and opens again when recording ends','During recording ✕ is hidden (so you don’t end the recording by accident); use ▶/⏸ to pause, the stop button stays where it was']},
@@ -1015,7 +1371,7 @@ function exportUI(g){const clean=()=>(g.text||'').replace(/\[[^\]]*\]/g,'').repl
  const cp=async x=>{try{await navigator.clipboard.writeText(x)}catch(e){const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('✓ '+t('copied'))};
  m.addEventListener('click',e=>{const o=e.target.closest('[data-e]');if(!o)return;const k=o.dataset.e;
   if(k==='c')cp(clean());else if(k==='f')cp(g.text||'');else if(k==='t')dl(nm+'.txt',(g.title?g.title+'\n\n':'')+(g.text||''),'text/plain;charset=utf-8');
-  else dl(nm+'.doc','<html><head><meta charset="utf-8"></head><body><h1>'+esc(g.title||'')+'</h1>'+esc(g.text||'').split('\n').map(l=>'<p>'+(l.replace(/\[[^\]]*\]/g,x=>'<span style="color:#7c3aed">'+x+'</span>')||'&nbsp;')+'</p>').join('')+'</body></html>','application/msword');
+  else dl(nm+'.doc','<html><head><meta charset="utf-8"></head><body><h1>'+esc(g.title||'')+'</h1>'+esc(g.text||'').split('\n').map(l=>'<p>'+(l.replace(/\[[^\]]*\]/g,x=>{const r=nrule(x);return'<span style="color:'+(r?brHex(r.c):'#7c3aed')+'">'+x+'</span>'})||'&nbsp;')+'</p>').join('')+'</body></html>','application/msword');
   sTick();m.close()})}
 function ideasList(a){const q=Q.toLocaleLowerCase(S.lang);$('#list').innerHTML='';
  (S.ideas||[]).filter(i=>!q||((i.title||'')+' '+(i.note||'')).toLocaleLowerCase(S.lang).includes(q)).sort((x,y)=>(y.star?1:0)-(x.star?1:0)).forEach((i,n)=>{const b=document.createElement('button');b.className='it'+(i.id===S.isel?' on':'')+(a?' ent':'');if(a)b.style.animationDelay=Math.min(n,12)*40+'ms';
@@ -1249,7 +1605,7 @@ function tele(g){
  o.innerHTML=`<video id="tpv" class="tpv" playsinline muted autoplay></video><div class="tpsc"></div><div class="tgrid"></div><div class="tpc"><div class="tph"><b></b><span class="prb"><i class="dot"></i><b id="ptm">00:00</b><span class="lvl"><i id="plv"></i></span></span><button class="mini" id="pq" aria-label="${t('tpq')}"></button><button class="mini" id="pc" title="${t('close')}" aria-label="${t('close')}"><span class="pcl">${t('close')}</span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><button class="mini" id="pfo" aria-label="${t('tpfd')}" aria-expanded="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="tpx"><label class="lsz">${t('size')}<input type="range" id="ps" min="24" max="110"></label><label class="lsp">${t('speed')}<input type="range" id="pv" min="0" max="160"></label><div class="tpt"><button class="tg" id="pn">🏷 ${t('notes')}</button><button class="tg" id="pcm">📷 ${t('cam')}</button><button class="mini camonly" id="pcw" title="${t('camsw')}">🔄</button><button class="mini camonly" id="pct" title="${t('avctl')}" style="display:none">🎛</button></div><label class="camonly">${t('camdim')}<input type="range" id="pd" min="0" max="85"></label><button class="add" id="pp" style="margin:0;padding:9px 18px"></button><button class="add" id="pcs" style="margin:0;padding:9px 18px"></button></div></div><div id="tpb"><div></div></div><button class="pstop" id="pstop" title="${t('camstop')}" aria-label="${t('camstop')}"></button><div class="ccp" id="ccp" style="display:none"></div>`;
  document.body.appendChild(o);
  const q=s=>o.querySelector(s),b=q('#tpb'),d=b.firstChild,v=q('#tpv'),pad=n=>String(n).padStart(2,'0');
- const draw=()=>{d.style.fontSize=P.size+'px';d.innerHTML=g.text.split('\n').map(l=>{if(!l.trim())return'';let h=esc(l);if(P.notes)h=h.replace(/\[[^\]]*\]/g,m=>'<span class="nt n'+ntype(m)+'">'+m+'</span>');else{h=h.replace(/\[[^\]]*\]/g,'').trim();if(!h)return''}return'<p>'+h+'</p>'}).join('')};
+ const draw=()=>{d.style.fontSize=P.size+'px';d.innerHTML=g.text.split('\n').map(l=>{if(!l.trim())return'';let h=esc(l);if(P.notes)h=h.replace(/\[[^\]]*\]/g,m=>'<span'+nattr(m,'nt ')+'>'+m+'</span>');else{h=h.replace(/\[[^\]]*\]/g,'').trim();if(!h)return''}return'<p>'+h+'</p>'}).join('')};
  q('b').textContent=g.title||t('untitled');q('#ps').value=P.size;q('#pv').value=P.speed;q('#pn').classList.toggle('on',P.notes);q('#pd').value=C.dim;
  let fc=0,mirv=true,play=false,by=null,pos=0,last=0,pt=0,raf,stream=null,cdT=0,showPv=true,rec=null,rdT=0,rid=null,rmeta=null,rq=Promise.resolve(),rwarn=0,recState='idle',prevRs='idle',chunks=[],recT0=0,recAcc=0,maxLvl=0,lastS=-1,ac=null,an=null,buf=null,wl=null,mt='';
  const PL='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',PA='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
@@ -1368,7 +1724,7 @@ function avInit(){const A=()=>avCfg();
  $('#avb').onchange=e=>{A().vbr=e.target.value;save()};$('#avf').onchange=e=>{A().fps=+e.target.value;save()};$('#avab').onchange=e=>{A().abr=+e.target.value;save()};$('#avfm').onchange=e=>{A().fmt=e.target.value;save()};
  $('#avk').onclick=()=>{const a=A();a.bk=!a.bk;save();avUI();sTick()};$('#avt').onclick=()=>{const a=A();a.ctl=!a.ctl;save();avUI();sTick()};$('#avg').onclick=()=>{const a=A();a.grid=!a.grid;save();avUI();sTick()};
  $('#avro').onclick=()=>{sSel();recUI()}}
-const TABS=[['pf','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>','t_pf'],['pz','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','t_pz'],['sn','<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>','t_sn'],['lg','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','lang'],['bk','<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/>','t_bk']];let tab='pf';
+const TABS=[['pf','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>','t_pf'],['pz','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>','t_pz'],['sn','<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>','t_sn'],['lg','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','lang'],['bk','<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/>','t_bk'],['hp','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .6c0 1.8-2.5 2-2.5 3.4M12 17.2h.01"/>','t_hp']];let tab='pf';
 const ACC=[['blue','#2f6bff'],['indigo','#b05cf5'],['coral','#ff6a4d'],['green','#25c05a'],['rose','#f43f6e'],['amber','#f59e0b']];
 const prof=()=>{$('#pnn').textContent=S.pf?.name||t('myprof');avs()};
 function avs(){const u=S.pf?.img,n=(S.pf?.name||'').trim().charAt(0).toUpperCase()||'S';
@@ -1390,7 +1746,7 @@ function labels(){
  $('#pnm').value=S.pf?.name||'';$('#pch').value=S.pf?.ch||'';$('#fs').value=S.fs||17;$('#vol').value=S.vol??50;
  document.documentElement.style.setProperty('--fs',(S.fs||17)+'px');
  $('#flt').innerHTML=[['all','all'],['draft','draft'],['voice','vr'],['ready','rd'],['pub','pub']].map(([v,k])=>`<option value="${v}">${t(k)}</option>`).join('');$('#flt').value=S.flt||'all';
- fopts();abst();gUI();$('#srt').title=t('sortd');$('#srt').classList.toggle('on',!!S.srt);
+ fopts();abst();gUI();$('#srt').title=t('sortd');$('#srt').classList.toggle('on',!!S.srt);brUI();$('#gdc').innerHTML=guideHTML();
  
 }
 const md=$('#md'),cm=()=>md.classList.remove('on');
@@ -1401,12 +1757,28 @@ $('#pnm').oninput=e=>{(S.pf=S.pf||{}).name=e.target.value;prof();save()};
 $('#pch').oninput=e=>{(S.pf=S.pf||{}).ch=e.target.value;const y=$('#yn');if(y)y.textContent=S.pf.ch||'YouTube';save()};
 $('#fs').oninput=e=>{S.fs=+e.target.value;document.documentElement.style.setProperty('--fs',S.fs+'px');const a=$('#txt');if(a){$('#hl').scrollTop=a.scrollTop;$('#hl').style.paddingRight=(a.offsetWidth-a.clientWidth+6)+'px'}save()};
 $('#vol').oninput=e=>{S.vol=+e.target.value;save()};$('#vol').onchange=sSel;
+/* köşeli parantez kuralları: ayar arayüzü */
+const BRP=['#ff9f0a','#34c759','#ff453a','#0a84ff','#bf5af2','#ffd60a','#64d2ff','#ff6482'];
+function brEdit(){if(!Array.isArray(S.br))S.br=brDef().map(x=>({...x}));S.br.forEach((r,i)=>{if(!r.id)r.id='r'+Date.now().toString(36)+i});return S.br}
+function brChg(){_brC=null;save();HLR&&HLR()}
+function brUI(){const el=$('#brl');if(!el)return;const A=brList();
+ el.innerHTML=A.length?A.map(r=>{const h=brHex(r.c);return`<div class="brr" data-id="${qa(r.id||'')}"><label class="brc" style="background:${h}" title="${qa(t('br_col'))}"><input type="color" value="${h}" aria-label="${qa(t('br_col'))}"></label><input class="in brk" value="${qa(r.k?brDisp(r.k):'')}" placeholder="${qa(t('br_ph'))}" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="off" style="background:color-mix(in srgb,${h} 20%,transparent);border-color:color-mix(in srgb,${h} 55%,transparent)"><button class="mini brt${r.c==='acc'?' on':''}" title="${qa(t('br_theme'))}" aria-label="${qa(t('br_theme'))}">🎨</button><button class="brx" title="${qa(t('br_del'))}" aria-label="${qa(t('br_del'))}">✕</button></div>`}).join(''):`<p class="hint" style="margin:0">${t('br_empty')}</p>`}
+const brRule=e=>{const row=e.target.closest('.brr');return row?brEdit().find(r=>r.id===row.dataset.id)||null:null};
+$('#brl').addEventListener('input',e=>{const row=e.target.closest('.brr');if(!row)return;const rule=brRule(e);if(!rule)return;
+ if(e.target.type==='color'){const h=e.target.value;rule.c=h;row.querySelector('.brc').style.background=h;const k=row.querySelector('.brk');k.style.background='color-mix(in srgb,'+h+' 20%,transparent)';k.style.borderColor='color-mix(in srgb,'+h+' 55%,transparent)';row.querySelector('.brt').classList.remove('on');brChg()}
+ else if(e.target.classList.contains('brk')){rule.k=e.target.value.replace(/[\[\]]/g,'');rule.d='';brChg()}});
+$('#brl').addEventListener('focusout',e=>{if(!e.target.classList||!e.target.classList.contains('brk'))return;const rule=brRule(e);if(rule&&brKey(rule.k))e.target.value=brDisp(rule.k)});
+$('#brl').addEventListener('click',e=>{const x=e.target.closest('.brx'),th=e.target.closest('.brt');if(!x&&!th)return;const rule=brRule(e);if(!rule)return;
+ if(x){S.br=brEdit().filter(r=>r!==rule);sOff()}else{rule.c='acc';sTick()}brChg();brUI()});
+$('#bra').onclick=()=>{const a=brEdit();if(a.length>=40)return;const used=new Set(a.map(r=>String(r.c).toLowerCase())),col=BRP.find(c=>!used.has(c))||BRP[a.length%BRP.length];a.push({id:'r'+Date.now().toString(36),k:'',c:col});sAdd();_brC=null;save();brUI();const i=document.querySelector('#brl .brr:last-child .brk');i&&i.focus()};
+$('#brr').onclick=()=>{delete S.br;sSel();brChg();brUI()};
+
 $('#itg').onclick=()=>{S.intro=S.intro===false;save();const o=S.intro!==false;$('#itg').classList.toggle('on',o);$('#itg').setAttribute('aria-checked',o);sTick()};
 $('#md').addEventListener('click',e=>{const o=e.target.closest('.opt'),d=o&&o.dataset;if(!d)return;
  if(d.l){S.lang=d.l;save();labels();list();ed();sSel();return}
  const k=d.a?'acc':d.g?'glass':d.m?'mode':null;if(!k)return;
  S[k]=d.a||d.g||d.m;o.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o));
- applyTheme(true);save();sSel()});
+ applyTheme(true);save();sSel();brUI()});
 $('#pup').onclick=()=>pick(async f=>{(S.pf=S.pf||{}).img=await pic(f,192,'image/jpeg');save();avs();sAdd()});
 $('#prm').onclick=()=>{if(S.pf)delete S.pf.img;save();avs();sTick()};
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;save();sSel();fopts();list(1);ed()};
@@ -1433,7 +1805,7 @@ avInit();$('#snd').onclick=()=>{S.snd=!S.snd;save();$('#snd').classList.toggle('
 $('#add').onclick=()=>{if(S.view==='i'){const i={id:Date.now().toString(36),title:'',note:'',link:'',star:false};(S.ideas=S.ideas||[]).unshift(i);S.isel=i.id;save();sAdd();list();ed();closeDr();const f=$('#it');f&&f.focus();return}const g={id:Date.now().toString(36),title:'',logo:'',thumb:'',text:'',voice:false,edit:false};S.games.unshift(g);S.sel=g.id;S.flt='all';$('#flt').value='all';save();S.fse='';S.ftg='';fopts();sAdd();list();ed();closeDr();$('#ttl').focus()};
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='storydesk-yedek-'+new Date().toISOString().slice(0,10)+'.json';a.click();S.lastBk=Date.now();save();abst()};
 $('#imp').onclick=()=>$('#impf').click();
-$('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=JSON.parse(r.result);if(!raw||!Array.isArray(raw.games))throw 0;const d=clean(raw);if(raw.games.length&&!d.games.length)throw 0;['games','ideas','trash','pf','lang','mode','acc','glass','fs','vol','abi','snd','intro'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;save();labels();fopts();list();ed()}catch(x){alert('Invalid file')}};r.readAsText(f)};
+$('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=JSON.parse(r.result);if(!raw||!Array.isArray(raw.games))throw 0;const d=clean(raw);if(raw.games.length&&!d.games.length)throw 0;['games','ideas','trash','pf','lang','mode','acc','glass','fs','vol','abi','snd','intro','br'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;save();labels();fopts();list();ed()}catch(x){alert('Invalid file')}};r.readAsText(f)};
 
 (async()=>{try{let d=await idbGet(),o=null;try{o=JSON.parse(localStorage.getItem('storydesk')||'null')}catch(e){}if(o&&typeof o==='object'&&Array.isArray(o.games)&&(!d||(o.sts||0)>(d.sts||0)))d=o,d.__ls=1;if(d){const ls=d.__ls;delete d.__ls;Object.assign(S,d);if(ls)save()}}catch(e){}try{navigator.storage.persist()}catch(e){}S.t0=S.t0||Date.now();S.trash=(S.trash||[]).filter(x=>Date.now()-x.del<2592e6);try{dirH=await kget('dir')}catch(e){}if(S.theme&&!S.mode){const m={midnight:['dark','indigo'],light:['light','blue'],aurora:['dark','green'],sunset:['dark','coral'],sakura:['light','rose']}[S.theme];if(m){S.mode=m[0];S.acc=m[1]}delete S.theme}labels();list(1);ed();if(S.intro===false)sp.remove();if(S.ab&&dirH&&!await abPerm(false))toast(t('abg'),t('abg'),()=>autoBk(true));else if(S.games.length&&Date.now()-(S.lastBk||S.t0)>6048e5)toast(t('abr'),t('exp'),()=>$('#exp').click())})();
 $('#ver').textContent='Edition '+VER;$('#spi').src=$('#pfi').src=document.querySelector('.brand img').src;const sp=$('#sp');const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),900)};
