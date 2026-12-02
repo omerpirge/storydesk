@@ -476,6 +476,10 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
  .brr{gap:6px}.brc{width:34px;height:34px}.brr .brt{width:32px;height:32px}.brx{width:28px;height:28px}.brr .brk{padding-left:8px;padding-right:6px;font-weight:600;letter-spacing:0}
 }
 @media(max-width:340px){.pg .row{flex-wrap:wrap;gap:6px 10px}.pg .row select.in{max-width:100%!important}.brr{flex-wrap:wrap}.brr .brk{flex:1 1 100%;order:-1}}
+/* v3.4 uzun cihaz adları kutudan taşmasın */
+.box{grid-template-columns:minmax(0,1fr)}
+.box .row>span{min-width:0}
+.box .row select.in{min-width:0}
 </style>
 <script>
 /* v3.1 Saydam cam: kaydırıcı dolgusu ve dokunuşu izleyen ışık (yalnızca görünüm; veriye dokunmaz) */
@@ -552,7 +556,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
      <div class="row"><span data-i="avgrid"></span><button class="ios" id="avg" role="switch"><i></i></button></div>
      <p class="hint" data-i="avctld"></p></div>
      <div class="sh" data-i="sound"></div><div class="box"><div class="row"><span data-i="sound"></span><button class="ios" id="snd" role="switch"><i></i></button></div><div class="row"><span data-i="vol"></span><input type="range" id="vol" min="0" max="100"></div></div></section>
-   <section class="pg" data-p="hp"><div id="gdc"></div></section>
+   <section class="pg" data-p="hp"><div id="gxc"></div></section>
     <section class="pg" data-p="lg"><div class="sh" data-i="lang"></div><div class="box g3" id="lgo"></div></section>
    <section class="pg" data-p="bk"><div class="sh" data-i="t_bk"></div><div class="box g2"><button class="opt" id="exp"><span class="ic">💾</span><b data-i="exp"></b><small data-i="bkh"></small></button><button class="opt" id="imp"><span class="ic">📂</span><b data-i="imp"></b><small data-i="bkh2"></small></button><input type="file" id="impf" accept=".json" hidden></div>
     <div id="gdb" style="display:none"><div class="sh" data-i="gdr"></div><div class="box"><button class="opt" id="gcn"><span class="ic">☁️</span><b data-i="gcn"></b><small data-i="gcnd"></small></button><div id="gcx" style="display:none"><p class="hint" id="gst" style="margin-bottom:10px"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" id="gsn" data-i="gsn"></button><button class="mini" id="gdc" data-i="gdc"></button></div></div></div><p class="hint" data-i="gpoph" style="margin:8px 4px 0"></p></div>
@@ -565,7 +569,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='3.3';
+const VER='3.4';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -1341,6 +1345,7 @@ zh:[
 function guideHTML(){const G=GD[S.lang]||GD.en;return G.map(([h,ls],i)=>`<details class="gd"${i?'':' open'}><summary>${esc(h)}</summary><div class="gdb"><ul>${ls.map(x=>'<li>'+esc(x.replace(/\{(\w+)\}/g,(m,k)=>T[k]?t(k):m)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>').join('')}</ul></div></details>`).join('')}
 /* release notes */
 const CL=[
+{v:'3.4',tr:['Düzeltme: Kılavuzdaki satırlara dokununca Google Drive bağlantısı kesiliyordu ve “Bağlantıyı kes” düğmesi çalışmıyordu. Artık kılavuz Drive’a dokunmuyor, “Bağlantıyı kes” düğmesi bağlantıyı kesiyor','Düzeltme: Ayarlar › Ses ve görüntü’de kamera ve mikrofon listeleri, uzun cihaz adlarında kutudan dışarı taşmıyor'],en:['Fix: tapping lines in the Guide disconnected Google Drive and the “Disconnect” button did nothing. The Guide no longer touches Drive and “Disconnect” now disconnects','Fix: in Settings › Sound & video the camera and microphone lists no longer spill out of the box with long device names']},
 {v:'3.3',tr:['Telefon: Ayarlar penceresi dar ekranlarda artık sağa taşmıyor; altı sekmenin hepsi görünüyor ve içerik iki yandan eşit boşlukla duruyor','Telefon: köşeli parantez kuralı satırında yazı kutusu daha geniş'],en:['Phone: the Settings window no longer overflows to the right on narrow screens; all six tabs are visible and the content has equal margins on both sides','Phone: the text box in a bracket rule row is wider']},
 {v:'3.2',tr:['Yeni: Köşeli parantez seçenekleri. Ayarlar › Kişiselleştirme’de hangi köşeli parantezin hangi renkte görüneceğini sen belirlersin: hazır “ARA SAHNE” ve “GÖRÜNTÜ” kurallarını değiştirebilir ya da silebilir, “[MÜZİK:]” gibi yeni kurallar ekleyebilirsin. Renkler editörde, seslendirme modunda ve Word dışa aktarımında geçerli','Yeni: Kılavuz sekmesi. Bütün özellikler kısa başlıklar altında, uygulamanın altı dilinde anlatılıyor','Word’e aktarırken notlar artık kendi renklerinde çıkıyor'],en:['New: Bracket note options. In Settings › Personalization you decide which bracket notes get which color: you can change or delete the built-in “CUTSCENE” and “FOOTAGE” rules and add new ones such as “[MUSIC:]”. The colors apply in the editor, the teleprompter and the Word export','New: a Guide tab. Every feature is explained under short headings in all six app languages','Notes now keep their own colors when exported to Word']},
 {v:'3.1',tr:['Seslendirme: yazının konumu artık hiçbir durumda oynamıyor. Kontrol çubuğu her ekran boyutunda metnin üstüne biner; kamera açılıp kapanırken de metin yerinde kalır (önceden ekranın üstüne doğru zıplıyordu)','Seslendirme (telefon): kontrol çubuğu yumuşak bir animasyonla açılıp kapanıyor','Saydam cam baştan yapıldı (macOS/iOS “Liquid Glass”): yüzen cam kenar çubuğu ve üst çubuk, kenarlarda köşegen parlayan ışık, arama kutusu, seçim kutuları, anahtarlar ve kaydırıcılar dahil her yüzey cam','Dokunduğunda ya da imleci gezdirdiğinde camın üstünde ışık seni izliyor, düğmeler basınca yaylanıyor, kaydırıcılar tema renginde doluyor','Altı tema rengi ve açık/koyu temayla uyumlu çalışıyor'],en:['Teleprompter: the text position no longer moves in any situation. The control bar overlaps the text at every screen size, and the text stays put when the camera turns on or off (it used to jump toward the top of the screen)','Teleprompter (phone): the control bar opens and closes with a smooth animation','The Clear glass was rebuilt (macOS/iOS “Liquid Glass”): a floating glass sidebar and top bar, diagonal specular edges, and every surface is glass, including the search box, selection tiles, switches and sliders','A highlight follows your finger or pointer on the glass, buttons spring when pressed, and sliders fill with the theme color','Works with all six theme colors and light/dark mode']},
@@ -1757,7 +1762,7 @@ function labels(){
  $('#pnm').value=S.pf?.name||'';$('#pch').value=S.pf?.ch||'';$('#fs').value=S.fs||17;$('#vol').value=S.vol??50;
  document.documentElement.style.setProperty('--fs',(S.fs||17)+'px');
  $('#flt').innerHTML=[['all','all'],['draft','draft'],['voice','vr'],['ready','rd'],['pub','pub']].map(([v,k])=>`<option value="${v}">${t(k)}</option>`).join('');$('#flt').value=S.flt||'all';
- fopts();abst();gUI();$('#srt').title=t('sortd');$('#srt').classList.toggle('on',!!S.srt);brUI();$('#gdc').innerHTML=guideHTML();
+ fopts();abst();gUI();$('#srt').title=t('sortd');$('#srt').classList.toggle('on',!!S.srt);brUI();$('#gxc').innerHTML=guideHTML();
  
 }
 const md=$('#md'),cm=()=>md.classList.remove('on');
