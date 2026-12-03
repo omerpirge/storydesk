@@ -410,7 +410,7 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
  [data-glass=clear] .mb{top:calc(env(safe-area-inset-top) + 8px);left:10px;right:10px;padding:8px 12px;border-radius:24px}
 }
 /* küçük yüzeyler ve kontroller: aynı cam, yönlü ışık kenarı, dokunuşu izleyen parlama */
-[data-glass=clear] :is(.opt,.tg,.mini,.in,.qs,select,.seg,.pcard,.box,.tags,.tw,.vpre,.av,.gd){background:linear-gradient(160deg,var(--gbg),var(--gbg2));border:1px solid var(--gmid);box-shadow:inset 1.5px 1.5px 1px -1px var(--gtop),inset -1.5px -1.5px 1px -1px var(--gbot),inset 0 0 16px var(--glow),var(--gsm)}
+[data-glass=clear] :is(.opt,.tg,.mini,.in,.qs,select,.seg,.pcard,.box,.tags,.tw,.vpre,.av,.gd,.pfm){background:linear-gradient(160deg,var(--gbg),var(--gbg2));border:1px solid var(--gmid);box-shadow:inset 1.5px 1.5px 1px -1px var(--gtop),inset -1.5px -1.5px 1px -1px var(--gbot),inset 0 0 16px var(--glow),var(--gsm)}
 [data-glass=clear] :is(.opt,.tg,.mini,.qs,select){background:var(--shine),linear-gradient(160deg,var(--gbg),var(--gbg2))}
 [data-glass=clear] .mini{border-radius:99px}
 [data-glass=clear] :is(.in,.qs,select){border-radius:14px}
@@ -480,6 +480,14 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
 .box{grid-template-columns:minmax(0,1fr)}
 .box .row>span{min-width:0}
 .box .row select.in{min-width:0}
+/* v3.5 telefonda güncelleme notları girişi */
+.pfm{display:none;align-items:center;gap:12px;width:100%;margin-top:22px;padding:12px 14px;border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--txt) 4%,transparent);text-align:left;color:var(--txt)}
+.pfm img{width:34px;height:34px;border-radius:10px;flex:none}
+.pfm div{flex:1;min-width:0}
+.pfm b{display:block;font-size:14px}
+.pfm small{font-size:12px;color:var(--mut)}
+.pfm>span{color:var(--mut);font-size:24px;line-height:1}
+@media(max-width:700px){.pfm{display:flex}}
 </style>
 <script>
 /* v3.1 Saydam cam: kaydırıcı dolgusu ve dokunuşu izleyen ışık (yalnızca görünüm; veriye dokunmaz) */
@@ -563,13 +571,14 @@ input,textarea,select,.in,textarea.in,.tags input{font-size:16px}
     <div class="sh" data-i="abk"></div><div class="box"><div class="row"><span data-i="abk"></span><button class="ios" id="abk" role="switch"><i></i></button></div><div class="row"><button class="mini" id="abf" data-i="abf"></button><span id="abd" style="font-size:12px"></span></div><div class="row"><button class="mini" id="abn" data-i="abn"></button><span style="font-size:12px"><span data-i="abl"></span>: <b id="abt"></b></span></div>
     <div class="row" id="abir"><span data-i="abi"></span><select class="in" id="abi" style="width:auto;margin:0"></select></div><p class="hint" id="abdh" style="display:none" data-i="abdh"></p><p class="hint" data-i="abu"></p></div>
     <div id="instb" style="display:none"><div class="sh" data-i="insh"></div><div class="box"><button class="opt" id="inst" style="display:none"><span class="ic">📲</span><b data-i="inst"></b><small data-i="insd"></small></button><p class="hint" data-i="insi"></p></div></div></section>
+   <button class="pfm" id="pfm" type="button"><img id="pfi2" alt=""><div><b data-i="cl"></b><small id="ver2"></small></div><span aria-hidden="true">›</span></button>
   </div>
  </div></div>
 </div>
 
 <script>
 /* StoryDesk sürümü: her güncellemede artırılır (ayarlar penceresinin sol altında görünür) */
-const VER='3.4';
+const VER='3.5';
 let Q='';
 const L=[['tr','Türkçe'],['en','English'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['zh','中文']];
 const T={
@@ -1088,7 +1097,7 @@ tr:[
 "**{lang}** bölümünden altı dilden birini seç. **{sound}** ve ses seviyesi **{t_sn}** bölümünde."]],
 ["Kurulum ve güncellemeler",[
 "Bilgisayarda Chrome/Edge’de adres çubuğundaki yükle simgesiyle, Android’de menüden “Ana ekrana ekle” ile, iPhone’da Safari’de Paylaş › Ana Ekrana Ekle ile kurarsın. Tarayıcı destekliyorsa **{t_bk}** bölümünde de **{inst}** düğmesi çıkar. Kurulunca çevrimdışı da çalışır.",
-"Yeni sürüm hazır olunca yenileme bildirimi çıkar. Ayarlar penceresinin sol altındaki sürüm yazısına dokunursan **{cl}** açılır."]]
+"Yeni sürüm hazır olunca yenileme bildirimi çıkar. **{cl}** için bilgisayarda ayarlar penceresinin sol altındaki sürüm yazısına, telefonda her ayar sekmesinin en altındaki **{cl}** satırına dokun."]]
 ],
 en:[
 ["Getting started",[
@@ -1138,7 +1147,7 @@ en:[
 "Choose one of six languages in **{lang}**. **{sound}** and volume are in **{t_sn}**."]],
 ["Install and updates",[
 "On a computer, install with the install icon in the Chrome/Edge address bar; on Android use “Add to Home screen” in the menu; on iPhone use Share › Add to Home Screen in Safari. When your browser supports it, an **{inst}** button also appears under **{t_bk}**. Once installed, it works offline too.",
-"When a new version is ready, a reload notice appears. Tap the version label at the bottom left of the settings window to open **{cl}**."]]
+"When a new version is ready, a reload notice appears. To read the **{cl}**, click the version label at the bottom left of the settings window on a computer, or tap the **{cl}** row at the bottom of any settings tab on a phone."]]
 ],
 ja:[
 ["はじめに",[
@@ -1188,7 +1197,7 @@ ja:[
 "**{lang}**で6つの言語から選べます。**{sound}**と音量は**{t_sn}**にあります。"]],
 ["インストールとアップデート",[
 "PCではChrome/Edgeのアドレスバーのインストールアイコン、Androidではメニューの「ホーム画面に追加」、iPhoneではSafariの共有 › ホーム画面に追加でインストールできます。ブラウザーが対応していれば**{t_bk}**に**{inst}**ボタンも表示されます。インストール後はオフラインでも動作します。",
-"新しいバージョンが用意されると再読み込みの通知が出ます。設定画面の左下のバージョン表示をタップすると**{cl}**が開きます。"]]
+"新しいバージョンが用意されると再読み込みの通知が出ます。**{cl}**は、パソコンでは設定画面の左下のバージョン表示を、スマホでは各設定タブの一番下にある**{cl}**の行をタップすると開きます。"]]
 ],
 ko:[
 ["시작하기",[
@@ -1238,7 +1247,7 @@ ko:[
 "**{lang}**에서 여섯 언어 중 하나를 고릅니다. **{sound}**와 볼륨은 **{t_sn}**에 있습니다."]],
 ["설치와 업데이트",[
 "컴퓨터의 Chrome/Edge에서는 주소창의 설치 아이콘, Android에서는 메뉴의 “홈 화면에 추가”, iPhone에서는 Safari의 공유 › 홈 화면에 추가로 설치합니다. 브라우저가 지원하면 **{t_bk}**에 **{inst}** 버튼도 나타납니다. 설치하면 오프라인에서도 작동합니다.",
-"새 버전이 준비되면 새로고침 알림이 나타납니다. 설정 창 왼쪽 아래의 버전 표시를 누르면 **{cl}**가 열립니다."]]
+"새 버전이 준비되면 새로고침 알림이 나타납니다. **{cl}**는 컴퓨터에서는 설정 창 왼쪽 아래의 버전 표시를, 휴대폰에서는 각 설정 탭 맨 아래의 **{cl}** 줄을 누르면 열립니다."]]
 ],
 de:[
 ["Erste Schritte",[
@@ -1288,7 +1297,7 @@ de:[
 "Unter **{lang}** wählst du eine von sechs Sprachen. **{sound}** und Lautstärke findest du unter **{t_sn}**."]],
 ["Installation und Updates",[
 "Am Computer installierst du die App in Chrome/Edge über das Installationssymbol in der Adressleiste, unter Android über „Zum Startbildschirm hinzufügen“, auf dem iPhone in Safari über Teilen › Zum Home-Bildschirm. Unterstützt der Browser es, erscheint auch unter **{t_bk}** die Schaltfläche **{inst}**. Danach funktioniert sie auch offline.",
-"Ist eine neue Version bereit, erscheint ein Hinweis zum Neuladen. Tippst du unten links im Einstellungsfenster auf die Versionsangabe, öffnen sich die **{cl}**."]]
+"Ist eine neue Version bereit, erscheint ein Hinweis zum Neuladen. Die **{cl}** öffnest du am Computer über die Versionsangabe unten links im Einstellungsfenster, auf dem Handy über die Zeile **{cl}** ganz unten in jedem Einstellungs-Tab."]]
 ],
 zh:[
 ["开始使用",[
@@ -1338,13 +1347,14 @@ zh:[
 "在**{lang}**中选择六种语言之一。**{sound}**和音量在**{t_sn}**中。"]],
 ["安装与更新",[
 "在电脑上用Chrome/Edge地址栏的安装图标安装；Android用菜单里的“添加到主屏幕”；iPhone在Safari中用“分享 › 添加到主屏幕”。浏览器支持时，**{t_bk}**中也会出现**{inst}**按钮。安装后可离线使用。",
-"有新版本时会弹出刷新提示。点击设置窗口左下角的版本号即可打开**{cl}**。"]]
+"有新版本时会弹出刷新提示。**{cl}**：在电脑上点击设置窗口左下角的版本号，在手机上点击每个设置标签页最底部的**{cl}**一行即可打开。"]]
 ]
 };
 
 function guideHTML(){const G=GD[S.lang]||GD.en;return G.map(([h,ls],i)=>`<details class="gd"${i?'':' open'}><summary>${esc(h)}</summary><div class="gdb"><ul>${ls.map(x=>'<li>'+esc(x.replace(/\{(\w+)\}/g,(m,k)=>T[k]?t(k):m)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>').join('')}</ul></div></details>`).join('')}
 /* release notes */
 const CL=[
+{v:'3.5',tr:['Telefon: Güncelleme notlarına artık ulaşılabiliyor. Ayarların her sekmesinin en altında “Güncelleme notları” satırı var; dokununca tüm sürümlerin notları açılır','Kılavuz: güncelleme notlarının telefonda nereden açılacağı eklendi'],en:['Phone: the release notes are now reachable. Every settings tab has a “Release notes” row at the bottom that opens the notes for all versions','Guide: added where to open the release notes on a phone']},
 {v:'3.4',tr:['Düzeltme: Kılavuzdaki satırlara dokununca Google Drive bağlantısı kesiliyordu ve “Bağlantıyı kes” düğmesi çalışmıyordu. Artık kılavuz Drive’a dokunmuyor, “Bağlantıyı kes” düğmesi bağlantıyı kesiyor','Düzeltme: Ayarlar › Ses ve görüntü’de kamera ve mikrofon listeleri, uzun cihaz adlarında kutudan dışarı taşmıyor'],en:['Fix: tapping lines in the Guide disconnected Google Drive and the “Disconnect” button did nothing. The Guide no longer touches Drive and “Disconnect” now disconnects','Fix: in Settings › Sound & video the camera and microphone lists no longer spill out of the box with long device names']},
 {v:'3.3',tr:['Telefon: Ayarlar penceresi dar ekranlarda artık sağa taşmıyor; altı sekmenin hepsi görünüyor ve içerik iki yandan eşit boşlukla duruyor','Telefon: köşeli parantez kuralı satırında yazı kutusu daha geniş'],en:['Phone: the Settings window no longer overflows to the right on narrow screens; all six tabs are visible and the content has equal margins on both sides','Phone: the text box in a bracket rule row is wider']},
 {v:'3.2',tr:['Yeni: Köşeli parantez seçenekleri. Ayarlar › Kişiselleştirme’de hangi köşeli parantezin hangi renkte görüneceğini sen belirlersin: hazır “ARA SAHNE” ve “GÖRÜNTÜ” kurallarını değiştirebilir ya da silebilir, “[MÜZİK:]” gibi yeni kurallar ekleyebilirsin. Renkler editörde, seslendirme modunda ve Word dışa aktarımında geçerli','Yeni: Kılavuz sekmesi. Bütün özellikler kısa başlıklar altında, uygulamanın altı dilinde anlatılıyor','Word’e aktarırken notlar artık kendi renklerinde çıkıyor'],en:['New: Bracket note options. In Settings › Personalization you decide which bracket notes get which color: you can change or delete the built-in “CUTSCENE” and “FOOTAGE” rules and add new ones such as “[MUSIC:]”. The colors apply in the editor, the teleprompter and the Word export','New: a Guide tab. Every feature is explained under short headings in all six app languages','Notes now keep their own colors when exported to Word']},
@@ -1802,7 +1812,7 @@ $('#q').oninput=e=>{Q=e.target.value.trim();list()};
 $('#bks').onclick=()=>S.gd?gsync(true):$('#exp').click();
 $('#trb').onclick=()=>{sSel();trashUI()};
 $('#abi').onchange=e=>{S.abi=+e.target.value;save();sTick()};
-$('.pfoot').onclick=()=>{sSel();clUI()};
+$('.pfoot').onclick=$('#pfm').onclick=()=>{sSel();clUI()};
 $('#fse').onchange=e=>{e.target.title=e.target.value;S.fse=e.target.value;save();list(1);sSel()};
 $('#ftg').onchange=e=>{e.target.title=e.target.value;S.ftg=e.target.value;save();list(1);sSel()};
 $('#mn').onclick=()=>{$('aside.sb').classList.add('open');$('#dr').classList.add('on');sTick()};$('#dr').onclick=closeDr;
@@ -1824,7 +1834,7 @@ $('#imp').onclick=()=>$('#impf').click();
 $('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=JSON.parse(r.result);if(!raw||!Array.isArray(raw.games))throw 0;const d=clean(raw);if(raw.games.length&&!d.games.length)throw 0;['games','ideas','trash','pf','lang','mode','acc','glass','fs','vol','abi','snd','intro','br'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});if(!S.games.some(g=>g.id===S.sel))S.sel=S.games[0]?.id||null;save();labels();fopts();list();ed()}catch(x){alert('Invalid file')}};r.readAsText(f)};
 
 (async()=>{try{let d=await idbGet(),o=null;try{o=JSON.parse(localStorage.getItem('storydesk')||'null')}catch(e){}if(o&&typeof o==='object'&&Array.isArray(o.games)&&(!d||(o.sts||0)>(d.sts||0)))d=o,d.__ls=1;if(d){const ls=d.__ls;delete d.__ls;Object.assign(S,d);if(ls)save()}}catch(e){}try{navigator.storage.persist()}catch(e){}S.t0=S.t0||Date.now();S.trash=(S.trash||[]).filter(x=>Date.now()-x.del<2592e6);try{dirH=await kget('dir')}catch(e){}if(S.theme&&!S.mode){const m={midnight:['dark','indigo'],light:['light','blue'],aurora:['dark','green'],sunset:['dark','coral'],sakura:['light','rose']}[S.theme];if(m){S.mode=m[0];S.acc=m[1]}delete S.theme}labels();list(1);ed();if(S.intro===false)sp.remove();if(S.ab&&dirH&&!await abPerm(false))toast(t('abg'),t('abg'),()=>autoBk(true));else if(S.games.length&&Date.now()-(S.lastBk||S.t0)>6048e5)toast(t('abr'),t('exp'),()=>$('#exp').click())})();
-$('#ver').textContent='Edition '+VER;$('#spi').src=$('#pfi').src=document.querySelector('.brand img').src;const sp=$('#sp');const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),900)};
+$('#ver').textContent=$('#ver2').textContent='StoryDesk · Edition '+VER;$('#spi').src=$('#pfi').src=$('#pfi2').src=document.querySelector('.brand img').src;const sp=$('#sp');const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),900)};
 setTimeout(hide,2600);sp.onclick=hide;setTimeout(recBoot,4500);
 
 /* PWA: kurulum + güncelleme (yalnızca http/https üzerinde) */
